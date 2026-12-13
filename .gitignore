@@ -3,6 +3,7 @@
 
 # Ortam
 venv/
+venv-final/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -24,6 +25,7 @@ reports/logs/
 
 # Ders belgeleri (depoya girmez)
 Vize Rehberi.docx
+Final Rehberi.docx
 tasarim-1-rapor-sablonu-13052025 (1) (1).docx
 ~$*.docx
 
@@ -32,3 +34,6 @@ docs/BRIEF.md
 
 # Releases'e yüklenecek veri paketi
 dist/
+
+# Final: Google Drive'a yüklenecek klasörün yerel hâli (büyük veri; Rehber §19: büyük dosyalar GitHub'a girmez)
+drive/

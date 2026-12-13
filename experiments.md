@@ -1181,3 +1181,90 @@ Rehber'i ve tasarım raporunu yeniden okudum (iki belge de değişmemiş). Daha 
 
 Ayrıca bütün git geçmişini taradım: API anahtarı deseni, `.env`, `.docx` ya da çalışma şartnamesi hiçbir
 commit'te yok; 8 commit'in hepsinin yazarı ben, GitHub'da katkıda bulunan tek hesap benim.
+
+## 13.12.2026 — Final dönemi: Final Rehberi'ne göre hazırlık, Adım 1–3 verileri
+
+Final Rehberi'ni baştan sona okudum. Dönemin işi: S0 (Qwen3-1.7B-Base) → CPT → S2 (Domain Base v1.0) → SFT → S3
+(Domain Assistant v1.0); S1 (Qwen3-1.7B) yalnızca karşılaştırma için. Rehber'in adımlarını sırasıyla izliyorum;
+ayarlarını yalnızca aşağıda gerekçesini yazdığım yerlerde değiştirdim.
+
+**Model ve kütüphaneler.** Rehber'in örnek seçimini kullanıyorum: Qwen3-1.7B-Base (revision `ea980cb`) ve
+Qwen3-1.7B (`70d244c`), ikisi de Apache 2.0. Kütüphaneler Rehber'deki sürümler (transformers 5.22.1, trl 1.17.1,
+peft 0.21.2, datasets 5.1.0, accelerate 1.15.0, lm_eval 0.4.13); hepsini PyPI'de kontrol ettim ve vize ortamını
+bozmamak için yerelde ayrı bir ortama (`venv-final`) kurdum. Qwen3-1.7B-Base'in tokenizer kuralları ve sohbet şablonu
+vizede token saydığım Qwen3-4B-Base'inkiyle aynı; corpus eğitim kümesini yeni tokenizer'la yeniden saydım, yine
+1.199.337 token. Yani vizedeki token sayıları bu model için de geçerli.
+
+**Hazırlık (Rehber §4).** Drive'a yüklenecek `bitirme/` klasörünü yerelde hazırladım (`python -m final.hazirlik`).
+Rehber instruction dosyalarında `task_type` istiyor; vizedeki SFT dosyalarında yalnızca `id` ve `messages` vardı.
+`task_type` ve `with_context`'i aynı id ile `instruction_v1.0.jsonl`'den ekledim. Ayrım vizedeki gibi; vize
+dosyalarına dokunmadım.
+
+**Adım 1 — değerlendirme seti (seçim).** Rehber 150–250 soru, en az 50'si elle yazılmış ve her görev türünden en az
+15 soru istiyor; instruction testi tek başına 309 örnek. Her türden 10 soru seçtim (`python -m final.adim1_degerlendirme
+aday`, seed 42); her türde önce vizede elle onayladığım örnekler alınıyor, çünkü onların referans cevabını bir insan
+okudu. Sızıntı kontrolü Rehber'deki iki kontrol: birebir aynı soru ve art arda 8 kelime. 309 test sorusundan 52'si
+takıldı; birebir aynısı yok. Takılanları eğitimdeki eşleriyle yan yana okudum. Yaklaşık 30'unda ortak kısım
+öğretmen modelin kalıp cümlesi ("... hakkında bir çoktan seçmeli soru hazırlar mısın", "Ben O(n^2) dedim ama
+yanlış kabul edildi. Neden?"), konular farklı. Yaklaşık 20'si gerçekten benzer: TheAlgorithms'in ikili arama
+dosyalarında aynı docstring ve aynı `[0, 5, 7, 10, 15]` örneği, aynı bağlı liste `Node` sınıfı, aynı eklemeli
+sıralama ve Floyd-Warshall sözde kodu; bir de Türkçe AVL maddesinden gelen test sorusu eğitimdeki İngilizce AVL
+maddesiyle örtüşüyor. Rehber'in bu adım için bitiş ölçütü "sızıntı kontrolünde takılan soru kalmadı" olduğu için
+takılanların hiçbirini seçmedim. Sonuç: 95 soru seçildi (yanlis_cevap_aciklama'da takılanlar çıkınca 6,
+bilgi_yetersizligi'nde 9 soru kaldı). 55 soruyu elle yazacağım (her türden en az 5; yanlis_cevap_aciklama 9;
+bilgi_yetersizligi'nde Rehber'in saydığı üç çeşitten ikişer: alan dışı, corpus'ta olmayan, yanlış bilgi içeren).
+Şablon `eval/elle_sorular.xlsx`. Takılan cümle kalıplarını şablonun açıklamasına yazdım: kendi sorularımda
+kullanırsam onlar da takılır.
+
+**Adım 2 için genel Türkçe test metni.** `wikimedia/wikipedia` (20231101.tr), akış modunda, seed 42 ile
+karıştırılmış (tampon 50.000); 1.000 karakterden kısa makaleler atlandı (`python -m final.adim2_genel_test`).
+Okunan 598 makaleden 298'i kısaydı; 300 makale, 1.710.554 karakter. Konular alanla ilgisiz (seçimler, diziler,
+kişiler). Ek kural koydum: corpus'taki 69 Türkçe Vikipedi maddesi bu dosyaya da CPT verisine de alınmıyor (5'i
+corpus test kümesinde; CPT'ye girselerdi alan perplexity'si test dokümanlarını görmüş bir modelle ölçülürdü).
+Rastgele akışta bu maddelerden hiçbiri çıkmadı.
+
+**Adım 3 — CPT verisi.** Alan metni corpus eğitim kümesinin tamamı (470 doküman, 1.199.337 token; Rehber'in 20
+milyon sınırının çok altında). Genel metin aynı akıştan, aynı ölçütle: uygun makalelerin ilk 300'ü genel test
+metni olduğu için atlandı, sonrakiler alan token'ının dokuzda biri dolana kadar alındı: 61 makale, 133.811 token.
+Toplam 1.333.148 token, genel pay %10,0. Script, akışın ilk 300 uygun makalesinin genel test metniyle aynı
+olduğunu kontrol ediyor; yani test makaleleri eğitime girmedi. Doğrulama dosyası corpus doğrulama kümesinin tamamı
+(58 doküman, 177.085 token; Rehber 300 diyor, kümede 58 var).
+
+**Rehber'in ayarlarıyla ilgili bulduğum iki uyumsuzluk ve kararlarım.**
+- *SFT'de `assistant_only_loss`.* TRL 1.17.1, yalnızca cevaptan öğrenme için Qwen3'ün şablonunu birebir metin
+  karşılaştırmasıyla tanıyıp kendi eğitim şablonuyla değiştiriyor. Base modelin şablonu instruct modelinkinden
+  yalnızca araç çağrısı satırlarında farklı olduğu için tanınmıyor ve eğitim "chat template is not
+  training-compatible" hatasıyla başlamıyor. Bu hatayı Colab'a geçmeden yerelde gerçek tokenizer'la denerken
+  buldum. SFT'de tokenizer'ın şablonunu S1'inkiyle değiştiriyorum: bizim mesajlarımız için iki şablon aynı metni
+  üretiyor (not defteri bunu `assert` ile kontrol ediyor). Bu değişiklikle loss'a yalnızca cevap ve `<|im_end|>`
+  giriyor; cevap üretirken kullanılan kalıp eğitim metninin başıyla aynı. S1 ve S3 de böylece aynı şablonu
+  kullanıyor.
+- *CPT'de doğrulama aralığı.* CPT verisi yaklaşık 1,33 milyon token; 1.024'lük bloklarla ve 16'lık efektif batch'le
+  bu yaklaşık 80 adım. Rehber'in `eval_steps = save_steps = 200` ayarıyla eğitim boyunca hiç doğrulama ve checkpoint
+  olmazdı, loss eğrisinde doğrulama çizgisi çıkmazdı. Bu ikisini 10 yaptım; Rehber'in başka hiçbir CPT ayarını
+  değiştirmedim. Rehber'in tablosunda olmayıp eklemem gerekenler: `eval_strategy="steps"` (olmadan doğrulama hiç
+  yapılmıyor), `logging_steps` (varsayılanı 500; CPT'de 5, SFT'de 10) ve `per_device_eval_batch_size=4`
+  (varsayılan 8 T4'ün belleğini zorlar).
+
+**SFT'de uzun örnekler.** Sistem mesajı ve sohbet şablonuyla 1.024 token'ı aşan örnekleri saydım: eğitimde 73,
+doğrulamada 10 (hepsi bağlamlı; çoğu algoritma izleme ve çoktan seçmeli). Kesilselerdi cevabın sonu ve `<|im_end|>`
+kesilirdi ve model durmayı öğrenemezdi. SFT not defteri bunları eğitimden çıkarıp listesini kaydediyor.
+
+**Sistem mesajı.** Rehber'in örneğinin kalıbıyla: "Sen veri yapıları ve algoritmalar konusunda üniversite
+öğrencilerine Türkçe yardımcı olan bir asistansın." Dönem boyunca değişmeyecek.
+
+**Not defterleri.** Adım 2, 4, 5, 6 ve 7 için beş Colab not defteri hazırladım (`python -m final.not_defterleri`);
+hepsi Rehber'in önerdiği gibi kurulum, ayarlar ve yardımcı fonksiyon hücreleriyle başlıyor. `DENEME = True` Rehber
+§4'teki küçük denemeyi aynı kodla çalıştırıyor (Qwen3-0.6B; 50 doküman, 300 eğitim örneği; çıktılar
+`bitirme/deneme/` altına).
+
+**Not defterlerinin yerel denemesi.** Colab'a geçmeden önce beş not defterini ve gösterim not defterini kendi
+bilgisayarımda, CPU'da, Rehber'in kütüphane sürümleriyle baştan sona çalıştırdım (`python -m final.not_defteri_testi`):
+Qwen3-0.6B, çok küçük veri ve kısaltılmış sequence length; kod Colab'dakiyle aynı. Hepsi hatasız bitti. Bulup
+düzelttiğim iki hata: SFT'deki gözle kontrol hücresi TRL'in kaldırdığı `assistant_masks` sütununu okuyordu (TRL bu
+maskeyi `labels`'a işliyor: loss'a girmeyen token'lar -100); CPT özet hücresi logda eğitim loss'u yoksa hata
+veriyordu. Doğruladıklarım: LoRA parametreleri float32 (model 16 bit olsa da; fp16 eğitim için gerekli), CPT ve SFT
+doğrulama yapıyor ve checkpoint kaydediyor, SFT sonunda en iyi checkpoint seçiliyor, TRL'in işlediği eğitim
+örneğinde loss'a yalnızca cevap ve `<|im_end|>` giriyor (sistem mesajı ve soru girmiyor), Domain Assistant
+`<|im_end|>` (151645) bitiş işaretiyle kaydediliyor, TurkishMMLU dokuz dersin her birini ayrı veriyor. fp16 ve GPU
+yolunu ancak Colab'daki küçük deneme sınayabilir.
