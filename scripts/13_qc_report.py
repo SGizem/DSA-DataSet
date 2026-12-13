@@ -175,9 +175,9 @@ def main() -> None:
              "görev türüne uyuyor).", ""]
     lines += corpus_section(corpus, round1) + instruction_section(instruction)
     lines += ["## Uygulanan işlem", "",
-              f"Instruction setinde incelenen {len(instruction)} örnekten {approved} tanesi onaylandı "
-              f"(verified=true, verified_by=manual:{args.reviewer_name}); {rejected} tanesi manual_rejected sebebiyle "
-              "setten çıkarıldı (reports/exclusions.csv, aşama manual_qc). Corpus'ta inceleme yalnızca ölçüm için; "
+              f"Instruction setinde incelediğim {len(instruction)} örnekten {approved} tanesini onayladım "
+              f"(verified=true, verified_by=manual:{args.reviewer_name}); {rejected} tanesini manual_rejected sebebiyle "
+              "setten çıkardım (reports/exclusions.csv, aşama manual_qc). Corpus'taki inceleme yalnızca ölçüm içindi; "
               "hatalı dokümanların listesi yukarıda.", ""]
     report = PROJECT_ROOT / q["quality_report"]
     report.write_text("\n".join(lines), encoding="utf-8")

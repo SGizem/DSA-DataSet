@@ -1095,7 +1095,7 @@ değişmedi), 10 yargıç kararlarını dosyadan okudu. 01 `.env`'de iletişim a
 
 Bir açık daha kapattım: `run_all --check-deliverables` manuel kontrol tablosunun dolu olup olmadığına
 bakıyordu ama kararların veri setine yansıyıp yansımadığına bakmıyordu. 22.10'daki ikinci okumada 6 etiketi
-değiştirdiğimde denetim yine "hepsi tamam" dedi, oysa o 6 örnek hâlâ setteydi. Şimdi onaylanan her örneğin
+değiştirdiğimde denetim yine "hepsi tamam" dedi, oysa o 6 örnek hâlâ setteydi. Şimdi onayladığım her örneğin
 sette ve `verified_by=manual` olduğunu, reddedilen her örneğin sette olmadığını da denetliyor
 (`manual_review_problems`); 13 yeniden çalıştırılmadan bu 6 örneği yakalıyor, 13'ten sonra temiz. Testler: 100 geçti.
 
@@ -1202,8 +1202,8 @@ dosyalarına dokunmadım.
 
 **Adım 1 — değerlendirme seti (seçim).** Rehber 150–250 soru, en az 50'si elle yazılmış ve her görev türünden en az
 15 soru istiyor; instruction testi tek başına 309 örnek. Her türden 10 soru seçtim (`python -m final.adim1_degerlendirme
-aday`, seed 42); her türde önce vizede elle onayladığım örnekler alınıyor, çünkü onların referans cevabını bir insan
-okudu. Sızıntı kontrolü Rehber'deki iki kontrol: birebir aynı soru ve art arda 8 kelime. 309 test sorusundan 52'si
+aday`, seed 42); her türde önce vizede elle onayladığım örnekler alınıyor, çünkü onların referans cevabını ben
+okudum. Sızıntı kontrolü Rehber'deki iki kontrol: birebir aynı soru ve art arda 8 kelime. 309 test sorusundan 52'si
 takıldı; birebir aynısı yok. Takılanları eğitimdeki eşleriyle yan yana okudum. Yaklaşık 30'unda ortak kısım
 öğretmen modelin kalıp cümlesi ("... hakkında bir çoktan seçmeli soru hazırlar mısın", "Ben O(n^2) dedim ama
 yanlış kabul edildi. Neden?"), konular farklı. Yaklaşık 20'si gerçekten benzer: TheAlgorithms'in ikili arama
@@ -1268,3 +1268,22 @@ doğrulama yapıyor ve checkpoint kaydediyor, SFT sonunda en iyi checkpoint seç
 örneğinde loss'a yalnızca cevap ve `<|im_end|>` giriyor (sistem mesajı ve soru girmiyor), Domain Assistant
 `<|im_end|>` (151645) bitiş işaretiyle kaydediliyor, TurkishMMLU dokuz dersin her birini ayrı veriyor. fp16 ve GPU
 yolunu ancak Colab'daki küçük deneme sınayabilir.
+
+## 14.12.2026 — Değerlendirme setinde kota
+
+Elle yazacağım soru sayısını Rehber'in alt sınırına indirdim: instruction testinde 30'dan çok örneği olan beş
+türden (kavram açıklama, çoktan seçmeli, karşılaştırma, karmaşıklık analizi, kod okuma) 10 yerine 11 soru seçtim.
+Seçilen 100 soru + elle yazılacak 50 soru = 150; her görev türü yine en az 15 soru (Rehber'in iki alt sınırı: 150
+soru, en az 50'si elle yazılmış). Sızıntı kontrolünde takılanların hiçbiri seçilmedi.
+
+**Adım 1 bitti: Evaluation Dataset v1.0.** 50 soruyu gerçek bir öğrencinin soracağı gibi yazdım (kısa, günlük dilde;
+bazıları yazım hatalı ya da Türkçe karaktersiz, bazıları belirtiyi eksik tarif eden ya da iki şeyi birden soran) ve
+her birine referans cevap yazdım (`eval/elle_sorular.xlsx`). Bilgi yetersizliğinde Rehber'in üç çeşidinden ikişer
+soru var; cevabı corpus'ta olmayan iki soru için (Waze'in rota algoritması, Trendyol'un arama altyapısı) corpus'u ve
+instruction setini taradım, iki konu da hiç geçmiyor. Kod içeren ve izleme sorularının referans cevaplarını kodu
+çalıştırarak doğruladım (20 kontrol, hepsi tuttu). Sızıntı kontrolünde ilk denemede iki sorum kod kalıpları yüzünden
+takıldı: iç içe `for i in range(n)` döngüsü ve `a[j], a[j + 1] = a[j + 1], a[j]` takası eğitimdeki kodlarda da
+geçiyor. Değişken adlarını değiştirip yeniden yazdım; son sette takılan soru yok. `python -m
+final.adim1_degerlendirme birlestir` → `eval/eval_v1.0.jsonl`: 150 soru, her görev türünden 15. Rehber'in bitiş
+ölçütleri: 150–250 soru, en az 50'si elle yazılmış, tür başına en az 15, takılan soru yok. Kartı `EVAL_CARD.md`.
+Küçük denemede not defterleri bu setten her görev türünden bir soru alıyor.

@@ -97,3 +97,5 @@ def test_sonuclar_averages_exclude_bilgi_questions(tmp_path, monkeypatch):
     assert ozet["bootstrap"]["dogruluk"]["alt"] == pytest.approx(1.0)
     table = (tmp_path / "sonuc_tablosu.md").read_text(encoding="utf-8")
     assert "S3 daha iyi" in table and "9,80" in table
+    assert ozet["soru_kaynagi"]["elle_yazildi"] == {"n": 6, "S1": 3.0, "S3": 4.0}
+    assert "Soru kaynağına göre doğruluk" in table

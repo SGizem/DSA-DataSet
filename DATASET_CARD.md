@@ -2,8 +2,8 @@
 
 ## Amaç
 
-Bu veri seti, lisans düzeyindeki "Veri Yapıları ve Algoritmalar" dersi için Türkçe soru cevaplayan bir dil
-modelinin continued pretraining (CPT) aşamasında kullanılmak üzere hazırlandı. Genel amaçlı bir corpus
+Bu veri setini, lisans düzeyindeki "Veri Yapıları ve Algoritmalar" dersi için Türkçe soru cevaplayan bir dil
+modelinin continued pretraining (CPT) aşamasında kullanılmak üzere hazırladım. Genel amaçlı bir corpus
 değildir. Modelin Türkçe cevap vermeyi öğrenmesi ayrı bir veri setiyle (Instruction Dataset v1.0,
 `INSTRUCTION_CARD.md`) sağlanıyor; bu corpus alanın kavramlarını, algoritmalarını ve kodunu taşıyor.
 
@@ -140,8 +140,8 @@ döneminde seçilecek modelin bağlam uzunluğuna göre belirlenecek.
 ## Lisans ve kullanım
 
 Bütün kaynaklar açık lisanslı; kaynak bazında lisanslar yukarıdaki tabloda. Vikipedi'den gelen kısım CC
-BY-SA 4.0 olduğundan bu kısmı içeren türetilmiş veri aynı lisansla paylaşılmalı. Veri seti akademik amaçla
-hazırlandı.
+BY-SA 4.0 olduğundan bu kısmı içeren türetilmiş veri aynı lisansla paylaşılmalı. Veri setini akademik amaçla
+hazırladım.
 
 Kişisel veri: final corpus'u e-posta adresi ve telefon numarası için taradım, yok. Hassas kişisel veri
 (sağlık, adres, kimlik) içeren bir kaynak kullanmadım. Geçen kişi adları kamuya açık bilgi: Vikipedi'de ve

@@ -2,8 +2,8 @@
 
 ## Amaç
 
-Bu veri seti, "Veri Yapıları ve Algoritmalar" dersini alan bir öğrencinin sorularını Türkçe cevaplayan bir
-dil modelinin supervised fine-tuning (SFT) aşaması için hazırlandı. Domain Corpus v1.0 (`DATASET_CARD.md`)
+Bu veri setini, "Veri Yapıları ve Algoritmalar" dersini alan bir öğrencinin sorularını Türkçe cevaplayan bir
+dil modelinin supervised fine-tuning (SFT) aşaması için hazırladım. Domain Corpus v1.0 (`DATASET_CARD.md`)
 modele alan bilgisini taşıyor; bu set modele öğrencinin isteğine uygun biçimde, Türkçe, kaynağa dayanarak
 ve bilmediğini söyleyerek cevap vermeyi öğretiyor. Genel amaçlı bir sohbet veri seti değildir.
 
@@ -126,9 +126,9 @@ metinde_yok), `with_context`, `instruction`, `response`, `topic`, `generation_me
 da `manual:<ad>`), `verified`, `judge_model`, `token_count`, `split`. passage metni bu dosyada tutulmuyor;
 `source_document` + `passage_idx` ile `data/instruction/passages.jsonl`'den bulunuyor.
 
-`verified` örneğin bir insan tarafından okunup onaylandığını gösteriyor: yalnızca manuel kontrolde onaylanan
+`verified` örneği benim okuyup onayladığımı gösteriyor: yalnızca manuel kontrolde onayladığım
 151 örnekte `true`. Kalan 3.061 örnek (`verified=false`, `verified_by=auto_judge`) doğrulanmamış değil;
-otomatik kontrollerden ve yargıç modelden geçti, ama insan okumadı. Setteki her örnek iki otomatik aşamadan
+otomatik kontrollerden ve yargıç modelden geçti, ama tek tek okumadım. Setteki her örnek iki otomatik aşamadan
 geçmiş durumda; geçemeyenler setten çıkarıldı.
 
 `data/final/instruction_{train,validation,test}.jsonl` SFT'ye hazır:
@@ -210,7 +210,7 @@ dayanması 6, görev türüne uymama 6, kaynağa dayanmayan ek 5, eksik ya da y�
 `DATASET_CARD.md`) öğretmen modelle üretilmiş türetilmiş içerik; her örnekte kaynak dokümanın id'si
 saklanıyor. Vikipedi'den üretilen örnekler (%67) CC BY-SA 4.0'ın "aynı lisansla paylaş" koşulunu taşır.
 Üretimde Gemini API'nin kullanım koşulları geçerliydi; API'ye yalnızca açık lisanslı kaynak metinler gitti,
-öğrenci ya da kullanıcı verisi gitmedi. Veri seti akademik amaçla hazırlandı; talimat ve cevaplarda e-posta
+öğrenci ya da kullanıcı verisi gitmedi. Veri setini akademik amaçla hazırladım; talimat ve cevaplarda e-posta
 adresi yok (taradım), geçen kişi adları algoritmaları bulan bilim insanları gibi kamuya açık bilgi.
 
 ## Bilinen problemler

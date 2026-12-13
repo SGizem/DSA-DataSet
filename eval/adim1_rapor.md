@@ -6,18 +6,18 @@
 
 | Görev türü | Testte | Seçilen | Seçilenlerden elle onaylı | Elle yazılacak |
 | --- | --- | --- | --- | --- |
-| kavram_aciklama | 70 | 10 | 4 | 5 |
-| coktan_secmeli_soru_uretimi | 47 | 10 | 1 | 5 |
+| kavram_aciklama | 70 | 11 | 4 | 4 |
+| coktan_secmeli_soru_uretimi | 47 | 11 | 1 | 4 |
 | algoritma_izleme | 37 | 10 | 1 | 5 |
-| karsilastirma | 33 | 10 | 0 | 5 |
-| kod_okuma | 30 | 10 | 1 | 5 |
-| karmasiklik_analizi | 32 | 10 | 1 | 5 |
+| karsilastirma | 33 | 11 | 0 | 4 |
+| kod_okuma | 30 | 11 | 1 | 4 |
+| karmasiklik_analizi | 32 | 11 | 1 | 4 |
 | hata_bulma | 21 | 10 | 0 | 5 |
 | yanlis_cevap_aciklama | 9 | 6 | 1 | 9 |
 | bilgi_yetersizligi | 14 | 9 | 1 | 6 |
 | konu_ozeti_anlatim | 16 | 10 | 0 | 5 |
 
-Toplam: 95 seçilen + 55 elle yazılacak = 150 soru.
+Toplam: 100 seçilen + 50 elle yazılacak = 150 soru.
 
 ## Sızıntı kontrolünde takılan instruction_test soruları
 
@@ -129,3 +129,7 @@ instruction_test'in 309 sorusu instruction_train'in 2579 sorusuyla karşılaşt�
 | INS_03078 | karsilastirma | INS_02546 | 8_kelime | 1 the join based implementation has the same |
 | INS_03078 | karsilastirma | INS_01075 | 8_kelime | algorithm for intersection or difference is similar but |
 | INS_03078 | karsilastirma | INS_01415 | 8_kelime | optimal in terms of the number of comparisons |
+
+## Elle yazılan sorular: sızıntı kontrolü
+
+Elle yazdığım 50 soruyu kontrol ettim; takılan yok.

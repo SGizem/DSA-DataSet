@@ -194,7 +194,7 @@ def qc_section(path, checks: list[str], title: str) -> tuple[list[str], dict[str
     all_ok = int((filled[checks] == "1").all(axis=1).sum())
     rows.append(["hepsi başarılı", f"{n(all_ok)}/{n(len(filled))}", pct(all_ok, len(filled))])
     out["all_ok"] = all_ok
-    return [f"{title}: {n(len(filled))} örnek incelendi.", ""] + table(["Kontrol", "Başarılı", "Oran"], rows), out
+    return [f"{title}: {n(len(filled))} örneği inceledim.", ""] + table(["Kontrol", "Başarılı", "Oran"], rows), out
 
 
 def write_samples(records: dict[str, list], cfg: dict[str, Any], seed: int, limit: int | None) -> list[str]:

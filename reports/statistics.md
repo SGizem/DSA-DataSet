@@ -188,7 +188,7 @@ with_context oranı: %40,7 (1.306 örnek)
 
 ## (i) Manuel kalite kontrolü
 
-Corpus manuel kontrolü: 150 örnek incelendi.
+Corpus manuel kontrolü: 150 örneği inceledim.
 
 | Kontrol | Başarılı | Oran |
 | --- | --- | --- |
@@ -200,7 +200,7 @@ Corpus manuel kontrolü: 150 örnek incelendi.
 | metadata_ok | 146/150 | %97,3 |
 | hepsi başarılı | 135/150 | %90,0 |
 
-Instruction manuel kontrolü: 200 örnek incelendi.
+Instruction manuel kontrolü: 200 örneği inceledim.
 
 | Kontrol | Başarılı | Oran |
 | --- | --- | --- |

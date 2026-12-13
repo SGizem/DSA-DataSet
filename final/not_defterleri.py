@@ -160,14 +160,18 @@ YARDIMCI = code('''
         yol = EVAL_GIRDI / "eval_v1.0.jsonl"
         if yol.exists():
             sorular = read_jsonl(yol)
-        elif DENEME:   # küçük deneme Adım 1'den önce yapılabilir: instruction testinden her görev türünden bir soru
-            sorular, turler = [], set()
-            for r in read_jsonl(VERI / "instruction_test.jsonl"):
-                if r["task_type"] not in turler:
-                    turler.add(r["task_type"])
-                    sorular.append({"id": r["id"], "question": r["messages"][0]["content"]})
+        elif DENEME:   # küçük deneme Adım 1'den önce de yapılabilir: soru yerine instruction testi
+            sorular = [{"id": r["id"], "task_type": r["task_type"], "question": r["messages"][0]["content"]}
+                       for r in read_jsonl(VERI / "instruction_test.jsonl")]
         else:
             raise FileNotFoundError("eval/eval_v1.0.jsonl yok: Adım 1 bitmeden bu adıma geçmeyin.")
+        if DENEME:     # küçük denemede her görev türünden bir soru
+            secilen, turler = [], set()
+            for s in sorular:
+                if s["task_type"] not in turler:
+                    turler.add(s["task_type"])
+                    secilen.append(s)
+            sorular = secilen
         return sorular[:N_SORU]
 
 
@@ -448,7 +452,7 @@ ADIM4 = [
         yükselirse Şekil 5'e, hiç düşmezse Şekil 4'e bakın.
 
         **Bu adım bitti mi?** Adapter `models/cpt_adapter`'da; loss eğrisi `eval/loss_egrisi_cpt.png`'de; süre,
-        token sayısı ve son loss değerleri (`eval/cpt_ozet.json`) experiments.md'ye yazıldı.
+        token sayısı ve son loss değerlerini (`eval/cpt_ozet.json`) experiments.md'ye yazdım.
     """),
 ]
 
@@ -663,7 +667,7 @@ ADIM6 = [
         kaydedilen adapter en iyi checkpoint'tir; hangi adımın seçildiğini (`secilen_checkpoint`) not edin.
 
         **Bu adım bitti mi?** `models/sft_adapter` hazır; loss eğrisi `eval/loss_egrisi_sft.png`'de;
-        `eval/sft_ozet.json` experiments.md'ye yazıldı.
+        `eval/sft_ozet.json`'u experiments.md'ye yazdım.
     """),
 ]
 

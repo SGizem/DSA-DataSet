@@ -154,4 +154,4 @@ Aynı dokümanları önce corpus v0.9'da inceledim, bulduğum hataları pipeline
 
 ## Uygulanan işlem
 
-Instruction setinde incelenen 200 örnekten 151 tanesi onaylandı (verified=true, verified_by=manual:Sedef Gizem Orulluoğlu); 49 tanesi manual_rejected sebebiyle setten çıkarıldı (reports/exclusions.csv, aşama manual_qc). Corpus'ta inceleme yalnızca ölçüm için; hatalı dokümanların listesi yukarıda.
+Instruction setinde incelediğim 200 örnekten 151 tanesini onayladım (verified=true, verified_by=manual:Sedef Gizem Orulluoğlu); 49 tanesini manual_rejected sebebiyle setten çıkardım (reports/exclusions.csv, aşama manual_qc). Corpus'taki inceleme yalnızca ölçüm içindi; hatalı dokümanların listesi yukarıda.

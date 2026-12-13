@@ -141,6 +141,19 @@ def main() -> None:
         s3 = np.mean([puan[(i, "S3")]["dogruluk"] for i in ids])
         tur_ozet[t] = {"n": len(ids), "S1": float(s1), "S3": float(s3)}
         lines.append(f"| {t} | {len(ids)} | {s1:.2f} | {s3:.2f} | {s3 - s1:+.2f} |".replace(".", ","))
+    lines += ["", "## Soru kaynağına göre doğruluk", "",
+              "instruction_test soruları S3'ün eğitim verisiyle aynı yoldan üretildi; elle yazılan sorular değil. "
+              "Bilgi yetersizliği soruları hariç.", "",
+              "| Kaynak | Soru | S1 | S3 | Fark (S3 − S1) |", "| --- | --- | --- | --- | --- |"]
+    kaynak_ozet = {}
+    for origin in ("instruction_test", "elle_yazildi"):
+        ids = sorted({r["soru_id"] for r in satirlar if r["origin"] == origin and not r["bilgi"]})
+        if not ids:
+            continue
+        s1 = np.mean([puan[(i, "S1")]["dogruluk"] for i in ids])
+        s3 = np.mean([puan[(i, "S3")]["dogruluk"] for i in ids])
+        kaynak_ozet[origin] = {"n": len(ids), "S1": float(s1), "S3": float(s3)}
+        lines.append(f"| {origin} | {len(ids)} | {s1:.2f} | {s3:.2f} | {s3 - s1:+.2f} |".replace(".", ","))
     lines += ["", "## Fark gerçek mi? (bootstrap, 1.000 tekrar)", "",
               "| Ölçüt | Soru | Ortalama fark (S3 − S1) | %95 aralığı | Sonuç |", "| --- | --- | --- | --- | --- |",
               f"| Doğruluk | {len(f_dog)} | {b_dog[0]:+.3f} | [{b_dog[1]:+.3f}, {b_dog[2]:+.3f}] | {karar(b_dog[1], b_dog[2])} |",
@@ -158,7 +171,7 @@ def main() -> None:
                         cevaplar["S3"][r["soru_id"]], r["not"], "", ""])
 
     (REPO_EVAL / "sonuclar_ozet.json").write_text(json.dumps(
-        {"sistemler": ozet, "gorev_turu": tur_ozet, "olcumler": sonuclar,
+        {"sistemler": ozet, "gorev_turu": tur_ozet, "soru_kaynagi": kaynak_ozet, "olcumler": sonuclar,
          "bootstrap": {"dogruluk": dict(zip(["ortalama", "alt", "ust"], b_dog)),
                        "dogru_ret": dict(zip(["ortalama", "alt", "ust"], b_ret)), "tekrar": N_BOOTSTRAP,
                        "seed": SEED}}, ensure_ascii=False, indent=1), encoding="utf-8")

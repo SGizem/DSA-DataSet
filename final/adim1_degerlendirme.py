@@ -6,11 +6,12 @@
 
 Kararlar (Rehber Adım 1):
 - Toplam 150-250 soru, en az 50'si elle yazılmış, her görev türünden en az 15 soru. instruction_test 309 örnek,
-  tek başına üst sınırı aşıyor; her görev türünden TEST_KOTA kadarı seçilir. Elle yazılacak soru sayısı her türü
-  15'e tamamlayacak kadardır (en az ELLE_EN_AZ_TUR); bilgi_yetersizligi'nde Rehber'in saydığı üç çeşit
-  (alan dışı, cevabı corpus'ta olmayan, yanlış bilgi içeren) ikişer soruyla.
-- Seçim seed'li; her türde önce vizede elle onaylanmış (verified=true) örnekler alınır, çünkü onların referans
-  cevabını bir insan okudu.
+  tek başına üst sınırı aşıyor; her görev türünden TEST_KOTA kadarı seçilir (testte çok örneği olan beş türden 11,
+  diğerlerinden 10). Elle yazılacak soru sayısı her türü 15'e tamamlayacak kadardır (en az ELLE_EN_AZ_TUR);
+  bilgi_yetersizligi'nde Rehber'in saydığı üç çeşit (alan dışı, cevabı corpus'ta olmayan, yanlış bilgi içeren)
+  ikişer soruyla. Böylece 100 seçilen + 50 elle yazılmış = 150 soru: Rehber'in iki alt sınırı.
+- Seçim seed'li; her türde önce vizede elle onayladığım (verified=true) örnekler alınır, çünkü onların referans
+  cevabını ben okudum.
 - Sızıntı kontrolü (Rehber'deki iki kontrol): soru eğitim sorularından biriyle birebir aynıysa ya da art arda
   8 kelimesi bir eğitim sorusunda da geçiyorsa takılır. Takılan instruction_test soruları seçilmez (yerine aynı
   türden sıradaki aday gelir); takılan elle yazılmış sorular yeniden yazılır ya da okunup gerçekten farklı
@@ -26,10 +27,12 @@ from collections import Counter
 from final.ortak import (DRIVE_EVAL, REPO_EVAL, SEED, TASK_TYPES, VIZE_FINAL, leakage_findings, read_jsonl,
                          write_jsonl)
 
-TEST_KOTA = 10                      # her görev türünden instruction_test'ten seçilecek soru
+TEST_KOTA = {t: 10 for t in TASK_TYPES}   # her görev türünden instruction_test'ten seçilecek soru
+TEST_KOTA.update({t: 11 for t in ("kavram_aciklama", "coktan_secmeli_soru_uretimi", "karsilastirma",
+                                  "karmasiklik_analizi", "kod_okuma")})   # testte 30'dan çok örneği olanlar
 BILGI_ALT_KOTA = {"metinde_yok": 4, "alan_disi": 6}   # bilgi_yetersizligi'nin 10 sorusu (testte 4 metinde_yok var)
 HEDEF_TUR = 15                      # Rehber: her görev türünden en az 15 soru
-ELLE_EN_AZ_TUR = 5                  # her türe en az bu kadar elle yazılmış soru
+ELLE_EN_AZ_TUR = 4                  # her türe en az bu kadar elle yazılmış soru
 ELLE_BILGI = ["alan_disi", "alan_disi", "corpusta_yok", "corpusta_yok", "yanlis_bilgi", "yanlis_bilgi"]
 TOPLAM_ARALIK = (150, 250)
 ELLE_EN_AZ = 50
@@ -83,7 +86,7 @@ def aday() -> None:
         if task == "bilgi_yetersizligi":
             quotas = dict(BILGI_ALT_KOTA)
         else:
-            quotas = {"": TEST_KOTA}
+            quotas = {"": TEST_KOTA[task]}
         for i in pool:
             sub = full[i]["subtype"] if task == "bilgi_yetersizligi" else ""
             if quotas.get(sub, 0) <= 0:
@@ -249,15 +252,17 @@ def birlestir(keep: set[str]) -> None:
         if per_task[t] < HEDEF_TUR:
             problems.append(f"{t}: {per_task[t]} soru < {HEDEF_TUR}")
 
-    with open(RAPOR, "a", encoding="utf-8") as f:
-        f.write("\n## Elle yazılan sorular: sızıntı kontrolü\n\n")
-        if not findings:
-            f.write(f"{len(written)} elle yazılmış soru kontrol edildi; takılan yok.\n")
-        else:
-            f.write("| Soru | Eğitimdeki eşi | Tür | Ortak kelimeler | Karar |\n| --- | --- | --- | --- | --- |\n")
-            for x in findings:
-                karar = "okundu, farklı bulundu, tutuldu" if x["eval_id"] in keep else "yeniden yazılacak"
-                f.write(f"| {x['eval_id']} | {x['train_id']} | {x['tur']} | {x['ortak']} | {karar} |\n")
+    baslik = "\n## Elle yazılan sorular: sızıntı kontrolü\n\n"
+    rapor = RAPOR.read_text(encoding="utf-8").split(baslik)[0]   # birleştirme yeniden çalışırsa bölüm tek kalsın
+    bolum = [baslik]
+    if not findings:
+        bolum.append(f"Elle yazdığım {len(written)} soruyu kontrol ettim; takılan yok.\n")
+    else:
+        bolum.append("| Soru | Eğitimdeki eşi | Tür | Ortak kelimeler | Karar |\n| --- | --- | --- | --- | --- |\n")
+        for x in findings:
+            karar = "okudum, farklı buldum, tuttum" if x["eval_id"] in keep else "yeniden yazacağım"
+            bolum.append(f"| {x['eval_id']} | {x['train_id']} | {x['tur']} | {x['ortak']} | {karar} |\n")
+    RAPOR.write_text(rapor + "".join(bolum), encoding="utf-8")
 
     if problems or open_flags:
         for p in problems:
