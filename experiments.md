@@ -1287,3 +1287,15 @@ geçiyor. Değişken adlarını değiştirip yeniden yazdım; son sette takılan
 final.adim1_degerlendirme birlestir` → `eval/eval_v1.0.jsonl`: 150 soru, her görev türünden 15. Rehber'in bitiş
 ölçütleri: 150–250 soru, en az 50'si elle yazılmış, tür başına en az 15, takılan soru yok. Kartı `EVAL_CARD.md`.
 Küçük denemede not defterleri bu setten her görev türünden bir soru alıyor.
+
+## 14.12.2026 — Colab'da küçük deneme: Adım 2 geçti, Adım 4'te torchao hatası
+
+Adım 2'nin küçük denemesini (Qwen3-0.6B, 20 metin, ders başına 10 TurkishMMLU sorusu, 10 soru) Colab'da T4'te
+çalıştırdım; hatasız bitti: S0 alan perplexity 5,35, genel 17,01, TurkishMMLU %32,2; S1 TurkishMMLU %27,8;
+`cevaplar_S1.jsonl`'da 10 cevap (5'i 512 token sınırına ulaştı; 0.6B modelin cevapları tutarsız ve tekrarlı, bu
+deneme yalnızca kodun çalıştığını sınıyor). Adım 4'te `SFTTrainer` LoRA'yı bağlarken durdu: `ImportError: Found an
+incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported`. Colab'da hazır
+kurulu gelen torchao eski; PEFT 0.21.2 LoRA katmanlarını kurarken torchao'yu bulursa sürümüne bakıyor ve eskiyse
+hata veriyor (yerel denemede torchao kurulu olmadığı için çıkmamıştı). torchao'yu kullanmıyorum; kurulum hücresine
+`pip uninstall -y torchao` ekledim, PEFT onu bulamayınca atlıyor. Pip'in `cudf-cu13`/`pyarrow` uyarısı da Colab'ın
+hazır paketinden geliyor, cudf'u kullanmadığım için etkisi yok.

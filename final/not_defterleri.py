@@ -31,6 +31,9 @@ def code(text: str) -> dict:
 KURULUM = code('''
     # KURULUM — Rehber §3'teki sürümler. Sürüm belirtilmezse bir ay sonra aynı kod hata verebilir.
     !pip install -q "transformers==5.22.1" "trl==1.17.1" "peft==0.21.2" "datasets==5.1.0" "accelerate==1.15.0" "lm_eval==0.4.13"
+    # Colab'da hazır gelen torchao 0.10 eski: PEFT 0.21.2 LoRA'yı bağlarken torchao'yu bulursa sürümüne bakıp
+    # ImportError veriyor (0.16 ve üstünü istiyor). Biz torchao kullanmıyoruz; kaldırınca PEFT onu atlıyor.
+    !pip uninstall -y -q torchao
 ''')
 
 AYARLAR = code(f'''
