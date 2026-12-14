@@ -1332,3 +1332,47 @@ son adım (`checkpoint-38`). 3,4 dakika sürdü.
 Düzeltme: 13.12.2026 kaydında 1.024 token'ı aşan eğitim örneği sayısını 73 yazmışım; not defterindeki sayım 72
 çıktı. Yerelde iki yolla yeniden saydım (not defterinin yöntemi ve TRL'in eğitimde kullandığı şablon), ikisi de
 eğitimde 72, doğrulamada 10. Doğrusu 72; eğitimde 2.507 örnek kalıyor.
+
+## 15.12.2026 — Küçük denemede S3 cevaplarını bitirmedi: `<|im_end|>` öğrenilmemiş
+
+Adım 7'nin küçük denemesi hatasız bitti (S3 TurkishMMLU %34,4) ama 10 sorunun 10'unda da cevap 512 token sınırına
+kadar sürdü (`im_end_ile_bitti` hep False); duman testinde cevaptan sonra tekrar eden cümleler ve Arapça karakterler
+geldi. Rehber'in sorun giderme tablosundaki "Model cevabı bitirmiyor" durumu. Eğitim ayarları doğruydu
+(`eos_token="<|im_end|>"`, gözle kontrolde `<|im_end|>` loss'a giriyordu, S3'ün `generation_config`'inde bitiş
+işareti `<|im_end|>`); sebebi aramak için yerelde ölçtüm.
+
+- Base modelde (Qwen3-0.6B-Base) cevabın bittiği yerde bir sonraki token'ın `<|im_end|>` olma olasılığı yaklaşık
+  10^-9,4; en olası token çoğu zaman `<|endoftext|>` (0,07–0,49). Instruct modelde (S1) aynı yerde 1,000.
+- `<|im_end|>`'in embedding satırının büyüklüğü (norm) 0,35; bütün satırların ortalaması 0,96, `<|endoftext|>`
+  1,10. Base model bu işareti ön eğitimde neredeyse hiç görmemiş. Qwen3-0.6B'de giriş embedding'i ile çıkış katmanı
+  (lm_head) aynı matris; LoRA ikisine de dokunmuyor, yani yalnızca LoRA ile bu satır hiç değişmiyor.
+- Yalnızca LoRA ile (r=16, öğrenme hızı 1e-4, 2'şer kısa örnek) 120 adım eğittim: olasılık 10^-9,4'ten 10^-4,5
+  civarına çıkıp orada kaldı; 10 örnek cevabın hiçbirinin sonunda `<|im_end|>` en olası token olmadı (0/10). Bu
+  arada `<|endoftext|>`'in olasılığı sıfıra indi, yani model eski durma işaretini bırakıp yenisini öğrenemedi;
+  küçük denemedeki S3'te gördüğüm de buydu.
+- Aynı denemeyi PEFT'in `trainable_token_indices` ayarıyla tekrarladım: LoRA'ya ek olarak dört özel işaretin
+  (`<|im_start|>`, `<|im_end|>`, `<think>`, `</think>`) embedding satırları da eğitiliyor. 40. adımda 1/10, 50. adımda
+  7/10, 60. adımda 8/10 örnekte `<|im_end|>` en olası token oldu (ortalama olasılık 10^-1,25).
+
+Rehber'in Adım 6 tablosuna bu yüzden tek bir ayar ekledim: `trainable_token_indices` (0.6B'de 4 × 1.024 = 4.096,
+1.7B'de 4 × 2.048 = 8.192 ek parametre). Bunu da yerelde denetledim: eğitilen satırlar fp16 modelde de float32
+kalıyor, çıkış katmanı giriş katmanıyla aynı eğitilen satırları kullanıyor, birleştirip (merge) kaydedip yeniden
+yüklediğimde çıktılar aynı kalıyor ve `<|im_end|>` satırı gerçekten değişmiş oluyor. Model Card'da bu sapmayı
+yazacağım.
+
+Bu ayar TRL 1.17.1 ile doğrudan çalışmadı: `SFTTrainer` loss'u hızlı hesaplamak için çıkış katmanının ağırlığını
+doğrudan okuyor (`lm_head.weight`, `lm_head.bias`); PEFT'in sarmaladığı katmanda bu yol hem eğitilen satırları
+atlıyor hem de `AttributeError: 'TrainableTokensWrapper' object has no attribute 'bias'` hatası veriyor. Adım 6'da
+`SFTTrainer`'dan türettiğim `SFTEgitici` sınıfında loss'u modelin kendi standart hesabıyla alıyorum (etiketi -100
+olmayan token'ların ortalaması). İki yolun aynı şeyi ölçtüğünü yalnızca LoRA'lı bir modelde aynı batch üzerinde
+kontrol ettim: TRL'in loss'u 3,165471, standart loss 3,165447. Özel işaretlerle 4 adımlık denemede dört satırın da
+değiştiğini gördüm. Doğrulamada yalnızca loss hesaplansın diye `prediction_loss_only=True` ekledim (yoksa bütün
+çıktılar bellekte biriktiriliyor).
+
+Ayrıca CPT ve SFT eğitim hücrelerine bir kontrol ekledim: `DEVAM = False` iken çıktı klasöründe eski checkpoint
+varsa ya da `DEVAM = True` iken hiç checkpoint yoksa eğitim başlamadan açıklamalı bir hatayla duruyor. Yarıda kesme
+denemesinden sonra not defterini `DEVAM = True` ile bırakmıştım; bu kontrol böyle bir karışıklığı eğitimden önce
+yakalıyor.
+
+Küçük denemedeki SFT çıktıları (`sft_checkpoints`, `sft_adapter`, `domain_assistant_v1.0`, `cevaplar_S3.jsonl`)
+eski ayarla üretildiği için onları siliyorum ve Adım 6 ile 7'nin küçük denemesini yeni ayarla tekrarlıyorum.

@@ -256,6 +256,19 @@ YARDIMCI = code('''
         plt.savefig(dosya, dpi=150)
         plt.show()
         print("Kaydedildi:", dosya)
+
+
+    def checkpoint_kontrol(klasor, devam):
+        """Eğitimden önce: DEVAM ayarı klasördeki checkpoint'lerle uyuşuyor mu? Yanlışlıkla eski bir eğitimin
+        üstüne yeni eğitim başlatmayı ya da checkpoint yokken devam etmeye çalışmayı önler."""
+        eski = sorted(Path(klasor).glob("checkpoint-*")) if Path(klasor).exists() else []
+        if devam and not eski:
+            raise RuntimeError(f"DEVAM = True ama {klasor} içinde checkpoint yok. Baştan eğitmek için DEVAM = False yapın.")
+        if not devam and eski:
+            raise RuntimeError(f"{klasor} içinde önceki bir eğitimin checkpoint'leri var: {[p.name for p in eski]}. "
+                               "Oturum yarıda kapandıysa DEVAM = True yapın; baştan eğitmek istiyorsanız bu "
+                               "klasörü Drive'dan silin.")
+        print("Checkpoint'ten devam:" if devam else "Baştan eğitim; klasör boş:", klasor)
 ''')
 
 
@@ -430,6 +443,7 @@ ADIM4 = [
     '''),
     code('''
         DEVAM = False   # oturum kapandıysa True
+        checkpoint_kontrol(ayar.output_dir, DEVAM)
         t0 = time.time()
         trainer.train(resume_from_checkpoint=True if DEVAM else None)
         sure = time.time() - t0
@@ -598,13 +612,36 @@ ADIM6 = [
         `assistant_only_loss=True`: loss yalnızca cevaptaki token'lardan hesaplanır. `eos_token="<|im_end|>"`:
         model cevabını bitirince durmayı öğrenir. `load_best_model_at_end=True`: eğitim sonunda doğrulama loss'unun
         en düşük olduğu checkpoint seçilir.
+
+        Rehber tablosuna eklediğim tek ayar `trainable_token_indices`: sohbet şablonunun dört özel işaretinin
+        (`<|im_start|>`, `<|im_end|>`, `<think>`, `</think>`) embedding satırları da eğitilir (birkaç bin parametre).
+        Base modelde bu satırlar neredeyse hiç eğitilmemiş; yalnızca LoRA ile model `<|im_end|>` üretmeyi öğrenemedi
+        ve küçük denemede hiçbir cevap durmadı (ölçümler experiments.md'de).
+
+        Bu ayarla TRL 1.17.1'in kendi loss hesabı uyumsuz: TRL loss'u hızlandırmak için çıkış katmanının ağırlığını
+        doğrudan okuyor, böylece özel işaretlere yapılan değişikliği görmüyor ve hata veriyor. Bu yüzden `SFTEgitici`
+        sınıfında loss'u modelin kendi standart hesabıyla aldırıyorum (yalnızca LoRA'yla iki yolun aynı loss'u verdiğini
+        kontrol ettim). `prediction_loss_only=True`: doğrulamada yalnızca loss hesaplanır, bütün çıktılar bellekte
+        biriktirilmez.
     """),
     code('''
         from peft import LoraConfig
+        from transformers import Trainer
         from trl import SFTConfig, SFTTrainer
 
-        model = AutoModelForCausalLM.from_pretrained(str(DOMAIN_BASE), dtype=DTYPE)
-        lora = LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM")
+        class SFTEgitici(SFTTrainer):
+            # TRL'in hızlı loss'u lm_head.weight'i doğrudan okuyor ve özel işaretlerin eğitilen satırlarını atlıyor.
+            # Loss'u modelin kendi hesabıyla alıyorum: etiketi -100 olmayan (cevap) token'ların ortalaması.
+            def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+                inputs["use_cache"] = False
+                return Trainer.compute_loss(self, model, inputs, return_outputs=return_outputs,
+                                            num_items_in_batch=num_items_in_batch)
+
+        model =AutoModelForCausalLM.from_pretrained(str(DOMAIN_BASE), dtype=DTYPE)
+        OZEL = tok.convert_tokens_to_ids(["<|im_start|>", "<|im_end|>", "<think>", "</think>"])
+        assert tok.unk_token_id not in OZEL and len(set(OZEL)) == 4, OZEL
+        lora = LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM",
+                          trainable_token_indices=OZEL)
         ayar = SFTConfig(
             output_dir=str(MODELLER / "sft_checkpoints"),
             assistant_only_loss=True,
@@ -619,11 +656,12 @@ ADIM6 = [
             fp16=FP16, bf16=False,
             eval_strategy="steps", eval_steps=SFT_ADIM, save_steps=SFT_ADIM, save_total_limit=3,
             load_best_model_at_end=True,
+            prediction_loss_only=True,
             logging_steps=SFT_LOG,
             report_to="tensorboard",
             seed=SEED,
         )
-        trainer = SFTTrainer(model=model, args=ayar, train_dataset=sft_train, eval_dataset=sft_val,
+        trainer = SFTEgitici(model=model, args=ayar, train_dataset=sft_train, eval_dataset=sft_val,
                              processing_class=tok, peft_config=lora)
         trainer.model.print_trainable_parameters()
         print("LoRA parametrelerinin hassasiyeti:", {p.dtype for p in trainer.model.parameters() if p.requires_grad})
@@ -647,7 +685,8 @@ ADIM6 = [
         %tensorboard --logdir "{MODELLER}/sft_checkpoints"
     '''),
     code('''
-        DEVAM = False
+        DEVAM = False   # oturum kapandıysa True
+        checkpoint_kontrol(ayar.output_dir, DEVAM)
         t0 = time.time()
         trainer.train(resume_from_checkpoint=True if DEVAM else None)
         sure = time.time() - t0
