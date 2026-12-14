@@ -1319,3 +1319,16 @@ cümlesini S0 "negatif ağırlıklı graflarda çalışır" diye, S2 "en kısa y
 cümlesini S0 bir sayı dizisiyle, S2 bir sonraki boş yuvayı arayıp tablonun başına sarmayı anlatarak sürdürdü.
 TurkishMMLU'daki 2,2 puanlık fark denemede gürültü: ders başına 10 soru var, 2 soruluk fark ortalamada 2,2 puan
 ediyor. Asıl ölçümde ders başına 100 soru (toplam 900) kullanılacak.
+
+Adım 6'nın küçük denemesi (300 eğitim, 50 doğrulama örneği, 2 epoch, 38 adım) hatasız bitti; Rehber §4'ün istediği
+yarıda kesme denemesini burada yaptım. Eğitim 12. adımdayken Colab oturumunu bilerek sonlandırdım, `DEVAM = True`
+ile yeniden çalıştırdım; eğitim `checkpoint-10`'dan devam etti (ilerleme çubuğu 12/38'den sürdü; log geçmişinde
+1–10. adımlar checkpoint'ten geliyor, öğrenme hızı da kaldığı yerden devam ediyor: 10. adımda 9,10e-5, 12. adımda
+8,54e-5, kosinüs eğrisiyle 38. adımda sıfıra yakın). Gözle kontrolde loss'a giren kısım yalnızca boş `<think>`
+bloğu, cevap ve `<|im_end|>`; sistem mesajı ve soru girmiyor. Eğitilen parametre 10.092.544 (%1,7), LoRA float32.
+Doğrulama loss'u 1,944 (10. adım) → 1,858 → 1,829 → 1,827 (38. adım); her ölçümde düştüğü için en iyi checkpoint
+son adım (`checkpoint-38`). 3,4 dakika sürdü.
+
+Düzeltme: 13.12.2026 kaydında 1.024 token'ı aşan eğitim örneği sayısını 73 yazmışım; not defterindeki sayım 72
+çıktı. Yerelde iki yolla yeniden saydım (not defterinin yöntemi ve TRL'in eğitimde kullandığı şablon), ikisi de
+eğitimde 72, doğrulamada 10. Doğrusu 72; eğitimde 2.507 örnek kalıyor.
