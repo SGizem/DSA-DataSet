@@ -1310,3 +1310,12 @@ makale, token'ların %15,4'ü) ve S0'ın genel Türkçe metinde loss'u alan metn
 karşı 1,68). Her adım 16 bloğun ortalaması olduğu için Vikipedi bloklarının hangi adıma düştüğüne göre eğitim loss'u
 iniş çıkış yapıyor. Asıl CPT'de de eğitim eğrisinin doğrulamanın üstünde olmasını bekliyorum; bu bir aşırı öğrenme
 (overfitting) ya da hata işareti değil, iki kümenin içeriği farklı.
+
+Adım 5'in küçük denemesi de hatasız bitti. S0 → S2: alan perplexity 5,354 → 5,317, genel perplexity 17,014 → 16,903,
+TurkishMMLU %32,2 → %30,0. 9 adımlık eğitimden büyük fark beklemiyordum; denemede baktığım şey birleştirmenin
+(merge) gerçekten işlemesiydi: S2'nin sayıları ve cümle tamamlamaları S0'ınkinden farklı, yani ölçtüğüm model
+adapter'ı içeriyor. Dört cümle başlangıcının ikisinde S2'nin devamı değişti ve ikisi de alana daha uygun: Dijkstra
+cümlesini S0 "negatif ağırlıklı graflarda çalışır" diye, S2 "en kısa yol bulunamaz" diye tamamladı; linear probing
+cümlesini S0 bir sayı dizisiyle, S2 bir sonraki boş yuvayı arayıp tablonun başına sarmayı anlatarak sürdürdü.
+TurkishMMLU'daki 2,2 puanlık fark denemede gürültü: ders başına 10 soru var, 2 soruluk fark ortalamada 2,2 puan
+ediyor. Asıl ölçümde ders başına 100 soru (toplam 900) kullanılacak.
