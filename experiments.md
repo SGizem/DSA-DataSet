@@ -1299,3 +1299,14 @@ kurulu gelen torchao eski; PEFT 0.21.2 LoRA katmanlarını kurarken torchao'yu b
 hata veriyor (yerel denemede torchao kurulu olmadığı için çıkmamıştı). torchao'yu kullanmıyorum; kurulum hücresine
 `pip uninstall -y torchao` ekledim, PEFT onu bulamayınca atlıyor. Pip'in `cudf-cu13`/`pyarrow` uyarısı da Colab'ın
 hazır paketinden geliyor, cudf'u kullanmadığım için etkisi yok.
+
+Kurulum hücresini düzelttikten sonra Adım 4'ün küçük denemesi hatasız bitti: 50 doküman → 144 blok × 1.024 token
+(147.456 token), 9 adım, 2,0 dakika; eğitilen parametre 20.185.088 (%3,3), LoRA parametreleri float32. Eğitim
+loss'u 1,89 → 2,02 arasında iniş çıkış yaptı, doğrulama loss'u 1,5965 → 1,5936 (her ölçümde biraz düştü); adapter,
+`checkpoint-8` ve `checkpoint-9` Drive'a kaydedildi. 9 adımlık eğitim eğrinin biçimi hakkında bir şey söylemiyor;
+eğri yorumu asıl CPT'de (yaklaşık 81 adım). Eğitim loss'unun doğrulamanın üstünde kalmasının sebebini ölçtüm:
+doğrulama kümesi yalnızca corpus'tan, eğitim kümesinde ise genel Türkçe Vikipedi de var (denemedeki 50 dokümanda 7
+makale, token'ların %15,4'ü) ve S0'ın genel Türkçe metinde loss'u alan metninden çok daha yüksek (Adım 2: 2,83'e
+karşı 1,68). Her adım 16 bloğun ortalaması olduğu için Vikipedi bloklarının hangi adıma düştüğüne göre eğitim loss'u
+iniş çıkış yapıyor. Asıl CPT'de de eğitim eğrisinin doğrulamanın üstünde olmasını bekliyorum; bu bir aşırı öğrenme
+(overfitting) ya da hata işareti değil, iki kümenin içeriği farklı.
