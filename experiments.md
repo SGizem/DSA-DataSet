@@ -1402,3 +1402,16 @@ cümlenin bittiği yer ("... T(n) <= O(n log n) çıkardı." ve "... hiçbir sol
 orada bir cümle daha sürüyor. Yani en kötü durumda bazı cevaplar bir açıklama cümlesi kısa kalabilir, cümle ortasında
 kesilmiyor. Bu ölçüm 0.6B'de ve 220 token'ı aşmayan örneklerde; 1.7B'deki asıl eğitimde cevap uzunluklarına ve
 `im_end_ile_bitti` oranına ayrıca bakacağım.
+
+10 kat öğrenme hızıyla Adım 6 ve 7'nin küçük denemesini yeniden çalıştırdım. Doğrulama loss'u 1,763 → 1,681 → 1,658
+→ 1,655 (aynı gün eski ayarla 1,919 → 1,764; farkın büyük kısmı `<|im_end|>`'in artık öğrenilmesi). S3'ün 10
+cevabından 7'si `<|im_end|>`'de durdu (107–201 token); önceki iki denemede 0/10'du. Duramayan 3 cevabın üçü de
+tekrar döngüsü: model bir cümleyi ya da kelimeyi ("boyutlu boyutlu ...") 512 token boyunca tekrarlıyor, cevabın sonuna
+hiç varmıyor. Bu, durma işaretinin öğrenilmemesi değil; Rehber'in sorun tablosundaki "aynı cümleyi tekrar tekrar
+yazıyor" durumu (yetersiz eğitim). Küçük denemede 0.6B model 300 örnekle 38 adım eğitildi; karşılaştırma için aynı
+denemede Qwen'in kendi sohbet modeli S1 (Qwen3-0.6B) de 10 cevabın 5'inde 512 token sınırına ulaşmıştı. Rehber
+cevap üretirken rastgelelik kullanmamayı (`do_sample=False`) ve S1 ile S3'te aynı ayarları istediği için tekrar
+cezası gibi bir üretim ayarı eklemiyorum; asıl eğitimde tekrar eden cevapları hata analizinde "tekrar eden veya yarım
+kalan cevap" olarak sayacağım. Küçük deneme amacına ulaştı: bütün not defterleri Colab'da hatasız çalışıyor, eğitim
+yarıda kesilince kaldığı yerden devam ediyor, S3 Türkçe ve konuyla ilgili cevap veriyor ve cevabı bitirince duruyor.
+Asıl eğitime (`DENEME = False`, Qwen3-1.7B-Base) geçiyorum.
