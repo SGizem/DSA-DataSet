@@ -1376,3 +1376,29 @@ yakalıyor.
 
 Küçük denemedeki SFT çıktıları (`sft_checkpoints`, `sft_adapter`, `domain_assistant_v1.0`, `cevaplar_S3.jsonl`)
 eski ayarla üretildiği için onları siliyorum ve Adım 6 ile 7'nin küçük denemesini yeni ayarla tekrarlıyorum.
+
+Aynı gün Adım 6 ve 7'nin küçük denemesini yeni ayarla tekrarladım. Doğrulama loss'u 1,919 → 1,810 → 1,768 → 1,764
+(dünkünden belirgin şekilde düşük) ama duman testindeki üç cevap yine durmadı; birinde model cevabı bitirip
+`<|im_end|>` yerine ⚡ yazmaya başladı. Küçük denemenin öğrenme hızı eğrisini (38 adım, kosinüs, ısınma %3) yerelde
+taklit ettim (0.6B-Base, 2'şer örnek, 10 ayrı örnekte ölçüm):
+
+| 38 adım | özel işaretlerin öğrenme hızı 1e-4 | 1e-3 |
+|---|---|---|
+| cevabın sonunda `<|im_end|>` en olası token | 0/10 | 10/10 |
+| ortalama log10 p(`<|im_end|>`) cevabın sonunda | −4,16 | −0,19 |
+| `<|im_end|>` satırının normu (başta 0,350) | 0,348 | 0,402 |
+
+1e-4'le Colab'daki sonucun aynısı çıktı: dört satır 38 adımda neredeyse hiç değişmiyor. Küçük deneme kısa olduğu
+için durmayı göremiyorum, yani asıl eğitimden önce sınayamıyorum. Bu yüzden özel işaretlerin satırlarına ayrı bir
+parametre grubunda 10 kat öğrenme hızı veriyorum (`OZEL_LR_KAT = 10`, `SFTEgitici.create_optimizer`); LoRA'nın
+öğrenme hızı Rehber'deki gibi 1e-4, kosinüs eğrisi iki gruba da uygulanıyor (checkpoint'teki optimizer durumunda iki
+hızın oranını kontrol ettim).
+
+Yüksek öğrenme hızının riski modelin cevabın ortasında durması. Bunu asıl eğitimin uzunluğunda (314 adım) aynı
+yöntemle ölçtüm. Her ölçümde 10 cevabın 9'unda ya da 10'unda model doğru yerde duruyor (son adımda 10/10,
+ortalama olasılık 0,72); `<|im_end|>` satırının normu 0,35 → 0,47, büyük bir sıçrama yok. Cevapların içinde
+`<|im_end|>`'in en olası olduğu yer sayısı 3, 4, 1, 1, 1, 2 (52 adımda bir). Son adımda iki yer kaldı, ikisi de bir
+cümlenin bittiği yer ("... T(n) <= O(n log n) çıkardı." ve "... hiçbir sol çocuk kırmızı olamaz."); referans cevap
+orada bir cümle daha sürüyor. Yani en kötü durumda bazı cevaplar bir açıklama cümlesi kısa kalabilir, cümle ortasında
+kesilmiyor. Bu ölçüm 0.6B'de ve 220 token'ı aşmayan örneklerde; 1.7B'deki asıl eğitimde cevap uzunluklarına ve
+`im_end_ile_bitti` oranına ayrıca bakacağım.

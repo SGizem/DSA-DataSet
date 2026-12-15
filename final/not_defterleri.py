@@ -623,6 +623,10 @@ ADIM6 = [
         sınıfında loss'u modelin kendi standart hesabıyla aldırıyorum (yalnızca LoRA'yla iki yolun aynı loss'u verdiğini
         kontrol ettim). `prediction_loss_only=True`: doğrulamada yalnızca loss hesaplanır, bütün çıktılar bellekte
         biriktirilmez.
+
+        Özel işaretlerin satırları LoRA'nın öğrenme hızıyla (1e-4) çok yavaş değişiyor: küçük denemede 38 adımdan sonra
+        yine hiçbir cevap durmadı. Bu dört satıra 10 kat öğrenme hızı veriyorum (`OZEL_LR_KAT`); LoRA'nın öğrenme hızı
+        Rehber'deki gibi 1e-4. Eğitim başlarken iki öğrenme hızı da yazdırılır.
     """),
     code('''
         from peft import LoraConfig
@@ -637,7 +641,24 @@ ADIM6 = [
                 return Trainer.compute_loss(self, model, inputs, return_outputs=return_outputs,
                                             num_items_in_batch=num_items_in_batch)
 
-        model =AutoModelForCausalLM.from_pretrained(str(DOMAIN_BASE), dtype=DTYPE)
+            # Özel işaretlerin satırlarını ayrı bir parametre grubuna alıp OZEL_LR_KAT kat öğrenme hızı veriyorum.
+            # Kosinüs eğrisi her grubun kendi başlangıç hızına uygulanır.
+            def create_optimizer(self, model=None):
+                opt = super().create_optimizer(model)
+                if not any(g.get("ozel_isaretler") for g in opt.param_groups):
+                    ozel = {id(p) for n, p in self.model.named_parameters() if p.requires_grad and "trainable_tokens" in n}
+                    ayrilan = [p for g in opt.param_groups for p in g["params"] if id(p) in ozel]
+                    for g in opt.param_groups:
+                        g["params"] = [p for p in g["params"] if id(p) not in ozel]
+                    assert len(ayrilan) == len(ozel) > 0, (len(ayrilan), len(ozel))
+                    opt.add_param_group({"params": ayrilan, "lr": self.args.learning_rate * OZEL_LR_KAT,
+                                         "weight_decay": 0.0, "ozel_isaretler": True})
+                    print("Öğrenme hızları: LoRA", self.args.learning_rate, "| özel işaretler",
+                          self.args.learning_rate * OZEL_LR_KAT, "| parametre:", sum(p.numel() for p in ayrilan))
+                return opt
+
+        OZEL_LR_KAT = 10
+        model = AutoModelForCausalLM.from_pretrained(str(DOMAIN_BASE), dtype=DTYPE)
         OZEL = tok.convert_tokens_to_ids(["<|im_start|>", "<|im_end|>", "<think>", "</think>"])
         assert tok.unk_token_id not in OZEL and len(set(OZEL)) == 4, OZEL
         lora = LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM",
