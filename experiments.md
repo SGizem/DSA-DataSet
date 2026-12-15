@@ -1415,3 +1415,30 @@ cezası gibi bir üretim ayarı eklemiyorum; asıl eğitimde tekrar eden cevapla
 kalan cevap" olarak sayacağım. Küçük deneme amacına ulaştı: bütün not defterleri Colab'da hatasız çalışıyor, eğitim
 yarıda kesilince kaldığı yerden devam ediyor, S3 Türkçe ve konuyla ilgili cevap veriyor ve cevabı bitirince duruyor.
 Asıl eğitime (`DENEME = False`, Qwen3-1.7B-Base) geçiyorum.
+
+## 15.12.2026 — Asıl çalışma, Adım 2: S0 ve S1'in ölçümleri
+
+`DENEME = False` ile Adım 2'yi T4'te çalıştırdım (S0 = Qwen3-1.7B-Base, S1 = Qwen3-1.7B). Sonuçlar
+`eval/sonuclar.json`'da:
+
+| Ölçüm | S0 (Qwen3-1.7B-Base) | S1 (Qwen3-1.7B) |
+|---|---|---|
+| Alan perplexity (corpus test kümesi, 58 doküman) | 5,758 | — |
+| Genel perplexity (Vikipedi, 300 makale) | 9,690 | — |
+| TurkishMMLU (5 örnek, 9 ders, tamamı) | %47,22 | %44,67 |
+
+TurkishMMLU'da en düşük dersler matematik (S0 %31) ve fizik (%38), en yüksek felsefe (%69). Sohbet modeli S1 base
+modelden 2,6 puan düşük; bu, sohbet eğitiminin genel bilgiyi biraz azaltabildiğini gösteriyor ve Adım 6'dan sonra
+S3'ü yorumlarken dikkate alacağım. Küçük denemedeki sayılar (0.6B, az doküman) bunlarla karşılaştırılamaz.
+
+S1, 150 sorunun hepsine cevap verdi (58 dakika). 150 cevabın 13'ü `<|im_end|>`'de durdu (202–482 token), 137'si
+512 token sınırına ulaştı. Rehber cevapların yarıda kesilmesini durdurma ayarı sorunu olarak gösterdiği için bunu
+kontrol ettim: üretimde durma işareti `<|im_end|>`, model 13 cevapta cevabı bitirip doğru yerde duruyor, hiçbir
+cevapta kendi kendine yeni soru ya da kullanıcı mesajı yazmıyor, düşünme etiketi yok. Yani durdurma ayarı çalışıyor;
+cevapların kesilmesinin sebebi modelin kendisi. Qwen3-1.7B başlıklı, emojili, uzun markdown cevaplar yazıyor; duran
+cevaplar bile 400 token civarında. Kesilen cevapların bir kısmı (150'de 16'sı, en az bir cümleyi üç kez yazan) tekrar
+döngüsüne giriyor; örneğin EV012'de aynı iki çoktan seçmeli soruyu sırayla tekrar yazıyor, EV130'da aynı ifadeyi
+cümle sonuna varmadan tekrarlıyor. Görev türlerine göre en çok duran kod okuma (15'te 4) ve karmaşıklık analizi
+(15'te 3); kavram açıklama, karşılaştırma, konu özeti ve soru üretiminde hiç durmadı. Rehber 512 token sınırını ve
+rastgelelik kullanmamayı sabit istediği için ayar değiştirmiyorum; bunlar S1'in gerçek zayıflıkları ve puanlamada
+kapsam ve hata analizinde ("tekrar eden veya yarım kalan cevap") görünecek. S3 aynı ayarlarla cevap verecek.
