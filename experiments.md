@@ -1479,3 +1479,36 @@ perplexity'si ve TurkishMMLU puanıyla ölçeceğim. Genel perplexity belirgin �
 tablosundaki çözümü uygulayacağım: genel Türkçe payını %10'dan %20'ye çıkarıp CPT'yi tekrarlamak (yaklaşık yarım
 saatlik bir eğitim). CPT'nin gerçekten işe yarayıp yaramadığını Adım 5'te S2'nin alan ve genel perplexity'sini ve
 TurkishMMLU puanını S0 ile karşılaştırarak göreceğim.
+
+## 16.12.2026 — Asıl çalışma, Adım 5: Domain Base v1.0 (S2)
+
+CPT adapter'ını S0 ile birleştirip `models/domain_base_v1.0`'a kaydettim (float16, 3,44 GB). S2'yi Adım 2'deki
+fonksiyonlarla, aynı metinlerde ve aynı TurkishMMLU ayarlarıyla ölçtüm:
+
+| Ölçüm | S0 | S2 | Fark |
+|---|---|---|---|
+| Alan perplexity (corpus test kümesi) | 5,758 | 5,586 | −0,173 (%3,0 düşüş) |
+| Genel perplexity (Türkçe Vikipedi, 300 makale) | 9,690 | 9,542 | −0,149 (%1,5 düşüş) |
+| TurkishMMLU | %47,22 | %46,89 | −0,33 puan |
+
+Rehber'in üç beklentisine göre:
+
+- **Alan perplexity'si düştü.** Düşüş Rehber'in örneğindeki kadar büyük değil (orada 9,8 → 6,4). Sebebi
+  corpus'umun yapısı: 1,2 milyon token, örnekteki 18 milyonun on beşte biri, ve çoğu İngilizce ders kitabı metni.
+  S0 bu tür metni zaten iyi tahmin ediyor (başlangıç perplexity'si 5,76; örnekte 9,8), öğrenecek yer daha az.
+  Doğrulama loss'u eğitim boyunca her ölçümde düştüğü için (Adım 4) bu düşüş rastgele değil.
+- **Unutma yok.** Genel Türkçe perplexity'si artmak yerine biraz düştü. Eğitim verisindeki %10 Türkçe Vikipedi
+  (genel testteki 300 makaleden farklı makaleler) modelin genel Türkçesini korudu. Adım 4'te yazdığım risk (İngilizce
+  metinle eğitilen modelin Türkçesinin zayıflaması) gerçekleşmedi, bu yüzden genel metin payını %20'ye çıkarmam
+  gerekmedi.
+- **TurkishMMLU neredeyse aynı** (−0,33 puan; Rehber'in sorun eşiği 10 puan). Derslere göre değişimler −5 ile +4
+  puan arasında (kimya 44 → 39, fizik 38 → 42); her derste 100 soru olduğu için bu büyüklükteki farklar ölçüm
+  gürültüsü içinde.
+
+Cümle tamamlama (`eval/cumle_tamamlama.json`, kanıt değil, sunum için): S0 cümleyi çoğunlukla bir soru-cevap
+kalıbına çeviriyor ("Bu ifade doğru mu?", "Is this statement true or false? Additionally, can you explain...").
+S2 ders kitabı gibi devam ediyor: doğrusal yoklamada boş yer bulunana kadar indeksi birer artırıp `h(k) = k mod 100`
+ile örnek kurmaya başlıyor; quicksort'ta en kötü durumun sıralı dizide oluştuğunu ve rastgele pivot seçimiyle
+önlendiğini yazıyor. S2'nin hataları da var: iki çocuklu düğüm silmede "en küçük değerli düğüm" ifadesini
+tekrarlıyor, Dijkstra cümlesinde anlamsız bir dönüşümden bahsediyor. Bunlar base model çıktısı; soru cevaplamayı
+Adım 6'daki SFT öğretecek.
