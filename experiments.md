@@ -1442,3 +1442,31 @@ cümle sonuna varmadan tekrarlıyor. Görev türlerine göre en çok duran kod o
 (15'te 3); kavram açıklama, karşılaştırma, konu özeti ve soru üretiminde hiç durmadı. Rehber 512 token sınırını ve
 rastgelelik kullanmamayı sabit istediği için ayar değiştirmiyorum; bunlar S1'in gerçek zayıflıkları ve puanlamada
 kapsam ve hata analizinde ("tekrar eden veya yarım kalan cevap") görünecek. S3 aynı ayarlarla cevap verecek.
+
+## 16.12.2026 — Asıl çalışma, Adım 4: CPT eğitimi
+
+Model: Qwen3-1.7B-Base (S0), LoRA r=32, alpha=32, bütün doğrusal katmanlar. Veri: Adım 3'teki `cpt_train.jsonl`
+(1.199.337 alan token'ı + 133.811 genel Türkçe token, %10), 1.024 token'lık 1.303 blok = 1.334.272 token, 1 epoch.
+Ayarlar Rehber'in CPT tablosundaki gibi; tek fark doğrulama/kayıt aralığı (200 yerine 10 adım, çünkü eğitimin
+tamamı 82 adım). Donanım Colab T4, süre 30,5 dakika. Eğitilen adapter `models/cpt_adapter`'da, eğri
+`eval/loss_egrisi_cpt.png`'de.
+
+| Adım | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 82 |
+|---|---|---|---|---|---|---|---|---|---|
+| Doğrulama loss'u | 1,6345 | 1,6269 | 1,6221 | 1,6185 | 1,6155 | 1,6142 | 1,6137 | 1,6136 | 1,6136 |
+
+Eğitim loss'u ilk kayıtta 1,782, sonda 1,710 (eğitim boyunca ortalama 1,725). Gradient normu 0,12–0,19 arasında,
+`nan` ya da ani sıçrama yok. Eğriyi Rehber §9'daki şekillerle karşılaştırdım: doğrulama çizgisi her ölçümde biraz
+düşüyor ve sona doğru düzleşiyor (Şekil 2, sağlıklı eğitim); yükselmediği için ezberleme yok (Şekil 3), düştüğü için
+öğrenmeme de yok (Şekil 4). Şekil 2'den iki farkı var, ikisinin de sebebini biliyorum:
+
+- Doğrulama çizgisi eğitim çizgisinin altında. Doğrulama dosyası yalnızca alan metni (corpus doğrulama kümesi),
+  eğitim verisinin ise %10'u Vikipedi. Model genel Türkçe metinde daha zorlanıyor (Adım 2'de S0'ın genel
+  perplexity'si 9,69, alan perplexity'si 5,76), bu yüzden karışık eğitim verisinin loss'u daha yüksek çıkıyor.
+- Eğitim çizgisi zikzaklı (1,63–1,82). Her nokta 5 adımın, yani yaklaşık 80 bloğun ortalaması; hangi
+  dokümanların ve ne kadar Vikipedi metninin o 5 adıma düştüğüne göre değişiyor. Genel eğilim aşağı doğru.
+
+Düşüş küçük (doğrulama loss'u 1,6345 → 1,6136, perplexity olarak yaklaşık 5,13 → 5,02). Corpus'um küçük (1,2 milyon
+alan token'ı, Rehber'in örneğindeki 18 milyonun yaklaşık on beşte biri) ve tek epoch. Bu yüzden büyük bir fark
+beklemiyorum. CPT'nin gerçekten işe yarayıp yaramadığını Adım 5'te S2'nin alan ve genel perplexity'sini ve
+TurkishMMLU puanını S0 ile karşılaştırarak göreceğim.
