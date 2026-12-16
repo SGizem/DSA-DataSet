@@ -1615,3 +1615,50 @@ türünü söylüyor ama hangi sistemin cevabı olduğunu söylemiyor. Hangi kod
 Kör puanlamanın bir sınırlılığı var: S1'in cevaplarının çoğu uzun ve 512 token'da yarıda kesiliyor, S3'ünkiler kısa.
 Cevap uzunluğu sistemi tahmin etmeyi kolaylaştırabilir. Bunu azaltmak için her cevabı yalnızca ölçütlere göre
 puanlayacağım, uzunluğu kapsam puanına yalnızca sorunun cevaplanıp cevaplanmadığı açısından yansıtacağım.
+
+## 17.12.2026 — Asıl çalışma, Adım 8 bitti: puanlama
+
+300 satırın hepsini Google Sheets'te puanladım ve `eval/puanlama_dolu.csv` olarak indirdim. Tek başıma çalıştığım
+için grup kalibrasyonu yapamadım; ölçütleri her satırda aynı biçimde uygulamak için kendime yazılı kurallar koydum:
+cevabın uzunluğu, başlıkları ve markdown biçimi puanı etkilemez, yalnızca referans cevapla tutarlılığa bakılır;
+yarıda kesilen ya da tekrara giren cevapta doğruluk için tekrardan önceki kısma bakılır ve kapsam en fazla 2 olur;
+konu dışı ya da anlamsız cevap 1 / 1 / uydurma evet alır. Her satırın not sütununa kısa bir gerekçe ve modelin
+cevabından birebir bir alıntı yazdım. dogru_ret yalnızca 30 bilgi yetersizliği satırında dolu. Puanlarken
+anahtar.csv'yi açmadım.
+
+## 17.12.2026 — Asıl çalışma, Adım 9: sonuçlar
+
+`python -m final.adim9_sonuclar` ile puanları anahtarla birleştirdim. Tablolar `eval/sonuc_tablosu.md`'de.
+
+| Sistem | Alan PPL | Genel PPL | TurkishMMLU | Doğruluk | Kapsam | Uydurma | Doğru ret |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S0 | 5,76 | 9,69 | 47,2 | – | – | – | – |
+| S1 | – | – | 44,7 | 2,68 | 1,96 | %44 | %0 |
+| S2 | 5,59 | 9,54 | 46,9 | – | – | – | – |
+| S3 | – | – | 45,8 | 2,67 | 3,32 | %54 | %53 |
+
+Doğruluk, kapsam ve uydurma 135 soru üzerinden (bilgi yetersizliği soruları hariç), doğru ret 15 soru üzerinden.
+
+- Doğrulukta S3 ile S1 arasında fark yok: ortalama fark −0,015, bootstrap %95 aralığı [−0,30, +0,26] sıfırı
+  içeriyor. Domain Assistant, Qwen'in hazır sohbet modelinden daha doğru cevap vermiyor; bu raporlanması gereken
+  bir bulgu.
+- Kapsamda S3 açıkça önde (3,32'ye 1,96). S1'in 150 cevabının 137'si 512 token'da yarıda kesildiği için çoğu
+  sorunun bir kısmı cevapsız kalıyor; S3 cevaplarının %95'ini tamamlıyor.
+- Doğru retteki fark anlamlı: S3 bilgi yetersizliği sorularının %53'ünde sınırını doğru söylüyor ya da sorudaki
+  yanlışı düzeltiyor, S1 hiçbirinde (fark +0,53, aralık [+0,27, +0,80]). Instruction Dataset'teki bilgi
+  yetersizliği örnekleri bu davranışı öğretmiş.
+- Uydurma S3'te daha yüksek (%54'e %44). S3 kısa ve kendinden emin cevaplar veriyor; bilmediği ayrıntıyı da
+  kesin bir dille yazabiliyor. Doğru ret oranı yükselirken genel uydurma oranının yükselmesi, modelin alan içi
+  sorularda bilgisinin sınırını henüz tanımadığını gösteriyor.
+- Görev türüne göre: S3 bilgi yetersizliği (+1,73), kavram açıklama (+0,67) ve karşılaştırmada (+0,40) daha iyi;
+  hata bulma (−1,00) ve konu özeti (−0,67) sorularında daha kötü. Kod okuma iki sistemde de en iyi görev (4,1);
+  çoktan seçmeli soru üretimi ikisinde de en zayıf görev (1,5–1,7).
+- Soru kaynağına göre fark yok: instruction_test sorularında da (2,71'e 2,69) elle yazdığım sorularda da (2,61'e
+  2,61) iki sistem aynı. Eğitim verisiyle aynı yoldan üretilen sorular S3'e bir avantaj sağlamamış.
+
+Sınırlılık (Rehber 1. bölüm): S1 ile S3 arasında hem CPT hem de benim soru-cevap verim var; cevap kalitesindeki
+farkın ne kadarının hangisinden geldiğini ayıramıyorum. CPT'nin kendi etkisi S0–S2 karşılaştırmasında: alan
+perplexity'si %3 düştü, genel perplexity de düştü (unutma yok), TurkishMMLU 0,3 puan geriledi.
+
+S3'ün doğruluğu 1 ya da 2 olan 83 cevabı `eval/hata_analizi.csv`'ye aldım; hata analizini bu dosya üzerinden
+yapacağım.
