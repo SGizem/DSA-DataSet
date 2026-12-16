@@ -1471,7 +1471,7 @@ Düşüş küçük (doğrulama loss'u 1,6345 → 1,6136, perplexity olarak yakla
 alan token'ı, Rehber'in örneğindeki 18 milyonun yaklaşık on beşte biri) ve tek epoch; ayrıca çoğunlukla İngilizce
 ders kitabı metni, Qwen3'ün ön eğitimde en çok gördüğü türden. Bu yüzden büyük bir fark beklemiyorum.
 
-Corpus'un dili (DATASET_CARD'daki "Neden çoğunlukla İngilizce?" bölümü): alan metninin %89'u İngilizce, %8'i kod,
+Corpus'un dili (DATASET_CARD'daki "Neden çoğunlukla İngilizce?" bölümü): alan metninin %89'u İngilizce, %7'si kod,
 %4'ü Türkçe; Instruction Dataset'teki 2.579 cevabın hepsi Türkçe, değerlendirme setinin 150 referans cevabı da
 Türkçe. CPT modele alanın bilgisini veriyor, Türkçe cevap vermeyi SFT öğretiyor. CPT'nin bir riski, İngilizce
 metinle eğitilen modelin genel Türkçesinin zayıflaması (unutma). Bunu Adım 5'te S2'nin Türkçe Vikipedi
