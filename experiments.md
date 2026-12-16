@@ -1460,13 +1460,22 @@ Eğitim loss'u ilk kayıtta 1,782, sonda 1,710 (eğitim boyunca ortalama 1,725).
 düşüyor ve sona doğru düzleşiyor (Şekil 2, sağlıklı eğitim); yükselmediği için ezberleme yok (Şekil 3), düştüğü için
 öğrenmeme de yok (Şekil 4). Şekil 2'den iki farkı var, ikisinin de sebebini biliyorum:
 
-- Doğrulama çizgisi eğitim çizgisinin altında. Doğrulama dosyası yalnızca alan metni (corpus doğrulama kümesi),
-  eğitim verisinin ise %10'u Vikipedi. Model genel Türkçe metinde daha zorlanıyor (Adım 2'de S0'ın genel
-  perplexity'si 9,69, alan perplexity'si 5,76), bu yüzden karışık eğitim verisinin loss'u daha yüksek çıkıyor.
+- Doğrulama çizgisi eğitim çizgisinin altında. Doğrulama dosyası yalnızca alan metni (corpus doğrulama kümesi;
+  token'larının %92'si İngilizce, %6'sı kod, %2'si Türkçe), eğitim verisinin ise %10'u Türkçe Vikipedi. Qwen3
+  İngilizce metni Türkçe metinden çok daha iyi tahmin ediyor (Adım 2'de S0'ın alan perplexity'si 5,76, Türkçe
+  Vikipedi'deki genel perplexity'si 9,69). Eğitim verisindeki Türkçe Vikipedi payı eğitim loss'unu yukarı çekiyor.
 - Eğitim çizgisi zikzaklı (1,63–1,82). Her nokta 5 adımın, yani yaklaşık 80 bloğun ortalaması; hangi
   dokümanların ve ne kadar Vikipedi metninin o 5 adıma düştüğüne göre değişiyor. Genel eğilim aşağı doğru.
 
 Düşüş küçük (doğrulama loss'u 1,6345 → 1,6136, perplexity olarak yaklaşık 5,13 → 5,02). Corpus'um küçük (1,2 milyon
-alan token'ı, Rehber'in örneğindeki 18 milyonun yaklaşık on beşte biri) ve tek epoch. Bu yüzden büyük bir fark
-beklemiyorum. CPT'nin gerçekten işe yarayıp yaramadığını Adım 5'te S2'nin alan ve genel perplexity'sini ve
+alan token'ı, Rehber'in örneğindeki 18 milyonun yaklaşık on beşte biri) ve tek epoch; ayrıca çoğunlukla İngilizce
+ders kitabı metni, Qwen3'ün ön eğitimde en çok gördüğü türden. Bu yüzden büyük bir fark beklemiyorum.
+
+Corpus'un dili (DATASET_CARD'daki "Neden çoğunlukla İngilizce?" bölümü): alan metninin %89'u İngilizce, %8'i kod,
+%4'ü Türkçe; Instruction Dataset'teki 2.579 cevabın hepsi Türkçe, değerlendirme setinin 150 referans cevabı da
+Türkçe. CPT modele alanın bilgisini veriyor, Türkçe cevap vermeyi SFT öğretiyor. CPT'nin bir riski, İngilizce
+metinle eğitilen modelin genel Türkçesinin zayıflaması (unutma). Bunu Adım 5'te S2'nin Türkçe Vikipedi
+perplexity'si ve TurkishMMLU puanıyla ölçeceğim. Genel perplexity belirgin şekilde artarsa Rehber'in sorun
+tablosundaki çözümü uygulayacağım: genel Türkçe payını %10'dan %20'ye çıkarıp CPT'yi tekrarlamak (yaklaşık yarım
+saatlik bir eğitim). CPT'nin gerçekten işe yarayıp yaramadığını Adım 5'te S2'nin alan ve genel perplexity'sini ve
 TurkishMMLU puanını S0 ile karşılaştırarak göreceğim.
