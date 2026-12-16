@@ -1559,3 +1559,46 @@ eğitimin biraz üstünde ve sonda düzleşiyor. Eğitim loss'u 160. adım civar
 iniyor (1,18 → 1,02–1,10): model aynı örnekleri ikinci kez görüyor. Doğrulama loss'u ikinci epoch'ta da düşmeye
 devam etti (1,2031 → 1,1863), yükselmedi; Şekil 3'teki ezberleme yok. Bu yüzden en iyi checkpoint son checkpoint
 (`checkpoint-314`, doğrulama loss'u 1,1863) ve adapter `models/sft_adapter`'a bu hâliyle kaydedildi.
+
+## 16.12.2026 — Asıl çalışma, Adım 7: Domain Assistant v1.0 (S3)
+
+Domain Base v1.0 ile `sft_adapter`'ı birleştirip `models/domain_assistant_v1.0`'a kaydettim (float16, 3,44 GB).
+Kaydetmeden önce modelin varsayılan bitiş işaretini `<|im_end|>` yaptım; kaydedilen `generation_config.json`'da
+`eos_token_id` 151645. Tokenizer S1'in sohbet şablonuyla kaydedildi.
+
+Duman testinde ilk üç soru 167, 140 ve 124 token'da `<|im_end|>` ile bitti; cevaplar Türkçe ve soruyla ilgili.
+Sonra 150 sorunun hepsini S1 ile aynı ayarlarla (aynı sistem mesajı, düşünme modu kapalı, `do_sample=False`, en
+fazla 512 token, `<|im_end|>`'de durma) S3'e sordum (19,9 dakika). Cevaplar `eval/cevaplar_S3.jsonl`'da.
+
+| | S1 (Qwen3-1.7B) | S3 (Domain Assistant) |
+|---|---|---|
+| `<|im_end|>` ile biten cevap | 13 / 150 | 143 / 150 |
+| 512 token sınırına ulaşan | 137 | 7 |
+| Cevap uzunluğu (token, medyan / ortalama) | 512 / 502 | 142 / 168 |
+| Toplam üretim süresi | 58,1 dk | 19,9 dk |
+| TurkishMMLU | %44,67 | %45,78 |
+
+Küçük denemede gördüğüm durma sorunu asıl modelde çözülmüş: S3 cevapların %95'ini kendisi bitiriyor. S1'in
+uzun markdown cevaplarının aksine S3, Instruction Dataset'teki cevaplar gibi kısa ve düz metinle cevap veriyor.
+Elle yazdığım sorularda (50'de 48) ve instruction_test sorularında (100'de 95) durma oranı benzer. Hiçbir cevap
+boş değil, hiçbirinde düşünme etiketi ya da İngilizce cevap yok.
+
+Sınıra ulaşan 7 cevabın hepsi tekrar döngüsü: model bir cümleyi ya da kelimeyi 512 token boyunca tekrarlıyor.
+Üçü algoritma izleme (EV026, EV031, EV110: adım adım listede aynı adımı tekrar yazıyor), ikisi bilgi yetersizliği
+(EV086 PyTorch, EV087 Kanuni Sultan Süleyman: alan dışı soruya cevap vermeye çalışıp uydurma bir listeyi
+tekrarlıyor), biri kavram açıklama (EV011), biri yanlış cevap açıklama (EV132: "ağırlık" kelimesini tekrarlıyor).
+Rastgelelik kullanmayan üretimde (`do_sample=False`) model her adımda en olası token'ı seçiyor; bir ifade bir kez
+tekrarlanınca bir sonraki tekrarın olasılığı artıyor ve model döngüden çıkamıyor. Bu, küçük modellerde bilinen bir
+durum. Rehber S1 ile S3'ün aynı üretim ayarlarıyla ölçülmesini istediği için tekrar cezası gibi bir ayar eklemiyorum;
+bu 7 cevabı hata analizinde "tekrar eden veya yarım kalan cevap" olarak sayacağım. Rehber'in sorun tablosu tekrar
+için loss eğrisine ve vizedeki tekrar ayıklamasına bakmayı söylüyor: SFT eğrisi sağlıklı (Adım 6) ve Instruction
+Dataset'te tekrar ayıklaması vizede yapıldı. Aynı sorun S1'de çok daha sık: S1'in 150 cevabından 32'sinde aynı
+8 kelimelik dizi en az üç kez geçiyor, S3'te 15'inde (bunların 8'i kendiliğinden biten, çoğu çoktan seçmeli soru
+üretiminde şık kalıplarını tekrarlayan cevaplar).
+
+İlk bakışta içerikte de hatalar var; örneğin EV130'da BFS'teki asıl hata (ziyaret kümesine ekleme yapılmaması)
+yerine `while kuyruk:` satırını hatalı gösteriyor, EV142 ve EV143'te (bilgi yetersizliği) bilmediği şirket
+ayrıntıları hakkında kesin konuşuyor, EV141'de ise ders dışı soruyu doğru şekilde geri çeviriyor. Cevapların
+doğruluğunu Adım 8'de kör puanlamayla ölçeceğim.
+
+TurkishMMLU: S3 %45,78. S2'ye göre 1,1 puan düşük, S1'den 1,1 puan yüksek; S0'a göre toplam kayıp 1,4 puan.
