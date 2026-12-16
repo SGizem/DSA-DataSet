@@ -1602,3 +1602,16 @@ ayrıntıları hakkında kesin konuşuyor, EV141'de ise ders dışı soruyu doğ
 doğruluğunu Adım 8'de kör puanlamayla ölçeceğim.
 
 TurkishMMLU: S3 %45,78. S2'ye göre 1,1 puan düşük, S1'den 1,1 puan yüksek; S0'a göre toplam kayıp 1,4 puan.
+
+## 16.12.2026 — Asıl çalışma, Adım 8: puanlama tablosu
+
+`python -m final.adim8_puanlama` ile S1 ve S3'ün 150'şer cevabını tek listede topladım, seed 42 ile karıştırdım ve
+her satıra C0001–C0300 kodu verdim. `eval/puanlama.csv` 300 satır: kod, soru, referans cevap, modelin cevabı ve boş
+puan sütunları (dogruluk, kapsam, uydurma, dogru_ret, puanlayan, not). Sistem adı tabloda yok. dogru_ret yalnızca
+bilgi yetersizliği sorularında doldurulacağı için bu 30 satırı `dogru_ret_doldur` sütununda işaretledim; bu, görev
+türünü söylüyor ama hangi sistemin cevabı olduğunu söylemiyor. Hangi kodun hangi soru ve sisteme ait olduğu
+`eval/anahtar.csv` dosyasında; puanlama bitene kadar açmayacağım.
+
+Kör puanlamanın bir sınırlılığı var: S1'in cevaplarının çoğu uzun ve 512 token'da yarıda kesiliyor, S3'ünkiler kısa.
+Cevap uzunluğu sistemi tahmin etmeyi kolaylaştırabilir. Bunu azaltmak için her cevabı yalnızca ölçütlere göre
+puanlayacağım, uzunluğu kapsam puanına yalnızca sorunun cevaplanıp cevaplanmadığı açısından yansıtacağım.
