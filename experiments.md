@@ -1512,3 +1512,20 @@ ile örnek kurmaya başlıyor; quicksort'ta en kötü durumun sıralı dizide ol
 önlendiğini yazıyor. S2'nin hataları da var: iki çocuklu düğüm silmede "en küçük değerli düğüm" ifadesini
 tekrarlıyor, Dijkstra cümlesinde anlamsız bir dönüşümden bahsediyor. Bunlar base model çıktısı; soru cevaplamayı
 Adım 6'daki SFT öğretecek.
+
+## 16.12.2026 — Elle yazdığım soruların referans cevaplarını gözden geçirdim
+
+`eval/elle_sorular.xlsx`'teki 50 sorunun referans cevaplarını tek tek okudum. Beşinde düzeltme yaptım, soruların
+hiçbirine dokunmadım:
+
+| Soru | Düzeltme |
+|---|---|
+| EL015 (EV115) | "AVL aramada daha hızlıdır" fazla kesindi; "genellikle biraz avantajlı, fark her durumda hissedilmez" yaptım. Döndürme karşılaştırmasını düzelttim: eklemede ikisi de en fazla 2, silmede kırmızı-siyah en fazla 3, AVL O(log n). Yükseklik sınırına "en fazla" ekledim. |
+| EL016 (EV116) | Quicksort'un özyineleme yığıtı ortalamada O(log n), en kötü durumda O(n). |
+| EL037 (EV137) | Yerinde birleştirme yöntemleri "pratikte kullanılmaz" değil, "daha az tercih edilir". |
+| EL038 (EV138) | Yüksekliğin tanımı kaynağa göre değişiyor: kenar sayısıyla ⌊log₂ n⌋, seviye sayısıyla ⌊log₂ n⌋ + 1. İkisini de yazdım. |
+| EL043 (EV143) | "Kamuya açık bir bilgi değil" ifadesini sildim; bunu bilmiyorum, cevap yalnızca ders kaynaklarımda olmadığını söylemeli. |
+
+EL029 ve EL042'yi de inceledim, doğru buldum. `eval_v1.0.jsonl`'ı Adım 1 betiğiyle yeniden oluşturdum ve eski
+sürümle karşılaştırdım: yalnızca bu beş referans cevap değişti, 150 soru ve id'ler aynı. Modellere yalnızca soru
+sorulduğu için S1'in Adım 2'deki cevapları geçerli kalıyor; referans cevaplar Adım 8'de puanlarken kullanılıyor.
