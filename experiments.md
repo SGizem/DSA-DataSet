@@ -1529,3 +1529,33 @@ hiçbirine dokunmadım:
 EL029 ve EL042'yi de inceledim, doğru buldum. `eval_v1.0.jsonl`'ı Adım 1 betiğiyle yeniden oluşturdum ve eski
 sürümle karşılaştırdım: yalnızca bu beş referans cevap değişti, 150 soru ve id'ler aynı. Modellere yalnızca soru
 sorulduğu için S1'in Adım 2'deki cevapları geçerli kalıyor; referans cevaplar Adım 8'de puanlarken kullanılıyor.
+
+## 16.12.2026 — Asıl çalışma, Adım 6: SFT eğitimi
+
+Başlangıç modeli Domain Base v1.0 (S2), veri Instruction Dataset v1.0'ın eğitim ve doğrulama kümeleri. Ayarlar
+Rehber'in SFT tablosundaki gibi: yalnızca cevaplardan öğrenme açık, bitiş işareti `<|im_end|>`, paketleme kapalı,
+LoRA r=16 / alpha=32, 2 epoch, 50 adımda bir doğrulama ve kayıt, 3 checkpoint, en iyi checkpoint seçimi açık;
+diğerleri CPT ile aynı. Rehber'den tek farkım küçük denemede bulduğum `<|im_end|>` sorunu için: dört özel işaretin
+satırları da eğitiliyor (+8.192 parametre) ve bu satırların öğrenme hızı 1e-3 (LoRA 1e-4). Eğitim başında
+"Öğrenme hızları: LoRA 0.0001 | özel işaretler 0.001 | parametre: 8192" satırı çıktı; eğitilen parametre sayısı
+17.440.768 (LoRA 17.432.576 + 8.192), hepsi float32. Donanım Colab T4, süre 75,4 dakika, 314 adım.
+
+Eğitimden önce ilk örneği chat template'ten geçirip okudum: sistem mesajı, kullanıcının sorusu, asistan işareti,
+boş `<think></think>`, cevap ve sonunda `<|im_end|>`. Loss'a yalnızca boş düşünme etiketi, cevap ve `<|im_end|>`
+giriyor; soru girmiyor.
+
+1.024 token'ı aşan 72 eğitim örneğini (2.579 → 2.507) ve 10 doğrulama örneğini (324 → 314) eğitimden çıkardım.
+Kesseydim cevabın sonu ve `<|im_end|>` atılacaktı; model böylece cevabı bitirmeden kesmeyi öğrenebilirdi. Çıkarılan
+örneklerin çoğu kullanıcı mesajında uzun bir ders metni parçası olan algoritma izleme (31) ve çoktan seçmeli soru
+üretimi (24) örnekleri; verinin %2,8'i, her görev türünde yeterli örnek kalıyor.
+
+| Adım | 50 | 100 | 150 | 200 | 250 | 300 | 314 |
+|---|---|---|---|---|---|---|---|
+| Doğrulama loss'u | 1,2879 | 1,2319 | 1,2031 | 1,1942 | 1,1889 | 1,1863 | 1,1863 |
+
+Eğitim loss'u 1,761'den (ilk 10 adım) 1,04'e indi; gradient normu 0,5–1,2, `nan` ya da sıçrama yok. Eğri Rehber
+§9'daki Şekil 2'ye (sağlıklı eğitim) benziyor: iki çizgi de önce hızla sonra yavaş düşüyor, doğrulama çizgisi
+eğitimin biraz üstünde ve sonda düzleşiyor. Eğitim loss'u 160. adım civarında, ikinci epoch başlarken bir basamak
+iniyor (1,18 → 1,02–1,10): model aynı örnekleri ikinci kez görüyor. Doğrulama loss'u ikinci epoch'ta da düşmeye
+devam etti (1,2031 → 1,1863), yükselmedi; Şekil 3'teki ezberleme yok. Bu yüzden en iyi checkpoint son checkpoint
+(`checkpoint-314`, doğrulama loss'u 1,1863) ve adapter `models/sft_adapter`'a bu hâliyle kaydedildi.
