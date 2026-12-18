@@ -854,16 +854,19 @@ SUNUM_DEMO = [
     '''),
     md("## Değerlendirme setinden bir soru"),
     code('''
-        sorular = sorulari_oku()
-        s = sorular[0]   # göstermek istediğiniz sorunun sırasını yazın
+        SORU_ID = "EV131"   # göstermek istediğiniz sorunun id'si (eval/eval_v1.0.jsonl)
+        s = next(x for x in sorulari_oku() if x["id"] == SORU_ID)
         cevap, n, durdu = cevap_uret(model, tok, s["question"])
-        print("SORU:", s["question"], "\\n\\nCEVAP:", cevap)
+        print(f"SORU ({s['id']}, {s['task_type']}):", s["question"], "\\n\\nCEVAP:", cevap)
+        print(f"\\n[{n} token, {'<|im_end|> ile bitti' if durdu else '512 token sınırında kesildi'}]")
+        print("\\nREFERANS CEVAP:", s["reference_answer"])
     '''),
     md("## O anda sorulan yeni bir soru"),
     code('''
-        SORU = "Hash tablosunda çakışma ne demek, nasıl çözülür?"
+        SORU = "Hash tablosunda çakışma ne demek, nasıl çözülür?"   # sunumda sorulan soruyu buraya yazın
         cevap, n, durdu = cevap_uret(model, tok, SORU)
         print(cevap)
+        print(f"\\n[{n} token, {'<|im_end|> ile bitti' if durdu else '512 token sınırında kesildi'}]")
     '''),
 ]
 
