@@ -21,7 +21,7 @@ tags:
 Veri Yapıları ve Algoritmalar alanına uyarlanmış bir base (temel) dil modeli. Qwen3-1.7B-Base üzerine, alanın ders
 kitabı, Vikipedi ve kod metinleriyle sürekli ön eğitim (continued pretraining, CPT) yapılarak elde edildi. LoRA
 adapter'ı modelle birleştirildi (merge), bu depodaki model tek başına yüklenebilir. Bu model bir sohbet asistanı
-değildir; soru cevaplayan sürümü [DSA Domain Assistant v1.0](https://huggingface.co/HF_HESAP_ADI/dsa-domain-assistant-v1.0)
+değildir; soru cevaplayan sürümü [DSA Domain Assistant v1.0](https://huggingface.co/sgizem-dsa/dsa-domain-assistant-v1.0)
 bu modelin üzerine eğitildi.
 
 ## Kullanım amacı

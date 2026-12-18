@@ -19,7 +19,7 @@ tags:
 ## Özet
 
 Veri Yapıları ve Algoritmalar dersini alan üniversite öğrencilerinin sorularını Türkçe cevaplayan küçük bir dil
-modeli asistanı. [DSA Domain Base v1.0](https://huggingface.co/HF_HESAP_ADI/dsa-domain-base-v1.0) (Qwen3-1.7B-Base
+modeli asistanı. [DSA Domain Base v1.0](https://huggingface.co/sgizem-dsa/dsa-domain-base-v1.0) (Qwen3-1.7B-Base
 üzerine alan metniyle sürekli ön eğitim yapılmış model) üzerine, DSA Instruction Dataset v1.0 ile supervised
 fine-tuning (SFT) yapılarak elde edildi. LoRA adapter'ı modelle birleştirildi (merge).
 
@@ -50,7 +50,7 @@ Model Qwen3'ün sohbet şablonuyla (chat template) eğitildi ve değerlendirildi
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-yol = "HF_HESAP_ADI/dsa-domain-assistant-v1.0"
+yol = "sgizem-dsa/dsa-domain-assistant-v1.0"
 tok = AutoTokenizer.from_pretrained(yol)
 model = AutoModelForCausalLM.from_pretrained(yol, torch_dtype="auto", device_map="auto")
 
