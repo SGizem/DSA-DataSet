@@ -1681,3 +1681,13 @@ hatası (9) ve tekrar (9). Nedenleri verime bağlarken üç somut bulgu çıktı
 
 `final/adim9_sonuclar.py`'yi, yeniden çalıştırıldığında doldurduğum hata_turu ve muhtemel_neden sütunlarını
 koruyacak şekilde düzelttim.
+
+## 18.12.2026 — Model Card'lar
+
+Rehber §16'daki sekiz başlıkla iki Model Card yazdım: `kartlar/MODEL_CARD_domain_base.md` ve
+`kartlar/MODEL_CARD_domain_assistant.md`. Hugging Face yükleme not defteri bunları Drive'daki `bitirme/kartlar/`
+klasöründen alıp modellerin README.md'si yapıyor. Domain Assistant kartında Rehber'den iki sapmamı açıkça yazdım
+(özel işaretlerin 10 kat learning rate'le eğitilmesi; 1.024 token'ı aşan 82 örneğin çıkarılması). Değerlendirme
+bölümlerinde Adım 9'daki tabloların ilgili satırları, "Bilinen problemler" bölümünde hata analizinin tablosu var.
+İki kart birbirine Hugging Face bağlantısıyla bağlanıyor; hesap adı kartta yer tutucu (`HF_HESAP_ADI`), yükleme
+not defteri bunu `HF_HESAP` değeriyle değiştiriyor.

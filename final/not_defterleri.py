@@ -821,14 +821,15 @@ HF_YUKLEME = [
                    DOMAIN_ASSISTANT: KOK / "kartlar" / "MODEL_CARD_domain_assistant.md"}
     '''),
     code('''
-        import shutil
         from huggingface_hub import HfApi
 
         assert HF_HESAP, "HF_HESAP boş"
         for klasor, depo in DEPOLAR.items():
             assert klasor.exists(), f"{klasor} yok"
             assert KARTLAR[klasor].exists(), f"{KARTLAR[klasor]} yok"
-            shutil.copy2(KARTLAR[klasor], klasor / "README.md")
+            # Karttaki HF_HESAP_ADI yer tutucusu (iki modelin birbirine bağlantısı) gerçek hesap adıyla değişir
+            kart = KARTLAR[klasor].read_text(encoding="utf-8").replace("HF_HESAP_ADI", HF_HESAP)
+            (klasor / "README.md").write_text(kart, encoding="utf-8")
             print(depo, "<-", klasor.name, sorted(p.name for p in klasor.iterdir()))
         if YUKLE:
             from google.colab import userdata
