@@ -1662,3 +1662,22 @@ perplexity'si %3 düştü, genel perplexity de düştü (unutma yok), TurkishMML
 
 S3'ün doğruluğu 1 ya da 2 olan 83 cevabı `eval/hata_analizi.csv`'ye aldım; hata analizini bu dosya üzerinden
 yapacağım.
+
+## 18.12.2026 — Asıl çalışma, Adım 9: hata analizi
+
+S3'ün doğruluğu 1 ya da 2 olan 83 cevabın hepsini okudum ve her birini bir hata türüne yerleştirdim (Rehber en az
+30 istiyor). Tablo ve örnekler `eval/hata_analizi.md`'de, satır satır sınıflandırma `eval/hata_analizi.csv`'de.
+
+En sık hatalar: yanlış bilgi (22), koddaki hatayı bulamama (14), bozuk çoktan seçmeli soru (12), algoritma izleme
+hatası (9) ve tekrar (9). Nedenleri verime bağlarken üç somut bulgu çıktı:
+
+- Eğitimdeki cevaplar çok kalıplı: hata bulma cevaplarının %95'i "Hatalı satır …", yanlış cevap açıklama
+  cevaplarının %85'i "Doğru cevap …" ile başlıyor. Model kalıbı öğrenmiş, içini çoğu zaman yanlış dolduruyor;
+  düzeltme olarak aynı satırı önerdiği 4 cevap var.
+- Bilgi yetersizliği örneklerim yalnızca "alan dışı" (81) ve "metinde yok" (82) türünde; sorudaki yanlış varsayımı
+  düzelten örnek yok. Elle yazdığım yanlış öncüllü sorularda model öncülü onaylıyor (EV133, EV137, EV145).
+- 1024 token sınırı yüzünden çıkardığım uzun örnekler en çok algoritma izleme (31) ve çoktan seçmeli soru (24)
+  türündeydi; S3 bu iki türde zayıf.
+
+`final/adim9_sonuclar.py`'yi, yeniden çalıştırıldığında doldurduğum hata_turu ve muhtemel_neden sütunlarını
+koruyacak şekilde düzelttim.

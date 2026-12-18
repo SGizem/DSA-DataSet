@@ -162,13 +162,18 @@ def main() -> None:
     (REPO_EVAL / "sonuc_tablosu.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     hatalar = sorted((r for r in satirlar if r["sistem"] == "S3" and r["dogruluk"] <= 2), key=lambda r: r["soru_id"])
+    # Yeniden çalıştırınca elle doldurulmuş hata_turu / muhtemel_neden kaybolmasın.
+    onceki = {}
+    if (REPO_EVAL / "hata_analizi.csv").exists():
+        onceki = {s["kod"]: s for s in read_csv(REPO_EVAL / "hata_analizi.csv")}
     with open(REPO_EVAL / "hata_analizi.csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["kod", "soru_id", "task_type", "origin", "dogruluk", "soru", "referans_cevap", "S3_cevabi",
                     "puanlama_notu", "hata_turu", "muhtemel_neden"])
         for r in hatalar:
             w.writerow([r["kod"], r["soru_id"], r["task_type"], r["origin"], r["dogruluk"], r["soru"], r["referans"],
-                        cevaplar["S3"][r["soru_id"]], r["not"], "", ""])
+                        cevaplar["S3"][r["soru_id"]], r["not"],
+                        onceki.get(r["kod"], {}).get("hata_turu", ""), onceki.get(r["kod"], {}).get("muhtemel_neden", "")])
 
     (REPO_EVAL / "sonuclar_ozet.json").write_text(json.dumps(
         {"sistemler": ozet, "gorev_turu": tur_ozet, "soru_kaynagi": kaynak_ozet, "olcumler": sonuclar,
