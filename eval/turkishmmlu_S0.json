@@ -1,0 +1,18 @@
+{
+  "ortalama_yuzde": 47.22222222222222,
+  "dersler_acc": {
+    "turkishmmlu_biology": 0.42,
+    "turkishmmlu_chemistry": 0.44,
+    "turkishmmlu_geography": 0.59,
+    "turkishmmlu_history": 0.48,
+    "turkishmmlu_mathematics": 0.31,
+    "turkishmmlu_philosophy": 0.69,
+    "turkishmmlu_physics": 0.38,
+    "turkishmmlu_religion_and_ethics": 0.56,
+    "turkishmmlu_turkish_language_and_literature": 0.38
+  },
+  "num_fewshot": 5,
+  "limit": null,
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "sure_sn": 288
+}

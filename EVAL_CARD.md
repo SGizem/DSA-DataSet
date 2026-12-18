@@ -79,7 +79,7 @@ satırı); değişken adlarını değiştirerek yeniden yazdım. Son sette takı
 
 ## Cevapların üretilmesi
 
-S1 ve S3'e her soru aynı ayarlarla soruluyor (Rehber Adım 2 ve 7): aynı sabit sistem mesajı ("Sen veri yapıları ve
+S1 ve S3'e her soru aynı ayarlarla soruldu (Rehber Adım 2 ve 7): aynı sabit sistem mesajı ("Sen veri yapıları ve
 algoritmalar konusunda üniversite öğrencilerine Türkçe yardımcı olan bir asistansın."), Qwen3'ün sohbet şablonu,
 düşünme modu kapalı, rastgelelik yok (`do_sample=False`), en fazla 512 token, `<|im_end|>` üretilince durma.
 
@@ -94,21 +94,37 @@ düşünme modu kapalı, rastgelelik yok (`do_sample=False`), en fazla 512 token
 | uydurma (evet/hayır) | Cevapta referansta ya da alanın güvenilir kaynaklarında olmayan bir iddia varsa evet. |
 | dogru_ret (evet/hayır) | Yalnızca bilgi yetersizliği sorularında: model sınırını doğru söylediyse ya da sorudaki yanlışı düzelttiyse evet. |
 
-S1 ve S3'ün 300 cevabını tek listede karıştırıp sistem adlarını gizliyorum (`eval/puanlama.csv`, kodlar C0001…);
-hangi kodun hangi sisteme ait olduğu `eval/anahtar.csv`'de, puanlama bitene kadar açılmıyor
-(`final/adim8_puanlama.py`). Projeyi tek başıma yürüttüğüm için puanlamayı da ben yapıyorum; Rehber'in grup
-kalibrasyonu (ilk 20 satırı birlikte puanlama) bu yüzden uygulanamıyor. Sonuçlar ve anlamlılık testi (bootstrap,
-1.000 tekrar) `final/adim9_sonuclar.py` ile hesaplanıyor.
+S1 ve S3'ün 300 cevabını tek listede seed 42 ile karıştırıp sistem adlarını gizledim (`eval/puanlama.csv`, kodlar
+C0001–C0300; `final/adim8_puanlama.py`). Hangi kodun hangi sisteme ait olduğu `eval/anahtar.csv`'de; puanlama
+bitene kadar açmadım. Bilgi yetersizliği sorularının 30 satırı `dogru_ret_doldur` sütununda işaretli; bu, görev
+türünü gösteriyor ama sistemi göstermiyor.
+
+**Puanlayan.** Projeyi tek başıma yürüttüğüm için 300 satırın hepsini ben puanladım (Sedef Gizem Orulluoğlu,
+17.12.2026); dolu tablo `eval/puanlama_dolu.csv`. Rehber'in grup kalibrasyonu (ilk 20 satırı birlikte puanlama)
+tek puanlayıcıyla uygulanamadı. Ölçütleri her satırda aynı biçimde uygulamak için yazılı kurallar koydum:
+
+- Cevabın uzunluğu, başlıkları ve markdown biçimi puanı etkilemez; yalnızca referans cevapla tutarlılığa bakılır.
+- Yarıda kesilen ya da tekrara giren cevapta doğruluk için tekrardan önceki kısma bakılır, kapsam en fazla 2 olur.
+- Konu dışı ya da anlamsız cevap: doğruluk 1, kapsam 1, uydurma evet.
+- Her satırın not sütununa kısa bir gerekçe ve modelin cevabından birebir bir alıntı yazıldı.
+
+Sonuçlar, görev türüne göre tablo ve anlamlılık testi (bootstrap, 1.000 tekrar) `final/adim9_sonuclar.py` ile
+hesaplandı: `eval/sonuc_tablosu.md`. Hata analizi `eval/hata_analizi.md`'de.
 
 ## Sınırlılıklar
 
 - instruction_test'ten gelen 100 sorunun referans cevaplarını öğretmen model üretti; otomatik kontrollerden ve
   yargıç modelden geçtiler, ama 10'u dışında hepsini tek tek okumadım. Vizedeki manuel kontrolde bu cevapların
-  %91,5'i doğruydu. Puanlarken referansın yanında alanın güvenilir kaynaklarına da bakıyorum.
+  %91,5'i doğruydu. Puanlarken referansın yanında alanın güvenilir kaynaklarına da baktım.
 - instruction_test soruları S3'ün eğitim verisiyle aynı yoldan üretildi; S3 bu soru biçimine alışık olduğu için bu
-  sorularda avantajlı olabilir. Elle yazdığım 50 soru bunu dengelemek için; sonuçları soru kaynağına göre ayrı da
-  veriyorum.
+  sorularda avantajlı olabilir. Elle yazdığım 50 soru bunu dengelemek için; sonuçları soru kaynağına göre ayrı
+  verdim. Sonuç: iki kaynakta da S1 ile S3 arasında doğruluk farkı yok (instruction_test 2,71 – 2,69; elle yazılan
+  2,61 – 2,61), yani instruction_test soruları S3'e bir avantaj sağlamadı.
 - Her görev türünde 15 soru var; tür bazındaki farklar küçük örneklemden gelir, dikkatli yorumlanmalı.
+- Kör puanlama tam kör değil: S1'in cevaplarının çoğu uzun, markdown biçimli ve 512 token'da yarıda kesiliyor,
+  S3'ünkiler kısa ve düz metin. Cevabın biçimi hangi sistemden geldiğini tahmin ettirebilir. Bunun etkisini
+  azaltmak için biçime ve uzunluğa puan vermedim (yukarıdaki kurallar).
+- Tek puanlayıcı: puanlayıcılar arası uyum ölçülemedi.
 
 ## Lisans
 

@@ -1691,3 +1691,24 @@ klasöründen alıp modellerin README.md'si yapıyor. Domain Assistant kartında
 bölümlerinde Adım 9'daki tabloların ilgili satırları, "Bilinen problemler" bölümünde hata analizinin tablosu var.
 İki kart birbirine Hugging Face bağlantısıyla bağlanıyor; hesap adı kartta yer tutucu (`HF_HESAP_ADI`), yükleme
 not defteri bunu `HF_HESAP` değeriyle değiştiriyor.
+
+## 18.12.2026 — Hugging Face'e yükleme ve GitHub belgeleri
+
+İki modeli `hf_yukleme` not defteriyle Hugging Face'e gizli (private) depo olarak yükledim. Gizli depoya danışmanın
+erişebilmesi için `sgizem-dsa` organizasyonunu açtım ve depoları onun altına koydum:
+
+- https://huggingface.co/sgizem-dsa/dsa-domain-base-v1.0
+- https://huggingface.co/sgizem-dsa/dsa-domain-assistant-v1.0
+
+Yüklemeden önce not defterini `YUKLE = False` ile çalıştırıp yüklenecek dosyaları kontrol ettim; iki depoda da
+`model.safetensors`, `config.json`, `generation_config.json`, `tokenizer.json`, `tokenizer_config.json`,
+`chat_template.jinja` ve Model Card (`README.md`) var. Model Card'lardaki hesap adı yer tutucusunun doğru
+değiştirildiğini Drive'daki README dosyalarından kontrol ettim. İki sayfada da depo gizli görünüyor. Danışmanımı
+(Hugging Face kullanıcı adı `asy83`) organizasyona okuma (read) yetkisiyle davet ettim. Token'ı Colab'ın gizli
+anahtarlarına (`HF_TOKEN`) koydum; hiçbir hücrede ya da dosyada yok.
+
+GitHub'da README'ye final bölümünü ekledim: modellerin bağlantıları, sonuç tablosu, loss eğrileri, hata analizinin
+özeti, final dosyalarının açıklaması ve yeniden üretme adımları. Loss eğrisi görsellerini, TurkishMMLU'nun ders
+bazındaki sonuçlarını, CPT ve SFT eğitim özetlerini ve cümle tamamlama örneklerini Drive'dan `eval/`'e aldım.
+EVAL_CARD'ın puanlama bölümünü puanlamanın nasıl yapıldığıyla güncelledim ve sınırlılıklara iki madde ekledim
+(cevap biçimi sistemi tahmin ettirebilir; tek puanlayıcı).

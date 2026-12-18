@@ -1,11 +1,120 @@
-# DSA Domain Corpus v1.0 + Instruction Dataset v1.0
+# DSA Domain Assistant: Veri Yapıları ve Algoritmalar için Türkçe dil modeli
 
-Tasarım-I projemin ("Ders Müfredatına Özel Fine-Tune Edilmiş SLM ve RAG Tabanlı Adaptif Sınav Hazırlama ve
-Öğrenme Asistanı"; danışman Asım Sinan Yüksel, Süleyman Demirel Üniversitesi Bilgisayar Mühendisliği) vize
-aşaması: "Veri Yapıları ve Algoritmalar" alanında Türkçe soru cevaplayan bir dil modeli için iki eğitim veri
-seti ve bu iki seti baştan sona yeniden üreten pipeline. Bu dönemde model eğitimi yok; final döneminde bir
-base model önce Domain Corpus ile alana uyarlanacak (continued pretraining), sonra Instruction Dataset ile
-asistan hâline getirilecek (supervised fine-tuning).
+Tasarım-I projem ("Ders Müfredatına Özel Fine-Tune Edilmiş SLM ve RAG Tabanlı Adaptif Sınav Hazırlama ve
+Öğrenme Asistanı"; danışman Asım Sinan Yüksel, Süleyman Demirel Üniversitesi Bilgisayar Mühendisliği).
+"Veri Yapıları ve Algoritmalar" dersini alan öğrencilerin sorularını Türkçe cevaplayan küçük bir dil modeli.
+
+- **Vize dönemi:** iki eğitim veri seti (DSA Domain Corpus v1.0 ve DSA Instruction Dataset v1.0) ve bunları
+  baştan sona yeniden üreten pipeline. Ayrıntılar aşağıda, "Vize dönemi" başlığından itibaren.
+- **Final dönemi:** Qwen3-1.7B-Base önce Domain Corpus ile alana uyarlandı (continued pretraining, CPT), sonra
+  Instruction Dataset ile asistan hâline getirildi (supervised fine-tuning, SFT); iki model ölçüldü,
+  hazır modellerle karşılaştırıldı ve Hugging Face'e yüklendi. Ayrıntılar hemen aşağıdaki "Final dönemi"
+  bölümünde.
+
+## Final dönemi: modeller ve sonuçlar
+
+Final Rehberi'nin adımlarını sırayla izledim; her eğitimin ve ölçümün kaydı, ayarlardan saptığım yerler ve
+gerekçeleri [`experiments.md`](experiments.md)'de. Karşılaştırılan dört sistem:
+
+| Sistem | Model | Nasıl elde edildi |
+| --- | --- | --- |
+| S0 | Qwen3-1.7B-Base | Hazır base model |
+| S1 | Qwen3-1.7B | Hazır sohbet (instruct) modeli; yalnızca karşılaştırma için |
+| S2 | **DSA Domain Base v1.0** | S0 + CPT (LoRA r = 32), merge |
+| S3 | **DSA Domain Assistant v1.0** | S2 + SFT (LoRA r = 16), merge |
+
+### Hugging Face'teki modeller
+
+İki model de gizli (private) depoda; danışmana `sgizem-dsa` organizasyonu üzerinden erişim verildi. Her
+deponun sayfası o modelin Model Card'ı (kopyaları [`kartlar/`](kartlar/) klasöründe).
+
+| Model | Bağlantı |
+| --- | --- |
+| DSA Domain Base v1.0 | https://huggingface.co/sgizem-dsa/dsa-domain-base-v1.0 |
+| DSA Domain Assistant v1.0 | https://huggingface.co/sgizem-dsa/dsa-domain-assistant-v1.0 |
+
+### Sonuç tablosu
+
+| Sistem | Alan PPL | Genel PPL | TurkishMMLU | Doğruluk (1–5) | Kapsam (1–5) | Uydurma | Doğru ret |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S0 Qwen3-1.7B-Base | 5,76 | 9,69 | %47,2 | – | – | – | – |
+| S1 Qwen3-1.7B | – | – | %44,7 | 2,68 | 1,96 | %44 | %0 |
+| S2 DSA Domain Base v1.0 | 5,59 | 9,54 | %46,9 | – | – | – | – |
+| S3 DSA Domain Assistant v1.0 | – | – | %45,8 | 2,67 | 3,32 | %54 | %53 |
+
+- **Perplexity:** alan metni corpus test kümesi (58 doküman), genel metin eğitime girmeyen 300 Türkçe Vikipedi
+  makalesi. **TurkishMMLU:** lm-evaluation-harness, dokuz ders, 5 örnekli.
+- **Doğruluk, kapsam, uydurma, doğru ret:** 150 soruluk değerlendirme setinde ([`EVAL_CARD.md`](EVAL_CARD.md)) S1
+  ve S3'ün 300 cevabı karıştırılıp sistem adları gizlenerek kör puanlandı. Doğruluk, kapsam ve uydurma 135 soru
+  üzerinden (bilgi yetersizliği soruları hariç), doğru ret 15 bilgi yetersizliği sorusu üzerinden.
+- **Fark anlamlı mı? (bootstrap, 1.000 tekrar):** doğrulukta S3 − S1 = −0,015, %95 aralığı [−0,30, +0,26]:
+  anlamlı bir fark yok. Doğru rette +0,53, aralık [+0,27, +0,80]: S3 daha iyi.
+- Görev türüne ve soru kaynağına göre tablolar: [`eval/sonuc_tablosu.md`](eval/sonuc_tablosu.md).
+
+**Özet.** CPT alan perplexity'sini %3 düşürdü, genel Türkçede unutma olmadı. SFT modele cevabı tamamlamayı
+(150 cevabın 143'ünü kendisi bitiriyor; S1'de 13) ve alan dışı ya da kaynakta olmayan sorularda sınırını
+söylemeyi öğretti. Doğrulukta hazır sohbet modelinden farkı yok, uydurma oranı daha yüksek. S1 ile S3 arasında
+hem CPT hem SFT olduğu için farkın ne kadarının hangisinden geldiği ayrılamıyor; CPT'nin kendi etkisi S0–S2
+karşılaştırmasında.
+
+### Loss eğrileri
+
+| CPT | SFT |
+| --- | --- |
+| ![CPT loss eğrisi](eval/loss_egrisi_cpt.png) | ![SFT loss eğrisi](eval/loss_egrisi_sft.png) |
+
+İki eğitimde de doğrulama loss'u her ölçümde düştü ve sonda düzleşti (CPT 1,6345 → 1,6136; SFT 1,2879 →
+1,1863); ezberleme ya da öğrenmeme belirtisi yok. CPT'de doğrulama çizgisinin eğitimin altında olmasının ve
+eğitim çizgisinin zikzaklı olmasının nedenleri `experiments.md`'de (16.12.2026, Adım 4).
+
+### Hata analizi
+
+S3'ün doğruluğu 1 ya da 2 olan 83 cevabın hepsini sınıflandırdım ([`eval/hata_analizi.md`](eval/hata_analizi.md)):
+yanlış bilgi 22, koddaki hatayı bulamama 14, bozuk çoktan seçmeli soru 12, algoritma izleme hatası 9, tekrar 9,
+nadir konuda uydurma 5, eksik cevap 5, bilgi sınırını tanımama 4, yanlış öncülü onaylama 3. Ortak neden: model
+Instruction Dataset'teki kalıpları ("Hatalı satır …", "Doğru cevap …") kusursuz kuruyor, içini çoğu zaman yanlış
+dolduruyor; ayrıca eğitimde sorudaki yanlış varsayımı düzelten örnek yok.
+
+### Final dönemi dosyaları
+
+| Dosya / klasör | Ne |
+| --- | --- |
+| [`final/`](final/) | Yerelde çalışan scriptler: Drive klasörünün hazırlanması (`hazirlik`), değerlendirme seti (`adim1_degerlendirme`), genel Türkçe test metni (`adim2_genel_test`), CPT verisi (`adim3_cpt_verisi`), kör puanlama tablosu (`adim8_puanlama`), sonuç tabloları ve bootstrap (`adim9_sonuclar`), Colab not defterlerinin üretimi (`not_defterleri`) ve yerel testi (`not_defteri_testi`) |
+| [`notebooks/`](notebooks/) | Colab not defterleri: `adim2_hazir_modeller`, `adim4_cpt`, `adim5_domain_base`, `adim6_sft`, `adim7_domain_assistant`, `hf_yukleme`, `sunum_demo` |
+| [`requirements-final.txt`](requirements-final.txt) | Final dönemi kütüphane sürümleri (transformers 5.22.1, trl 1.17.1, peft 0.21.2, datasets 5.1.0, accelerate 1.15.0, lm_eval 0.4.13) |
+| [`EVAL_CARD.md`](EVAL_CARD.md) | Değerlendirme setinin kartı |
+| `eval/eval_v1.0.jsonl` | Değerlendirme seti (150 soru ve referans cevaplar); `elle_sorular.xlsx` elle yazdığım 50 soru, `adim1_rapor.md` ve `secilen_instruction_test.jsonl` seçimin kaydı |
+| `eval/cevaplar_S1.jsonl`, `eval/cevaplar_S3.jsonl` | İki sistemin 150'şer cevabı |
+| `eval/puanlama.csv`, `eval/puanlama_dolu.csv`, `eval/anahtar.csv` | Boş ve doldurulmuş kör puanlama tablosu; kodların hangi soru ve sisteme ait olduğu |
+| `eval/sonuclar.json` | Perplexity ve TurkishMMLU ölçümleri; `turkishmmlu_S0..S3.json` ders bazında sonuçlar |
+| `eval/sonuc_tablosu.md`, `eval/sonuclar_ozet.json` | Özet tablo, görev türüne ve soru kaynağına göre tablo, bootstrap sonucu |
+| `eval/hata_analizi.md`, `eval/hata_analizi.csv` | Hata analizi tablosu ve satır satır sınıflandırma |
+| `eval/loss_egrisi_cpt.png`, `eval/loss_egrisi_sft.png` | Loss eğrileri; `cpt_ozet.json`, `sft_ozet.json` eğitim özetleri |
+| `eval/cumle_tamamlama.json` | S0 ve S2'nin cümle tamamlama örnekleri (sunum için, kanıt değil) |
+| [`kartlar/`](kartlar/) | İki modelin Model Card'ı |
+| [`experiments.md`](experiments.md) | Deney günlüğü (vize ve final) |
+
+### Yeniden üretme
+
+1. Yerelde, `venv-final` ortamında (`requirements-final.txt`): `python -m final.hazirlik`,
+   `python -m final.adim1_degerlendirme aday` (elle soruları `eval/elle_sorular.xlsx`'e yazdıktan sonra
+   `... birlestir`), `python -m final.adim2_genel_test`, `python -m final.adim3_cpt_verisi`. Çıktılar
+   `drive/bitirme/` altında; bu klasör Google Drive'ın köküne yüklenir.
+2. Colab'da (T4), Ayarlar hücresinde `DENEME = False` ile sırayla: `adim2_hazir_modeller`, `adim4_cpt`,
+   `adim5_domain_base`, `adim6_sft`, `adim7_domain_assistant`. Seed her yerde 42; üretim rastgelelik içermiyor
+   (`do_sample=False`).
+3. Cevaplar ve `sonuclar.json` depodaki `eval/`'e kopyalanınca: `python -m final.adim8_puanlama`, puanlama,
+   `python -m final.adim9_sonuclar`.
+4. `hf_yukleme` not defteriyle Hugging Face'e yükleme (Model Card'lar Drive'da `bitirme/kartlar/` altında).
+
+Model dosyalarını ve büyük veri dosyalarını depoya koymadım; modeller Hugging Face'te, Colab'daki ara çıktılar
+(checkpoint'ler, adapter'lar) Google Drive'da.
+
+# Vize dönemi
+
+DSA Domain Corpus v1.0 + Instruction Dataset v1.0: "Veri Yapıları ve Algoritmalar" alanında Türkçe soru
+cevaplayan bir dil modeli için iki eğitim veri seti ve bu iki seti baştan sona yeniden üreten pipeline. Vize
+döneminde model eğitimi yoktu.
 
 **Tasarım raporuyla ilişkisi.** Raporun "Veri Seti Oluşturma" adımını uyguluyor: açık kaynak ders
 materyallerinden ham içerik, yalnızca veri hazırlamada kullanılan büyük bir dil modeliyle talimat-cevap
@@ -195,9 +304,11 @@ Instruction örnekleri öğretmen modelle (temperature 0,7) üretildiği için 0
 aynı örnekler çıkmaz; teslim edilen set zip'teki dosyadır. 10 ve 11, zip'teki yargıç kararlarıyla API'ye
 istek atmadan aynı seti yeniden derler.
 
-## Değerlendirme planı
+## Değerlendirme planı (vize dönemindeki plan)
 
-Değerlendirme seti vizede istenmiyor (Rehber §11), ama ölçümün temeli şimdiden ayrıldı:
+Bu bölüm vize dönemindeki plan; final döneminde yapılan değerlendirme ve sonuçlar yukarıdaki "Final dönemi"
+bölümünde ve `EVAL_CARD.md`'de. Değerlendirme seti vizede istenmiyordu (Vize Rehberi §11), ama ölçümün temeli
+şimdiden ayrıldı:
 
 - **Ayrılmış test kümeleri.** Corpus testi 58 doküman, instruction testi 309 örnek. Ayrım doküman düzeyinde:
   bir test dokümanının ne metni ne de ondan üretilen bir örnek eğitim kümelerine giriyor
