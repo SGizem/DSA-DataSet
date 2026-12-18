@@ -1673,7 +1673,7 @@ hatası (9) ve tekrar (9). Nedenleri verime bağlarken üç somut bulgu çıktı
 
 - Eğitimdeki cevaplar çok kalıplı: hata bulma cevaplarının %95'i "Hatalı satır …", yanlış cevap açıklama
   cevaplarının %85'i "Doğru cevap …" ile başlıyor. Model kalıbı öğrenmiş, içini çoğu zaman yanlış dolduruyor;
-  düzeltme olarak aynı satırı önerdiği 4 cevap var.
+  düzeltme olarak hatalı satırın aynısını önerdiği 3 cevap var (EV067, EV068, EV071).
 - Bilgi yetersizliği örneklerim yalnızca "alan dışı" (81) ve "metinde yok" (82) türünde; sorudaki yanlış varsayımı
   düzelten örnek yok. Elle yazdığım yanlış öncüllü sorularda model öncülü onaylıyor (EV133, EV137, EV145).
 - 1024 token sınırı yüzünden çıkardığım uzun örnekler en çok algoritma izleme (31) ve çoktan seçmeli soru (24)
