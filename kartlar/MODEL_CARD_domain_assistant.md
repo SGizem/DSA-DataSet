@@ -56,13 +56,19 @@ model = AutoModelForCausalLM.from_pretrained(yol, dtype="auto", device_map="auto
 
 mesajlar = [
     {"role": "system", "content": "Sen veri yapıları ve algoritmalar konusunda üniversite öğrencilerine Türkçe yardımcı olan bir asistansın."},
-    {"role": "user", "content": "Hash tablosunda çakışma ne demek, nasıl çözülür?"},
+    {"role": "user", "content": "stack FIFO calisir demistim yanlismis. stack ile queue yu karistiriyorum galiba"},
 ]
 metin = tok.apply_chat_template(mesajlar, tokenize=False, add_generation_prompt=True, enable_thinking=False)
 girdi = tok(metin, return_tensors="pt").to(model.device)
 cikti = model.generate(**girdi, max_new_tokens=512, do_sample=False)
 print(tok.decode(cikti[0][girdi["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
+
+Bu soru değerlendirme setinden (EV136). Modelin değerlendirmede verdiği cevap:
+
+> Doğru cevap queue FIFO (First In First Out) yapısıdır. Stack yapısı ise LIFO (Last In First Out) yapısına sahiptir. İki yapıyı karıştırmamak için öncelik kuralını hatırlayalım: stack yapısı son eklenen elemanı ilk çıkarır, queue yapısı ise ilk eklenen elemanı ilk çıkarır.
+
+Model her soruda bu kadar doğru değil; yanlış cevapladığı bir örnek "Bilinen problemler" bölümünde.
 
 ## Eğitim
 
@@ -159,7 +165,9 @@ S3'ün doğruluk puanı 1 ya da 2 olan 83 cevabı okunup sınıflandırıldı:
 | Yanlış öncülü onaylama | 3 | Eğitimde sorudaki yanlış varsayımı düzelten örnek yok |
 
 - **Kendinden emin yanlışlar.** Uydurma oranı S1'den yüksek (%54'e %44): model kısa ve kesin bir dille konuşuyor,
-  yanlış bilgiyi de aynı güvenle veriyor.
+  yanlış bilgiyi de aynı güvenle veriyor. Örneğin "Hash tablosunda çakışma ne demek, nasıl çözülür?" sorusunda
+  çakışmayı aynı anahtarın farklı hash değerleri alması diye tanımlıyor ve var olmayan çözüm yöntemleri sayıyor. Doğrusu:
+  çakışma, farklı anahtarların aynı indekse düşmesidir; zincirleme ya da açık adreslemeyle çözülür.
 - **Kod hata ayıklama zayıf.** Hata bulma sorularında S1'den belirgin şekilde kötü (1,87'ye 2,87).
 - **Yanlış varsayımları onaylayabilir.** "Merge sort yerinde sıralar, değil mi?" gibi yanlış bir iddiayla gelen
   soruda iddiayı düzeltmek yerine onaylayabiliyor.

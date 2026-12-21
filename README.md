@@ -25,7 +25,7 @@ gerekçeleri [`experiments.md`](experiments.md)'de. Karşılaştırdığım dör
 
 ### Hugging Face'teki modeller
 
-İki model de gizli (private) depoda; danışmanımı okuma yetkisiyle `sgizem-dsa` organizasyonuna davet ettim. Her
+İki model de gizli (private) depoda; danışmanım okuma yetkisiyle `sgizem-dsa` organizasyonunun üyesi. Her
 deponun sayfası o modelin Model Card'ı (kopyaları [`kartlar/`](kartlar/) klasöründe).
 
 | Model | Bağlantı |
