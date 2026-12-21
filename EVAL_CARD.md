@@ -79,7 +79,7 @@ satırı); değişken adlarını değiştirerek yeniden yazdım. Son sette takı
 
 ## Cevapların üretilmesi
 
-S1 ve S3'e her soru aynı ayarlarla soruldu (Rehber Adım 2 ve 7): aynı sabit sistem mesajı ("Sen veri yapıları ve
+S1 ve S3'e her soruyu aynı ayarlarla sordum (Rehber Adım 2 ve 7): aynı sabit sistem mesajı ("Sen veri yapıları ve
 algoritmalar konusunda üniversite öğrencilerine Türkçe yardımcı olan bir asistansın."), Qwen3'ün sohbet şablonu,
 düşünme modu kapalı, rastgelelik yok (`do_sample=False`), en fazla 512 token, `<|im_end|>` üretilince durma.
 
@@ -101,19 +101,19 @@ türünü gösteriyor ama sistemi göstermiyor.
 
 **Puanlayan.** Projeyi tek başıma yürüttüğüm için 300 satırın hepsini ben puanladım (Sedef Gizem Orulluoğlu,
 17.12.2026); dolu tablo `eval/puanlama_dolu.csv`. Rehber'in grup kalibrasyonu (ilk 20 satırı birlikte puanlama)
-tek puanlayıcıyla uygulanamadı. Ölçütleri her satırda aynı biçimde uygulamak için yazılı kurallar koydum:
+tek puanlayıcı olduğum için uygulayamadım. Ölçütleri her satırda aynı biçimde uygulamak için yazılı kurallar koydum:
 
 - Cevabın uzunluğu, başlıkları ve markdown biçimi puanı etkilemez; yalnızca referans cevapla tutarlılığa bakılır.
 - Yarıda kesilen ya da tekrara giren cevapta doğruluk için tekrardan önceki kısma bakılır, kapsam en fazla 2 olur.
   Kesilen 137 S1 cevabının altısında kapsam 2'nin üstünde (C0076, C0087, C0188, C0194, C0204, C0286); çoğunda asıl
-  cevap kesilmeden önce tamamlanmıştı. Sistem adları açıldıktan sonra puan değiştirmemek için olduğu gibi bırakıldı.
-  Kural bu altı satıra da uygulansaydı S1'in kapsam ortalaması 1,96 yerine 1,86 olurdu; doğruluk değişmezdi.
+  cevap kesilmeden önce tamamlanmıştı. Sistem adları açıldıktan sonra puan değiştirmemek için olduğu gibi bıraktım.
+  Kuralı bu altı satıra da uygulasaydım S1'in kapsam ortalaması 1,96 yerine 1,86 olurdu; doğruluk değişmezdi.
 - Konu dışı ya da anlamsız cevap: doğruluk 1, kapsam 1, uydurma evet.
-- Her satırın not sütununa kısa bir gerekçe ve modelin cevabından bir alıntı yazıldı; alıntıların birkaçı kısaltılmış
-  ya da küçük farklarla yazılmış.
+- Her satırın not sütununa kısa bir gerekçe ve modelin cevabından bir alıntı yazdım; alıntıların birkaçı kısaltılmış
+  ya da cevaptan küçük farklarla ayrılıyor.
 
-Sonuçlar, görev türüne göre tablo ve anlamlılık testi (bootstrap, 1.000 tekrar) `final/adim9_sonuclar.py` ile
-hesaplandı: `eval/sonuc_tablosu.md`. Hata analizi `eval/hata_analizi.md`'de.
+Sonuçları, görev türüne göre tabloyu ve anlamlılık testini (bootstrap, 1.000 tekrar) `final/adim9_sonuclar.py` ile
+hesapladım: `eval/sonuc_tablosu.md`. Hata analizi `eval/hata_analizi.md`'de.
 
 ## Sınırlılıklar
 
@@ -123,7 +123,7 @@ hesaplandı: `eval/sonuc_tablosu.md`. Hata analizi `eval/hata_analizi.md`'de.
 - instruction_test soruları S3'ün eğitim verisiyle aynı yoldan üretildi; S3 bu soru biçimine alışık olduğu için bu
   sorularda avantajlı olabilir. Elle yazdığım 50 soru bunu dengelemek için; sonuçları soru kaynağına göre ayrı
   verdim. Sonuç: iki kaynakta da S1 ile S3'ün doğruluk ortalamaları neredeyse aynı (instruction_test 2,71 – 2,69; elle
-  yazılan 2,61 – 2,61); instruction_test sorularının S3'e avantaj sağladığına dair bir işaret görülmedi.
+  yazılan 2,61 – 2,61); instruction_test sorularının S3'e avantaj sağladığına dair bir işaret görmedim.
 - Her görev türünde 15 soru var; tür bazındaki farklar küçük örneklemden gelir, dikkatli yorumlanmalı.
 - Kör puanlama tam kör değil: S1'in cevaplarının çoğu uzun, markdown biçimli ve 512 token'da yarıda kesiliyor,
   S3'ünkiler kısa ve düz metin. Cevabın biçimi hangi sistemden geldiğini tahmin ettirebilir. Bunun etkisini
@@ -131,7 +131,7 @@ hesaplandı: `eval/sonuc_tablosu.md`. Hata analizi `eval/hata_analizi.md`'de.
 - Kapsam puanı 512 token sınırına duyarlı: yarıda kesilen cevap kuralı yüzünden, 135 cevabının 124'ü kesilen S1'in
   kapsamı düşük (1,96'ya 3,32). Kendiliğinden biten cevaplarda S1 3,73 (11 cevap), S3 3,41 (130 cevap). Kapsam farkı,
   S3'ün cevapları sınır içinde bitirdiğini gösterir; içeriğinin daha zengin olduğunu göstermez.
-- Tek puanlayıcı: puanlayıcılar arası uyum ölçülemedi.
+- Tek puanlayıcı: puanlayıcılar arası uyumu ölçemedim.
 
 ## Lisans
 

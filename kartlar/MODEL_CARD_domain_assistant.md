@@ -21,7 +21,7 @@ tags:
 Veri Yapıları ve Algoritmalar dersini alan üniversite öğrencilerinin sorularını Türkçe cevaplayan küçük bir dil
 modeli asistanı. [DSA Domain Base v1.0](https://huggingface.co/sgizem-dsa/dsa-domain-base-v1.0) (Qwen3-1.7B-Base
 üzerine alan metniyle sürekli ön eğitim yapılmış model) üzerine, DSA Instruction Dataset v1.0 ile supervised
-fine-tuning (SFT) yapılarak elde edildi. LoRA adapter'ı modelle birleştirildi (merge).
+fine-tuning (SFT) yaparak elde ettim. LoRA adapter'ını modelle birleştirdim (merge).
 
 Model zinciri: Qwen3-1.7B-Base → CPT → DSA Domain Base v1.0 → SFT → **DSA Domain Assistant v1.0**
 
@@ -38,9 +38,9 @@ Model zinciri: Qwen3-1.7B-Base → CPT → DSA Domain Base v1.0 → SFT → **DS
 
 ## Kullanım biçimi
 
-Model Qwen3'ün sohbet şablonuyla (chat template) eğitildi ve değerlendirildi. Şunlara dikkat edin:
+Modeli Qwen3'ün sohbet şablonuyla (chat template) eğittim ve değerlendirdim. Şunlara dikkat edin:
 
-- **Sistem mesajı:** Eğitimde ve değerlendirmede hep aynı sistem mesajı kullanıldı:
+- **Sistem mesajı:** Eğitimde ve değerlendirmede hep aynı sistem mesajını kullandım:
   `Sen veri yapıları ve algoritmalar konusunda üniversite öğrencilerine Türkçe yardımcı olan bir asistansın.`
 - **Düşünme modu kapalı:** `enable_thinking=False`. Model düşünme (reasoning) adımı üretmek üzere eğitilmedi.
 - **Bitiş işareti:** Model cevabı `<|im_end|>` ile bitirir; `generation_config.json`'da `eos_token_id` 151645
@@ -76,20 +76,20 @@ print(tok.decode(cikti[0][girdi["input_ids"].shape[1]:], skip_special_tokens=Tru
 | Donanım ve süre | Google Colab, NVIDIA T4, 75,4 dakika |
 | Kütüphaneler | transformers 5.22.1, trl 1.17.1, peft 0.21.2 |
 
-Instruction Dataset'in örnekleri DSA Domain Corpus v1.0'ın açık lisanslı metinlerinden öğretmen modelle
-(`gemini-3.5-flash-lite`) üretildi, farklı bir yargıç modelle (`gemini-3.1-flash-lite`) ve otomatik kontrollerle
-süzüldü; bir kısmı elle kontrol edildi.
+Instruction Dataset'in örneklerini DSA Domain Corpus v1.0'ın açık lisanslı metinlerinden öğretmen modelle
+(`gemini-3.5-flash-lite`) ürettim, farklı bir yargıç modelle (`gemini-3.1-flash-lite`) ve otomatik kontrollerle
+süzdüm; bir kısmı elle kontrol edildi.
 
 **Ders rehberindeki ayarlardan iki sapma:**
 
-1. **Sohbet şablonunun özel işaretleri de eğitildi.** Küçük denemede model `<|im_end|>` işaretini öğrenemedi ve
+1. **Sohbet şablonunun özel işaretlerini de eğittim.** Küçük denemede model `<|im_end|>` işaretini öğrenemedi ve
    cevaplarını bitirmedi: base model bu işareti ön eğitimde neredeyse hiç görmemiş (`<|im_end|>`'in embedding
    satırının normu 0,35, bütün satırların ortalaması 0,96), LoRA ise embedding'e ve çıkış katmanına dokunmuyor. Bu yüzden dört özel işaretin (`<|im_start|>` 151644, `<|im_end|>` 151645, `<think>`
-   151667, `</think>` 151668) embedding satırları PEFT'in `trainable_token_indices` ayarıyla eğitildi (8.192
-   parametre) ve bu satırların learning rate'i 10 kat (1e-3) tutuldu. Eğitilen toplam parametre: 17.440.768
+   151667, `</think>` 151668) embedding satırlarını PEFT'in `trainable_token_indices` ayarıyla eğittim (8.192
+   parametre) ve bu satırların learning rate'ini 10 kat (1e-3) tuttum. Eğitilen toplam parametre: 17.440.768
    (LoRA 17.432.576 + 8.192). Sonuç: değerlendirme sorularının %95'inde (143/150) model cevabı kendisi bitiriyor.
-2. **1.024 token'ı aşan örnekler eğitimden çıkarıldı.** Sistem mesajı ve şablonla 1.024 token'ı aşan 72 eğitim
-   (2.579 → 2.507) ve 10 doğrulama örneği (324 → 314) kesilmek yerine çıkarıldı; kesilseler cevabın sonu ve
+2. **1.024 token'ı aşan örnekleri eğitimden çıkardım.** Sistem mesajı ve şablonla 1.024 token'ı aşan 72 eğitim
+   (2.579 → 2.507) ve 10 doğrulama örneğini (324 → 314) kesmek yerine çıkardım; kesseydim cevabın sonu ve
    `<|im_end|>` kaybolurdu. Çıkarılanların çoğu algoritma izleme (31) ve çoktan seçmeli soru üretimi (24).
 
 ## Değerlendirme
@@ -99,8 +99,8 @@ yazılmış 50 soru; 10 görev türünün her birinden 15 soru. Sorular eğitim 
 örtüşme kontrolünden geçti.
 
 **Karşılaştırma:** Hazır sohbet modeli Qwen3-1.7B (S1) ile bu model (S3), aynı sistem mesajı ve aynı üretim
-ayarlarıyla (düşünme modu kapalı, `do_sample=False`, en fazla 512 token) cevaplandı. 300 cevap karıştırılıp sistem
-adları gizlenerek tek puanlayıcı tarafından kör puanlandı: doğruluk (1–5), kapsam (1–5), uydurma (evet/hayır) ve
+ayarlarıyla (düşünme modu kapalı, `do_sample=False`, en fazla 512 token) cevap verdi. 300 cevabı karıştırıp sistem
+adlarını gizledim ve tek puanlayıcı olarak kör puanladım: doğruluk (1–5), kapsam (1–5), uydurma (evet/hayır) ve
 bilgi yetersizliği sorularında doğru ret (evet/hayır).
 
 | Sistem | Alan PPL | Genel PPL | TurkishMMLU | Doğruluk (1–5) | Kapsam (1–5) | Uydurma | Doğru ret |
@@ -137,8 +137,9 @@ sorusu üzerinden. TurkishMMLU: lm-evaluation-harness, dokuz ders, 5 örnekli (5
 
 Özetle: S3 cevaplarını 512 token içinde tamamlıyor (kapsam: S1 1,96, S3 3,32) ve alan dışı ya da kaynakta olmayan
 soruların bir kısmında sınırını söylüyor (doğru ret: S1 %0, S3 %53). Kapsam farkının büyük kısmı S1'in cevaplarının
-yarıda kesilmesinden geliyor: kesilen cevapta kapsam en fazla 2 olur kuralı uygulandı ve S1'in 135 cevabının 124'ü
-kesildi. Doğrulukta hazır sohbet modeliyle arasında anlamlı bir fark bulunamadı. S1 ile S3 arasında hem CPT hem SFT olduğu için farkın ne kadarının hangisinden geldiği ayrılamıyor; CPT'nin kendi etkisi Domain Base v1.0'ın
+yarıda kesilmesinden geliyor: kesilen cevapta kapsam en fazla 2 olur kuralını uyguladım ve S1'in 135 cevabının 124'ü
+kesildi. Doğrulukta hazır sohbet modeliyle arasında anlamlı bir fark bulamadım. S1 ile S3 arasında hem CPT hem SFT
+olduğu için farkın ne kadarının hangisinden geldiğini ayıramıyorum; CPT'nin kendi etkisi Domain Base v1.0'ın
 kartındaki S0–S2 karşılaştırmasında.
 
 ## Bilinen problemler ve sınırlılıklar
@@ -169,8 +170,8 @@ S3'ün doğruluk puanı 1 ya da 2 olan 83 cevabı okunup sınıflandırıldı:
 Başlangıç modeli Qwen3-1.7B-Base Apache 2.0 lisanslıdır. CPT ve SFT verisi açık lisanslı kaynaklardan gelir ya da
 onlardan türetildi: CC BY 4.0 (PALNI, Erickson), CC BY 2.5 CA (Morin), MIT (TheAlgorithms/Python) ve CC BY-SA 4.0
 (Vikipedi; Instruction Dataset örneklerinin %67'si Vikipedi metinlerinden üretildi). Ticari olmayan kullanım (NC)
-kısıtı taşıyan kaynak yok. Instruction örnekleri Google Gemini API ile üretildi; üretimde API'nin kullanım koşulları
-geçerliydi. Model akademik bir ders projesi için hazırlandı ve gizli depoda paylaşılıyor. Herkese açık yapılırsa,
+kısıtı taşıyan kaynak yok. Instruction örneklerini Google Gemini API ile ürettim; üretimde API'nin kullanım koşulları
+geçerliydi. Modeli akademik bir ders projesi için hazırladım ve gizli depoda paylaşıyorum. Herkese açık yapılırsa,
 CC BY-SA 4.0 içeriğin atıf ve "aynı lisansla paylaş" koşulları göz önünde bulundurulmalı.
 
 ## Sürüm geçmişi ve hazırlayanlar

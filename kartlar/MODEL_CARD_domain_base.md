@@ -19,10 +19,10 @@ tags:
 ## Özet
 
 Veri Yapıları ve Algoritmalar alanına uyarlanmış bir base (temel) dil modeli. Qwen3-1.7B-Base üzerine, alanın ders
-kitabı, Vikipedi ve kod metinleriyle sürekli ön eğitim (continued pretraining, CPT) yapılarak elde edildi. LoRA
-adapter'ı modelle birleştirildi (merge), bu depodaki model tek başına yüklenebilir. Bu model bir sohbet asistanı
-değildir; soru cevaplayan sürümü [DSA Domain Assistant v1.0](https://huggingface.co/sgizem-dsa/dsa-domain-assistant-v1.0)
-bu modelin üzerine eğitildi.
+kitabı, Vikipedi ve kod metinleriyle sürekli ön eğitim (continued pretraining, CPT) yaparak elde ettim. LoRA
+adapter'ını modelle birleştirdim (merge), bu depodaki model tek başına yüklenebilir. Bu model bir sohbet asistanı
+değildir; soru cevaplayan sürümünü, [DSA Domain Assistant v1.0](https://huggingface.co/sgizem-dsa/dsa-domain-assistant-v1.0)
+bu modelin üzerine eğittim.
 
 ## Kullanım amacı
 
@@ -57,16 +57,16 @@ belirtisi yok. Loss eğrisi ve ayrıntılar GitHub deposunda.
 
 ## Değerlendirme
 
-Aynı metinlerle ve aynı ayarlarla, başlangıç modeliyle (S0) karşılaştırıldı:
+Aynı metinlerle ve aynı ayarlarla, başlangıç modeliyle (S0) karşılaştırdım:
 
 | Sistem | Alan perplexity | Genel perplexity | TurkishMMLU |
 | --- | --- | --- | --- |
 | S0 Qwen3-1.7B-Base | 5,76 | 9,69 | %47,2 |
 | **S2 DSA Domain Base v1.0** | **5,59** | **9,54** | **%46,9** |
 
-- **Alan perplexity'si:** DSA Domain Corpus v1.0 test kümesinde ölçüldü (eğitimde görülmedi). %3,0 düştü.
-- **Genel perplexity:** Eğitime girmeyen 300 Türkçe Vikipedi makalesinde ölçüldü. Artmadı, %1,5 düştü; genel
-  Türkçede unutma görülmedi.
+- **Alan perplexity'si:** DSA Domain Corpus v1.0 test kümesinde ölçtüm (model bu metinleri eğitimde görmedi). %3,0 düştü.
+- **Genel perplexity:** Eğitime girmeyen 300 Türkçe Vikipedi makalesinde ölçtüm. Artmadı, %1,5 düştü; genel
+  Türkçede unutma görmedim.
 - **TurkishMMLU:** lm-evaluation-harness, Türk lise müfredatından dokuz ders, her dersten 100 soru, 5 örnekli
   (5-shot); dokuz dersin doğruluk ortalaması. 0,33 puan geriledi; bu, ölçüm gürültüsü içinde.
 
@@ -74,17 +74,17 @@ Aynı metinlerle ve aynı ayarlarla, başlangıç modeliyle (S0) karşılaştır
 
 - **Kazanç küçük.** Alan corpus'u 1,2 milyon token; alan perplexity'si yalnızca %3 düştü. Modelin alan bilgisi
   büyük ölçüde Qwen3-1.7B-Base'den geliyor.
-- **Corpus çoğunlukla İngilizce.** Açık lisanslı, ders düzeyinde Türkçe kaynak bulunamadığı için alan metninin
+- **Corpus çoğunlukla İngilizce.** Açık lisanslı, ders düzeyinde Türkçe kaynak bulamadığım için alan metninin
   yalnızca %4'ü Türkçe. Türkçe alan terimlerinde zayıflık beklenmeli.
 - **Base model.** Soruya cevap vermek yerine metni devam ettirir; cümle tamamlama denemelerinde aynı ifadeyi
-  tekrarladığı ve hatalı ayrıntı ürettiği görüldü.
+  tekrarladığını ve hatalı ayrıntı ürettiğini gördüm.
 - **Uzman yerine geçmez.** Ürettiği metin hatalı olabilir; ders kitabı ya da öğretim elemanının yerine kullanılmamalı.
 
 ## Lisans
 
 Başlangıç modeli Qwen3-1.7B-Base Apache 2.0 lisanslıdır. Eğitim verisi açık lisanslı kaynaklardan gelir: CC BY 4.0
 (PALNI, Erickson), CC BY 2.5 CA (Morin), MIT (TheAlgorithms/Python) ve CC BY-SA 4.0 (Vikipedi). Ticari olmayan
-kullanım (NC) kısıtı taşıyan kaynak yok. Model akademik bir ders projesi için hazırlandı ve gizli depoda paylaşılıyor.
+kullanım (NC) kısıtı taşıyan kaynak yok. Modeli akademik bir ders projesi için hazırladım ve gizli depoda paylaşıyorum.
 Herkese açık yapılırsa, Vikipedi'den gelen CC BY-SA 4.0 içeriğin atıf ve "aynı lisansla paylaş" koşulları göz önünde
 bulundurulmalı.
 

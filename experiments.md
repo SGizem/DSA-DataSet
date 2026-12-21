@@ -1715,19 +1715,19 @@ EVAL_CARD'ın puanlama bölümünü puanlamanın nasıl yapıldığıyla güncel
 
 ## 21.12.2026 — Teslim öncesi denetim: belgelerde düzeltmeler
 
-Final Rehberi ile depo madde madde karşılaştırıldı; sonuç tablosundaki sayılar puanlama tablosu ve anahtardan ayrı bir
-kodla yeniden hesaplandı ve aynı çıktı. Puanlar, modeller ve sonuç sayıları değişmedi. Düzeltilenler:
+Depoyu Final Rehberi ile madde madde karşılaştırdım; sonuç tablosundaki sayıları puanlama tablosu ve anahtardan ayrı
+bir kodla yeniden hesapladım, aynı çıktı. Puanlar, modeller ve sonuç sayıları değişmedi. Düzelttiklerim:
 
 - **Doğruluk sonucunun ifadesi.** 17.12 kaydında, README'de, EVAL_CARD'da ve Domain Assistant kartında "fark yok" yazıyordu.
   Bootstrap aralığı sıfırı içerdiğinde Rehber'in (Adım 9) istediği ifade "anlamlı bir fark bulunamadı"; fark olmadığı
-  kanıtlanmış değil. Belgeler buna göre düzeltildi.
+  kanıtlanmış değil. Belgeleri buna göre düzelttim.
 - **Kapsam sonucunun yorumu.** 17.12 kaydındaki "S3 açıkça önde" ifadesi eksikti. Kesilen cevapta kapsam en fazla 2 olur
   kuralı, 135 cevabının 124'ü 512 token'da kesilen S1'i doğrudan düşürüyor. Kendiliğinden biten cevaplarda S1 3,73 (11
   cevap), S3 3,41 (130 cevap). Kapsam farkı S3'ün cevabı sınır içinde bitirdiğini gösteriyor, daha zengin içerik
   verdiğini değil.
 - **Kapsam kuralının istisnaları.** Kesilen 137 S1 cevabının altısında kapsam 2'nin üstünde (C0076, C0087, C0188, C0194,
-  C0204, C0286). Sistem adları artık bilindiği için puanlar değiştirilmedi, EVAL_CARD'a yazıldı. Kural onlara da
-  uygulansaydı S1'in kapsamı 1,96 yerine 1,86 olurdu.
-- **Yeniden üretme adımları.** README'deki adımlara veri paketinin indirilmesi, ortamın kurulması, kartların Drive'a
-  konması ve `HF_HESAP` eklendi.
-- **Domain Assistant kartındaki örnek kod.** transformers 5'te eskiyen `torch_dtype` yerine `dtype` yazıldı.
+  C0204, C0286). Sistem adlarını artık bildiğim için puanları değiştirmedim, EVAL_CARD'a yazdım. Kuralı onlara da
+  uygulasaydım S1'in kapsamı 1,96 yerine 1,86 olurdu.
+- **Yeniden üretme adımları.** README'deki adımlara veri paketinin indirilmesini, ortamın kurulmasını, kartların Drive'a
+  konmasını ve `HF_HESAP`'ı ekledim.
+- **Domain Assistant kartındaki örnek kod.** transformers 5'te eskiyen `torch_dtype` yerine `dtype` yazdım.

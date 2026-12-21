@@ -6,15 +6,15 @@ Tasarım-I projem ("Ders Müfredatına Özel Fine-Tune Edilmiş SLM ve RAG Taban
 
 - **Vize dönemi:** iki eğitim veri seti (DSA Domain Corpus v1.0 ve DSA Instruction Dataset v1.0) ve bunları
   baştan sona yeniden üreten pipeline. Ayrıntılar aşağıda, "Vize dönemi" başlığından itibaren.
-- **Final dönemi:** Qwen3-1.7B-Base önce Domain Corpus ile alana uyarlandı (continued pretraining, CPT), sonra
-  Instruction Dataset ile asistan hâline getirildi (supervised fine-tuning, SFT); iki model ölçüldü,
-  hazır modellerle karşılaştırıldı ve Hugging Face'e yüklendi. Ayrıntılar hemen aşağıdaki "Final dönemi"
+- **Final dönemi:** Qwen3-1.7B-Base'i önce Domain Corpus ile alana uyarladım (continued pretraining, CPT), sonra
+  Instruction Dataset ile asistan hâline getirdim (supervised fine-tuning, SFT); iki modeli ölçtüm,
+  hazır modellerle karşılaştırdım ve Hugging Face'e yükledim. Ayrıntılar hemen aşağıdaki "Final dönemi"
   bölümünde.
 
 ## Final dönemi: modeller ve sonuçlar
 
 Final Rehberi'nin adımlarını sırayla izledim; her eğitimin ve ölçümün kaydı, ayarlardan saptığım yerler ve
-gerekçeleri [`experiments.md`](experiments.md)'de. Karşılaştırılan dört sistem:
+gerekçeleri [`experiments.md`](experiments.md)'de. Karşılaştırdığım dört sistem:
 
 | Sistem | Model | Nasıl elde edildi |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ gerekçeleri [`experiments.md`](experiments.md)'de. Karşılaştırılan dört s
 
 ### Hugging Face'teki modeller
 
-İki model de gizli (private) depoda; danışman, okuma yetkisiyle `sgizem-dsa` organizasyonuna davet edildi. Her
+İki model de gizli (private) depoda; danışmanımı okuma yetkisiyle `sgizem-dsa` organizasyonuna davet ettim. Her
 deponun sayfası o modelin Model Card'ı (kopyaları [`kartlar/`](kartlar/) klasöründe).
 
 | Model | Bağlantı |
@@ -45,20 +45,19 @@ deponun sayfası o modelin Model Card'ı (kopyaları [`kartlar/`](kartlar/) klas
 - **Perplexity:** alan metni corpus test kümesi (58 doküman), genel metin eğitime girmeyen 300 Türkçe Vikipedi
   makalesi. **TurkishMMLU:** lm-evaluation-harness, dokuz ders, 5 örnekli.
 - **Doğruluk, kapsam, uydurma, doğru ret:** 150 soruluk değerlendirme setinde ([`EVAL_CARD.md`](EVAL_CARD.md)) S1
-  ve S3'ün 300 cevabı karıştırılıp sistem adları gizlenerek kör puanlandı. Doğruluk, kapsam ve uydurma 135 soru
+  ve S3'ün 300 cevabını karıştırıp sistem adlarını gizleyerek kör puanladım. Doğruluk, kapsam ve uydurma 135 soru
   üzerinden (bilgi yetersizliği soruları hariç), doğru ret 15 bilgi yetersizliği sorusu üzerinden.
 - **Fark anlamlı mı? (bootstrap, 1.000 tekrar):** doğrulukta S3 − S1 = −0,015, %95 aralığı [−0,30, +0,26]:
-  anlamlı bir fark bulunamadı. Doğru rette +0,53, aralık [+0,27, +0,80]: S3 daha iyi.
-- **Kapsam farkı nasıl okunmalı?** Yarıda kesilen cevapta kapsam en fazla 2 olur kuralı uygulandı ve S1'in 135
+  anlamlı bir fark bulamadım. Doğru rette +0,53, aralık [+0,27, +0,80]: S3 daha iyi.
+- **Kapsam farkı nasıl okunmalı?** Yarıda kesilen cevapta kapsam en fazla 2 olur kuralını uyguladım ve S1'in 135
   cevabının 124'ü 512 token sınırında kesildi (S3'te 5). Farkın büyük kısmı bundan geliyor: S1'in kendiliğinden biten
   11 cevabında kapsam ortalaması 3,73, S3'ün biten 130 cevabında 3,41.
 - Görev türüne ve soru kaynağına göre tablolar: [`eval/sonuc_tablosu.md`](eval/sonuc_tablosu.md).
 
 **Özet.** CPT alan perplexity'sini %3 düşürdü, genel Türkçede unutma olmadı. SFT modele cevabı tamamlamayı
 (150 cevabın 143'ünü kendisi bitiriyor; S1'de 13) ve alan dışı ya da kaynakta olmayan sorularda sınırını
-söylemeyi öğretti. Doğrulukta hazır sohbet modeliyle arasında anlamlı bir fark bulunamadı; uydurma oranı daha
-yüksek. S1 ile S3 arasında
-hem CPT hem SFT olduğu için farkın ne kadarının hangisinden geldiği ayrılamıyor; CPT'nin kendi etkisi S0–S2
+söylemeyi öğretti. Doğrulukta hazır sohbet modeliyle arasında anlamlı bir fark bulamadım; uydurma oranı daha
+yüksek. S1 ile S3 arasında hem CPT hem SFT olduğu için farkın ne kadarının hangisinden geldiğini ayıramıyorum; CPT'nin kendi etkisi S0–S2
 karşılaştırmasında.
 
 ### Loss eğrileri
