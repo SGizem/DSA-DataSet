@@ -52,7 +52,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 yol = "sgizem-dsa/dsa-domain-assistant-v1.0"
 tok = AutoTokenizer.from_pretrained(yol)
-model = AutoModelForCausalLM.from_pretrained(yol, torch_dtype="auto", device_map="auto")
+model = AutoModelForCausalLM.from_pretrained(yol, dtype="auto", device_map="auto")
 
 mesajlar = [
     {"role": "system", "content": "Sen veri yapıları ve algoritmalar konusunda üniversite öğrencilerine Türkçe yardımcı olan bir asistansın."},
@@ -135,9 +135,10 @@ sorusu üzerinden. TurkishMMLU: lm-evaluation-harness, dokuz ders, 5 örnekli (5
 | bilgi_yetersizligi | 1,47 | 3,20 |
 | konu_ozeti_anlatim | 3,13 | 2,47 |
 
-Özetle: S3 cevaplarını tamamlıyor (kapsam 1,96 → 3,32) ve alan dışı ya da kaynakta olmayan sorularda sınırını
-söylemeyi öğrendi (doğru ret %0 → %53). Doğrulukta hazır sohbet modelinden farkı yok. S1 ile S3 arasında hem CPT
-hem SFT olduğu için farkın ne kadarının hangisinden geldiği ayrılamıyor; CPT'nin kendi etkisi Domain Base v1.0'ın
+Özetle: S3 cevaplarını 512 token içinde tamamlıyor (kapsam: S1 1,96, S3 3,32) ve alan dışı ya da kaynakta olmayan
+soruların bir kısmında sınırını söylüyor (doğru ret: S1 %0, S3 %53). Kapsam farkının büyük kısmı S1'in cevaplarının
+yarıda kesilmesinden geliyor: kesilen cevapta kapsam en fazla 2 olur kuralı uygulandı ve S1'in 135 cevabının 124'ü
+kesildi. Doğrulukta hazır sohbet modeliyle arasında anlamlı bir fark bulunamadı. S1 ile S3 arasında hem CPT hem SFT olduğu için farkın ne kadarının hangisinden geldiği ayrılamıyor; CPT'nin kendi etkisi Domain Base v1.0'ın
 kartındaki S0–S2 karşılaştırmasında.
 
 ## Bilinen problemler ve sınırlılıklar

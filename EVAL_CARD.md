@@ -105,8 +105,12 @@ tek puanlayıcıyla uygulanamadı. Ölçütleri her satırda aynı biçimde uygu
 
 - Cevabın uzunluğu, başlıkları ve markdown biçimi puanı etkilemez; yalnızca referans cevapla tutarlılığa bakılır.
 - Yarıda kesilen ya da tekrara giren cevapta doğruluk için tekrardan önceki kısma bakılır, kapsam en fazla 2 olur.
+  Kesilen 137 S1 cevabının altısında kapsam 2'nin üstünde (C0076, C0087, C0188, C0194, C0204, C0286); çoğunda asıl
+  cevap kesilmeden önce tamamlanmıştı. Sistem adları açıldıktan sonra puan değiştirmemek için olduğu gibi bırakıldı.
+  Kural bu altı satıra da uygulansaydı S1'in kapsam ortalaması 1,96 yerine 1,86 olurdu; doğruluk değişmezdi.
 - Konu dışı ya da anlamsız cevap: doğruluk 1, kapsam 1, uydurma evet.
-- Her satırın not sütununa kısa bir gerekçe ve modelin cevabından birebir bir alıntı yazıldı.
+- Her satırın not sütununa kısa bir gerekçe ve modelin cevabından bir alıntı yazıldı; alıntıların birkaçı kısaltılmış
+  ya da küçük farklarla yazılmış.
 
 Sonuçlar, görev türüne göre tablo ve anlamlılık testi (bootstrap, 1.000 tekrar) `final/adim9_sonuclar.py` ile
 hesaplandı: `eval/sonuc_tablosu.md`. Hata analizi `eval/hata_analizi.md`'de.
@@ -118,12 +122,15 @@ hesaplandı: `eval/sonuc_tablosu.md`. Hata analizi `eval/hata_analizi.md`'de.
   %91,5'i doğruydu. Puanlarken referansın yanında alanın güvenilir kaynaklarına da baktım.
 - instruction_test soruları S3'ün eğitim verisiyle aynı yoldan üretildi; S3 bu soru biçimine alışık olduğu için bu
   sorularda avantajlı olabilir. Elle yazdığım 50 soru bunu dengelemek için; sonuçları soru kaynağına göre ayrı
-  verdim. Sonuç: iki kaynakta da S1 ile S3 arasında doğruluk farkı yok (instruction_test 2,71 – 2,69; elle yazılan
-  2,61 – 2,61), yani instruction_test soruları S3'e bir avantaj sağlamadı.
+  verdim. Sonuç: iki kaynakta da S1 ile S3'ün doğruluk ortalamaları neredeyse aynı (instruction_test 2,71 – 2,69; elle
+  yazılan 2,61 – 2,61); instruction_test sorularının S3'e avantaj sağladığına dair bir işaret görülmedi.
 - Her görev türünde 15 soru var; tür bazındaki farklar küçük örneklemden gelir, dikkatli yorumlanmalı.
 - Kör puanlama tam kör değil: S1'in cevaplarının çoğu uzun, markdown biçimli ve 512 token'da yarıda kesiliyor,
   S3'ünkiler kısa ve düz metin. Cevabın biçimi hangi sistemden geldiğini tahmin ettirebilir. Bunun etkisini
   azaltmak için biçime ve uzunluğa puan vermedim (yukarıdaki kurallar).
+- Kapsam puanı 512 token sınırına duyarlı: yarıda kesilen cevap kuralı yüzünden, 135 cevabının 124'ü kesilen S1'in
+  kapsamı düşük (1,96'ya 3,32). Kendiliğinden biten cevaplarda S1 3,73 (11 cevap), S3 3,41 (130 cevap). Kapsam farkı,
+  S3'ün cevapları sınır içinde bitirdiğini gösterir; içeriğinin daha zengin olduğunu göstermez.
 - Tek puanlayıcı: puanlayıcılar arası uyum ölçülemedi.
 
 ## Lisans

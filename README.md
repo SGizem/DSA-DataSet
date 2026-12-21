@@ -25,7 +25,7 @@ gerekçeleri [`experiments.md`](experiments.md)'de. Karşılaştırılan dört s
 
 ### Hugging Face'teki modeller
 
-İki model de gizli (private) depoda; danışmana `sgizem-dsa` organizasyonu üzerinden erişim verildi. Her
+İki model de gizli (private) depoda; danışman, okuma yetkisiyle `sgizem-dsa` organizasyonuna davet edildi. Her
 deponun sayfası o modelin Model Card'ı (kopyaları [`kartlar/`](kartlar/) klasöründe).
 
 | Model | Bağlantı |
@@ -48,12 +48,16 @@ deponun sayfası o modelin Model Card'ı (kopyaları [`kartlar/`](kartlar/) klas
   ve S3'ün 300 cevabı karıştırılıp sistem adları gizlenerek kör puanlandı. Doğruluk, kapsam ve uydurma 135 soru
   üzerinden (bilgi yetersizliği soruları hariç), doğru ret 15 bilgi yetersizliği sorusu üzerinden.
 - **Fark anlamlı mı? (bootstrap, 1.000 tekrar):** doğrulukta S3 − S1 = −0,015, %95 aralığı [−0,30, +0,26]:
-  anlamlı bir fark yok. Doğru rette +0,53, aralık [+0,27, +0,80]: S3 daha iyi.
+  anlamlı bir fark bulunamadı. Doğru rette +0,53, aralık [+0,27, +0,80]: S3 daha iyi.
+- **Kapsam farkı nasıl okunmalı?** Yarıda kesilen cevapta kapsam en fazla 2 olur kuralı uygulandı ve S1'in 135
+  cevabının 124'ü 512 token sınırında kesildi (S3'te 5). Farkın büyük kısmı bundan geliyor: S1'in kendiliğinden biten
+  11 cevabında kapsam ortalaması 3,73, S3'ün biten 130 cevabında 3,41.
 - Görev türüne ve soru kaynağına göre tablolar: [`eval/sonuc_tablosu.md`](eval/sonuc_tablosu.md).
 
 **Özet.** CPT alan perplexity'sini %3 düşürdü, genel Türkçede unutma olmadı. SFT modele cevabı tamamlamayı
 (150 cevabın 143'ünü kendisi bitiriyor; S1'de 13) ve alan dışı ya da kaynakta olmayan sorularda sınırını
-söylemeyi öğretti. Doğrulukta hazır sohbet modelinden farkı yok, uydurma oranı daha yüksek. S1 ile S3 arasında
+söylemeyi öğretti. Doğrulukta hazır sohbet modeliyle arasında anlamlı bir fark bulunamadı; uydurma oranı daha
+yüksek. S1 ile S3 arasında
 hem CPT hem SFT olduğu için farkın ne kadarının hangisinden geldiği ayrılamıyor; CPT'nin kendi etkisi S0–S2
 karşılaştırmasında.
 
@@ -96,7 +100,10 @@ dolduruyor; ayrıca eğitimde sorudaki yanlış varsayımı düzelten örnek yok
 
 ### Yeniden üretme
 
-1. Yerelde, `venv-final` ortamında (`requirements-final.txt`): `python -m final.hazirlik`,
+0. Vize veri paketini (`DSA-DataSet-v1.0-data.zip`, bu deponun Releases sayfasında, sürüm `v1.0`) proje köküne açın;
+   `data/final/` klasörü oluşur. Ortamı kurun: `python -m venv venv-final`, sonra `requirements-final.txt`'in başındaki
+   iki kurulum komutu.
+1. Yerelde, `venv-final` ortamında: `python -m final.hazirlik`,
    `python -m final.adim1_degerlendirme aday` (elle soruları `eval/elle_sorular.xlsx`'e yazdıktan sonra
    `... birlestir`), `python -m final.adim2_genel_test`, `python -m final.adim3_cpt_verisi`. Çıktılar
    `drive/bitirme/` altında; bu klasör Google Drive'ın köküne yüklenir.
@@ -105,7 +112,8 @@ dolduruyor; ayrıca eğitimde sorudaki yanlış varsayımı düzelten örnek yok
    (`do_sample=False`).
 3. Cevaplar ve `sonuclar.json` depodaki `eval/`'e kopyalanınca: `python -m final.adim8_puanlama`, puanlama,
    `python -m final.adim9_sonuclar`.
-4. `hf_yukleme` not defteriyle Hugging Face'e yükleme (Model Card'lar Drive'da `bitirme/kartlar/` altında).
+4. `kartlar/` klasörünü Drive'da `bitirme/kartlar/` olarak yükleyin; `hf_yukleme` not defterinde `HF_HESAP`'a hesap
+   ya da organizasyon adını yazıp modelleri Hugging Face'e yükleyin.
 
 Model dosyalarını ve büyük veri dosyalarını depoya koymadım; modeller Hugging Face'te, Colab'daki ara çıktılar
 (checkpoint'ler, adapter'lar) Google Drive'da.
