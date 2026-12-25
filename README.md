@@ -313,9 +313,9 @@ istek atmadan aynı seti yeniden derler.
 
 ## Değerlendirme planı (vize dönemindeki plan)
 
-Bu bölüm vize dönemindeki plan; final döneminde yapılan değerlendirme ve sonuçlar yukarıdaki "Final dönemi"
-bölümünde ve `EVAL_CARD.md`'de. Değerlendirme seti vizede istenmiyordu (Vize Rehberi §11), ama ölçümün temeli
-şimdiden ayrıldı:
+Bu bölüm vize dönemindeki plan; final döneminde yaptığım değerlendirme ve sonuçlar yukarıdaki "Final dönemi"
+bölümünde ve `EVAL_CARD.md`'de. Değerlendirme seti vizede istenmiyordu (Vize Rehberi §11), ama ölçümün temelini
+şimdiden ayırdım:
 
 - **Ayrılmış test kümeleri.** Corpus testi 58 doküman, instruction testi 309 örnek. Ayrım doküman düzeyinde:
   bir test dokümanının ne metni ne de ondan üretilen bir örnek eğitim kümelerine giriyor
@@ -330,11 +330,11 @@ bölümünde ve `EVAL_CARD.md`'de. Değerlendirme seti vizede istenmiyordu (Vize
   görevinde cevap JSON), kaynağa sadakat (bağlamlı test örneklerinde cevabın passage'a dayanması) ve kör insan
   değerlendirmesi. Ek olarak corpus test kümesinde dil modeli kaybı (perplexity): alan uyarlamasının etkisini
   doğrudan gösterir. Dış ölçüt adayı: MMLU college_computer_science ve Türkçe çevirisi (yukarıdaki tablo).
-- **Sınırlılık.** Instruction test örnekleri de aynı öğretmen modelle üretildi; sonuçlar bu modelin üslubuna
+- **Sınırlılık.** Instruction test örneklerini de aynı öğretmen modelle ürettim; sonuçlar bu modelin üslubuna
   yakın çıkabilir. Bu yüzden insan değerlendirmesi ve dış set ölçümün parçası.
 
 ## Lisans notu
 
 Corpus'taki metinler kaynaklarının lisansını taşır (yukarıdaki tablo). Vikipedi'den gelen kısım CC BY-SA
-4.0 olduğundan bu kısmı içeren türetilmiş veri aynı lisansla paylaşılmalıdır. Instruction örnekleri bu
-metinlerden öğretmen modelle üretildi; her örnekte kaynak dokümanın id'si saklanıyor.
+4.0 olduğundan bu kısmı içeren türetilmiş veri aynı lisansla paylaşılmalıdır. Instruction örneklerini bu
+metinlerden öğretmen modelle ürettim; her örnekte kaynak dokümanın id'si saklanıyor.

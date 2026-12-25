@@ -5,7 +5,7 @@
 Bu seti, hazır instruct model (S1, Qwen3-1.7B) ile kendi eğittiğim Domain Assistant v1.0'ın (S3) "Veri Yapıları ve
 Algoritmalar" sorularına verdiği cevapları aynı sorularla ve aynı koşullarda karşılaştırmak için hazırladım (Final
 Rehberi Adım 1). Soruları eğitimden önce seçtim ve yazdım: eğitimden sonra seçseydim farkında olmadan modelin iyi
-cevap verdiği soruları seçebilirdim. Setteki hiçbir soru eğitimde kullanılmadı.
+cevap verdiği soruları seçebilirdim. Setteki hiçbir soruyu eğitimde kullanmadım.
 
 ## Dosya
 
@@ -120,7 +120,7 @@ hesapladım: `eval/sonuc_tablosu.md`. Hata analizi `eval/hata_analizi.md`'de.
 - instruction_test'ten gelen 100 sorunun referans cevaplarını öğretmen model üretti; otomatik kontrollerden ve
   yargıç modelden geçtiler, ama 10'u dışında hepsini tek tek okumadım. Vizedeki manuel kontrolde bu cevapların
   %91,5'i doğruydu. Puanlarken referansın yanında alanın güvenilir kaynaklarına da baktım.
-- instruction_test soruları S3'ün eğitim verisiyle aynı yoldan üretildi; S3 bu soru biçimine alışık olduğu için bu
+- instruction_test sorularını S3'ün eğitim verisiyle aynı yoldan ürettim; S3 bu soru biçimine alışık olduğu için bu
   sorularda avantajlı olabilir. Elle yazdığım 50 soru bunu dengelemek için; sonuçları soru kaynağına göre ayrı
   verdim. Sonuç: iki kaynakta da S1 ile S3'ün doğruluk ortalamaları neredeyse aynı (instruction_test 2,71 – 2,69; elle
   yazılan 2,61 – 2,61); instruction_test sorularının S3'e avantaj sağladığına dair bir işaret görmedim.

@@ -43,7 +43,7 @@ karşılıklarının tek açık kaynağı.
 
 Dokümanları 13 Ekim 2026'da `scripts/01_download.py` ile indirdim. HTML kaynaklarında robots.txt
 kurallarına uydum (Vikipedi'de API yerine normal madde sayfaları), istekler arasında 2 saniye bekledim,
-User-Agent'a iletişim adresi koydum. Git kaynağının commit'i ve seçilen dosyalar kaydedildi; sonraki
+User-Agent'a iletişim adresi koydum. Git kaynağının commit'ini ve seçilen dosyaları kaydettim; sonraki
 çalıştırmalar aynı dosyaları görür. İndirilen dosyalar `data/raw/` altında değiştirilmeden saklanıyor; her
 dosyanın HTTP durumu, boyutu ve SHA-256'sı `reports/download_log.csv` içinde.
 
@@ -196,7 +196,7 @@ Structures 5/7, Erickson 2/6. Kalan 15 hatanın listesi aşağıda ve raporda.
 
 Lisans düzeyindeki giriş dersinin konularına odaklı; ileri algoritma teorisi, paralel ve dağıtık
 algoritmalar ve sistem konuları için yetersiz. Corpus küçük (1,5 milyon token); CPT'de büyük bir genel
-corpus'un yerine değil, alan uyarlaması için tasarlandı. Üzerinde eğitilen model bir ders kitabının ya da
+corpus'un yerine değil, alan uyarlaması için tasarladım. Üzerinde eğitilen model bir ders kitabının ya da
 öğretim üyesinin yerine geçmez.
 
 ## Sürüm geçmişi

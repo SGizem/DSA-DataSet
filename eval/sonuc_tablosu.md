@@ -30,7 +30,7 @@ Doğruluk, kapsam ve uydurma 135 soru üzerinden (bilgi yetersizliği soruları 
 
 ## Soru kaynağına göre doğruluk
 
-instruction_test soruları S3'ün eğitim verisiyle aynı yoldan üretildi; elle yazılan sorular değil. Bilgi yetersizliği soruları hariç.
+instruction_test sorularını S3'ün eğitim verisiyle aynı yoldan ürettim; elle yazılan soruları değil. Bilgi yetersizliği soruları hariç.
 
 | Kaynak | Soru | S1 | S3 | Fark (S3 − S1) |
 | --- | --- | --- | --- | --- |

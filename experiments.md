@@ -1210,14 +1210,14 @@ yanlış kabul edildi. Neden?"), konular farklı. Yaklaşık 20'si gerçekten be
 dosyalarında aynı docstring ve aynı `[0, 5, 7, 10, 15]` örneği, aynı bağlı liste `Node` sınıfı, aynı eklemeli
 sıralama ve Floyd-Warshall sözde kodu; bir de Türkçe AVL maddesinden gelen test sorusu eğitimdeki İngilizce AVL
 maddesiyle örtüşüyor. Rehber'in bu adım için bitiş ölçütü "sızıntı kontrolünde takılan soru kalmadı" olduğu için
-takılanların hiçbirini seçmedim. Sonuç: 95 soru seçildi (yanlis_cevap_aciklama'da takılanlar çıkınca 6,
+takılanların hiçbirini seçmedim. Sonuç: 95 soru seçtim (yanlis_cevap_aciklama'da takılanlar çıkınca 6,
 bilgi_yetersizligi'nde 9 soru kaldı). 55 soruyu elle yazacağım (her türden en az 5; yanlis_cevap_aciklama 9;
 bilgi_yetersizligi'nde Rehber'in saydığı üç çeşitten ikişer: alan dışı, corpus'ta olmayan, yanlış bilgi içeren).
 Şablon `eval/elle_sorular.xlsx`. Takılan cümle kalıplarını şablonun açıklamasına yazdım: kendi sorularımda
 kullanırsam onlar da takılır.
 
 **Adım 2 için genel Türkçe test metni.** `wikimedia/wikipedia` (20231101.tr), akış modunda, seed 42 ile
-karıştırılmış (tampon 50.000); 1.000 karakterden kısa makaleler atlandı (`python -m final.adim2_genel_test`).
+karıştırılmış (tampon 50.000); 1.000 karakterden kısa makaleleri atladım (`python -m final.adim2_genel_test`).
 Okunan 598 makaleden 298'i kısaydı; 300 makale, 1.710.554 karakter. Konular alanla ilgisiz (seçimler, diziler,
 kişiler). Ek kural koydum: corpus'taki 69 Türkçe Vikipedi maddesi bu dosyaya da CPT verisine de alınmıyor (5'i
 corpus test kümesinde; CPT'ye girselerdi alan perplexity'si test dokümanlarını görmüş bir modelle ölçülürdü).
@@ -1225,7 +1225,7 @@ Rastgele akışta bu maddelerden hiçbiri çıkmadı.
 
 **Adım 3 — CPT verisi.** Alan metni corpus eğitim kümesinin tamamı (470 doküman, 1.199.337 token; Rehber'in 20
 milyon sınırının çok altında). Genel metin aynı akıştan, aynı ölçütle: uygun makalelerin ilk 300'ü genel test
-metni olduğu için atlandı, sonrakiler alan token'ının dokuzda biri dolana kadar alındı: 61 makale, 133.811 token.
+metni olduğu için atladım, sonrakileri alan token'ının dokuzda biri dolana kadar aldım: 61 makale, 133.811 token.
 Toplam 1.333.148 token, genel pay %10,0. Script, akışın ilk 300 uygun makalesinin genel test metniyle aynı
 olduğunu kontrol ediyor; yani test makaleleri eğitime girmedi. Doğrulama dosyası corpus doğrulama kümesinin tamamı
 (58 doküman, 177.085 token; Rehber 300 diyor, kümede 58 var).
@@ -1274,7 +1274,7 @@ yolunu ancak Colab'daki küçük deneme sınayabilir.
 Elle yazacağım soru sayısını Rehber'in alt sınırına indirdim: instruction testinde 30'dan çok örneği olan beş
 türden (kavram açıklama, çoktan seçmeli, karşılaştırma, karmaşıklık analizi, kod okuma) 10 yerine 11 soru seçtim.
 Seçilen 100 soru + elle yazılacak 50 soru = 150; her görev türü yine en az 15 soru (Rehber'in iki alt sınırı: 150
-soru, en az 50'si elle yazılmış). Sızıntı kontrolünde takılanların hiçbiri seçilmedi.
+soru, en az 50'si elle yazılmış). Sızıntı kontrolünde takılanların hiçbirini seçmedim.
 
 **Adım 1 bitti: Evaluation Dataset v1.0.** 50 soruyu gerçek bir öğrencinin soracağı gibi yazdım (kısa, günlük dilde;
 bazıları yazım hatalı ya da Türkçe karaktersiz, bazıları belirtiyi eksik tarif eden ya da iki şeyi birden soran) ve
@@ -1558,13 +1558,13 @@ Eğitim loss'u 1,761'den (ilk 10 adım) 1,04'e indi; gradient normu 0,5–1,2, `
 eğitimin biraz üstünde ve sonda düzleşiyor. Eğitim loss'u 160. adım civarında, ikinci epoch başlarken bir basamak
 iniyor (1,18 → 1,02–1,10): model aynı örnekleri ikinci kez görüyor. Doğrulama loss'u ikinci epoch'ta da düşmeye
 devam etti (1,2031 → 1,1863), yükselmedi; Şekil 3'teki ezberleme yok. Bu yüzden en iyi checkpoint son checkpoint
-(`checkpoint-314`, doğrulama loss'u 1,1863) ve adapter `models/sft_adapter`'a bu hâliyle kaydedildi.
+(`checkpoint-314`, doğrulama loss'u 1,1863) ve adapter'ı `models/sft_adapter`'a bu hâliyle kaydettim.
 
 ## 16.12.2026 — Asıl çalışma, Adım 7: Domain Assistant v1.0 (S3)
 
 Domain Base v1.0 ile `sft_adapter`'ı birleştirip `models/domain_assistant_v1.0`'a kaydettim (float16, 3,44 GB).
 Kaydetmeden önce modelin varsayılan bitiş işaretini `<|im_end|>` yaptım; kaydedilen `generation_config.json`'da
-`eos_token_id` 151645. Tokenizer S1'in sohbet şablonuyla kaydedildi.
+`eos_token_id` 151645. Tokenizer'ı S1'in sohbet şablonuyla kaydettim.
 
 Duman testinde ilk üç soru 167, 140 ve 124 token'da `<|im_end|>` ile bitti; cevaplar Türkçe ve soruyla ilgili.
 Sonra 150 sorunun hepsini S1 ile aynı ayarlarla (aynı sistem mesajı, düşünme modu kapalı, `do_sample=False`, en
@@ -1592,7 +1592,7 @@ tekrarlanınca bir sonraki tekrarın olasılığı artıyor ve model döngüden 
 durum. Rehber S1 ile S3'ün aynı üretim ayarlarıyla ölçülmesini istediği için tekrar cezası gibi bir ayar eklemiyorum;
 bu 7 cevabı hata analizinde "tekrar eden veya yarım kalan cevap" olarak sayacağım. Rehber'in sorun tablosu tekrar
 için loss eğrisine ve vizedeki tekrar ayıklamasına bakmayı söylüyor: SFT eğrisi sağlıklı (Adım 6) ve Instruction
-Dataset'te tekrar ayıklaması vizede yapıldı. Aynı sorun S1'de çok daha sık: S1'in 150 cevabından 32'sinde aynı
+Dataset'te tekrar ayıklamasını vizede yaptım. Aynı sorun S1'de çok daha sık: S1'in 150 cevabından 32'sinde aynı
 8 kelimelik dizi en az üç kez geçiyor, S3'te 15'inde (bunların 8'i kendiliğinden biten, çoğu çoktan seçmeli soru
 üretiminde şık kalıplarını tekrarlayan cevaplar).
 
@@ -1731,3 +1731,13 @@ bir kodla yeniden hesapladım, aynı çıktı. Puanlar, modeller ve sonuç sayı
 - **Yeniden üretme adımları.** README'deki adımlara veri paketinin indirilmesini, ortamın kurulmasını, kartların Drive'a
   konmasını ve `HF_HESAP`'ı ekledim.
 - **Domain Assistant kartındaki örnek kod.** transformers 5'te eskiyen `torch_dtype` yerine `dtype` yazdım.
+
+## 25.12.2026 — Teslim öncesi son kontrol
+
+Hugging Face'teki iki Model Card'ı GitHub'daki son hâlleriyle güncelledim. Domain Assistant kartındaki örnek kodda
+artık değerlendirme setinden modelin doğru cevapladığı bir soru (EV136) var; modelin yanlış cevapladığı hash çakışması
+sorusunu doğru cevabıyla birlikte "Bilinen problemler" bölümüne yazdım. Danışmanım `sgizem-dsa` organizasyonuna
+katıldı. Belgelerdeki edilgen anlatımları düzelttim; `requirements.txt`'in başına final dönemi sürümlerinin
+`requirements-final.txt`'te olduğunu yazdım. Final Rehberi'nin §19'daki teslim listesini yeniden kontrol ettim:
+Hugging Face'te iki model, tokenizer'ları ve Model Card'ları; GitHub'da README, kod ve sürümler, değerlendirme
+dosyaları, sonuçlar, loss eğrileri, deney günlüğü ve vizeden gelen iki kart var.

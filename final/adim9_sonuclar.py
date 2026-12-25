@@ -142,7 +142,7 @@ def main() -> None:
         tur_ozet[t] = {"n": len(ids), "S1": float(s1), "S3": float(s3)}
         lines.append(f"| {t} | {len(ids)} | {s1:.2f} | {s3:.2f} | {s3 - s1:+.2f} |".replace(".", ","))
     lines += ["", "## Soru kaynağına göre doğruluk", "",
-              "instruction_test soruları S3'ün eğitim verisiyle aynı yoldan üretildi; elle yazılan sorular değil. "
+              "instruction_test sorularını S3'ün eğitim verisiyle aynı yoldan ürettim; elle yazılan soruları değil. "
               "Bilgi yetersizliği soruları hariç.", "",
               "| Kaynak | Soru | S1 | S3 | Fark (S3 − S1) |", "| --- | --- | --- | --- | --- |"]
     kaynak_ozet = {}

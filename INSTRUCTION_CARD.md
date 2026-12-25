@@ -72,9 +72,9 @@ metne dayanmayı, bağlamsız örnekler RAG olmadan da alan bilgisini kullanmay�
   çok 40 görev aldı. Ara ölçümde izleme örneklerinin yarısı doğrulamada elendiği için ana plana 280 izleme
   ve 30 hata bulma görevi ekledim (önce kod dosyalarına): toplam 3.760 görev.
 - **Öğretmen model:** `gemini-3.5-flash-lite` (Google Gemini API, ücretsiz katman), temperature 0,7,
-  top_p 0,95. Aynı passage'ın en çok 3 görevi tek istekte üretildi; alan dışı sorular passage'sız, 5'erli
-  gruplar hâlinde, `config/config.yaml`'daki 22 tohum konudan. Üretim 19–22 Ekim 2026'da, günde en çok 500
-  istekle yapıldı; script her kaydı anında dosyaya yazıp kaldığı yerden devam edebiliyor.
+  top_p 0,95. Aynı passage'ın en çok 3 görevini tek istekte ürettim; alan dışı sorular passage'sız, 5'erli
+  gruplar hâlinde, `config/config.yaml`'daki 22 tohum konudan. Üretimi 19–22 Ekim 2026'da, günde en çok 500
+  istekle yaptım; script her kaydı anında dosyaya yazıp kaldığı yerden devam edebiliyor.
 - **Prompt:** Ortak bölüm `config/prompts/_common.md` (rol: dersin öğretim görevlisi; yalnızca verilen
   metne dayan, metinde olmayan bilgi ekleme; cevap Türkçe, kod olduğu gibi; yalnızca JSON döndür) ve her
   görev türü için ayrı bir dosya (`config/prompts/<görev_türü>.md`: türün tanımı, kurallar ve bir örnek
@@ -99,7 +99,7 @@ metne dayanmayı, bağlamsız örnekler RAG olmadan da alan bilgisini kullanmay�
 3. **Derleme kontrolü** (`scripts/11_build_instruction_dataset.py`): passage'ı corpus v1.0'da artık
    bulunmayan örnek çıkarılıyor (aşağıda "Bilinen problemler").
 4. **Manuel kontrol:** Görev türüne göre tabakalı 200 örneği (seed 42) passage'ıyla birlikte iki kez
-   okudum; başarısız olan her örnek setten çıkarıldı, geçenler `verified_by=manual` ile işaretlendi.
+   okudum; başarısız olan her örneği setten çıkardım, geçenleri `verified_by=manual` ile işaretledim.
 
 ## Elenen örnekler
 
@@ -129,7 +129,7 @@ da `manual:<ad>`), `verified`, `judge_model`, `token_count`, `split`. passage me
 `verified` örneği benim okuyup onayladığımı gösteriyor: yalnızca manuel kontrolde onayladığım
 151 örnekte `true`. Kalan 3.061 örnek (`verified=false`, `verified_by=auto_judge`) doğrulanmamış değil;
 otomatik kontrollerden ve yargıç modelden geçti, ama tek tek okumadım. Setteki her örnek iki otomatik aşamadan
-geçmiş durumda; geçemeyenler setten çıkarıldı.
+geçmiş durumda; geçemeyenleri setten çıkardım.
 
 `data/final/instruction_{train,validation,test}.jsonl` SFT'ye hazır:
 
@@ -180,8 +180,8 @@ yüksek %30. Cevap uzunluğu türe göre değişiyor:
 
 Her örnek, üretildiği dokümanın corpus'taki kümesine giriyor: train 2.579 (%80,3), validation 324 (%10,1),
 test 309 (%9,6). Aynı dokümandan üretilen örnekler hep aynı kümede; corpus test dokümanından üretilmiş bir
-örnek instruction train'e girmiyor (derleme bunu her çalıştırmada denetliyor). Kaynaksız alan dışı örnekler
-seed 42 ile 80/10/10 dağıtıldı.
+örnek instruction train'e girmiyor (derleme bunu her çalıştırmada denetliyor). Kaynaksız alan dışı örnekleri
+seed 42 ile 80/10/10 dağıttım.
 
 ## Kalite kontrolü
 
@@ -231,7 +231,7 @@ adresi yok (taradım), geçen kişi adları algoritmaları bulan bilim insanlar�
   passage'larına yansımadı. 1.319 farklı passage'ın 613'ü v1.0 metninde birebir geçiyor, 430'unun tek farkı
   v1.0'da silinen kaynak işaretleri (`[1]`), 262'si %90'dan fazla aynı. Kalan farklar v1.0'da düzelen
   çıkarım hataları: kayıp liste, sayfa başlığı kalıntısı, satır sonu tiresi. Tamamen silinmiş tek passage
-  (bir kaynakçası) ve ona dayanan 2 örnek çıkarıldı.
+  (bir kaynakçası) ve ona dayanan 2 örneği çıkardım.
 - **Kod okuma örneklerinde bozuk kopya.** Talimattaki kod bazen kaynaktan bozuk kopyalanmış (örneklemde
   2/20: bir satırda "×" yerine "−", tekrarlanan bir `return`). Otomatik ayıklanamıyor: final setteki 332
   kod okuma örneğinin 184'ünde kod kaynakla birebir değil ve çoğu meşru (yorumlar atılmış, kod kısaltılmış).
@@ -244,7 +244,7 @@ adresi yok (taradım), geçen kişi adları algoritmaları bulan bilim insanlar�
   "D böleni") dokunmadım; B hâlâ biraz fazla (121/397).
 - **Kaynak dengesizliği.** Örneklerin %64'ü İngilizce Vikipedi passage'larından; Türkçe kaynaktan üretilen
   örnek 112.
-- **Alan dışı soruların çeşitliliği sınırlı.** 22 tohum konudan üretildi; bazı sorular birbirine çok yakın
+- **Alan dışı soruların çeşitliliği sınırlı.** 22 tohum konudan ürettim; bazı sorular birbirine çok yakın
   ("Yarın Ankara'da hava nasıl olacak?" iki kez farklı ifadeyle).
 
 ## Sınırlılıklar
@@ -263,7 +263,7 @@ soru zorluğu ayrıca belirlenecek.
 ## Sürüm geçmişi
 
 - v1.0 (26.10.2026): Üretim (19–22.10), otomatik kontroller ve yargıç, 200 örneklik manuel kontrol (iki
-  okuma; ikinci okumanın kararları 26.10'da uygulandı); passage'ı silinmiş örneklerin çıkarılması ve doğru
+  okuma; ikinci okumanın kararlarını 26.10'da uyguladım); passage'ı silinmiş örneklerin çıkarılması ve doğru
   şık dengelemesi. Vize teslimi: 2.11.2026.
 
 ## Hazırlayan

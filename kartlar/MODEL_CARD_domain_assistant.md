@@ -84,7 +84,7 @@ Model her soruda bu kadar doğru değil; yanlış cevapladığı bir örnek "Bil
 
 Instruction Dataset'in örneklerini DSA Domain Corpus v1.0'ın açık lisanslı metinlerinden öğretmen modelle
 (`gemini-3.5-flash-lite`) ürettim, farklı bir yargıç modelle (`gemini-3.1-flash-lite`) ve otomatik kontrollerle
-süzdüm; bir kısmı elle kontrol edildi.
+süzdüm; bir kısmını elle kontrol ettim.
 
 **Ders rehberindeki ayarlardan iki sapma:**
 
@@ -177,7 +177,7 @@ S3'ün doğruluk puanı 1 ya da 2 olan 83 cevabı okunup sınıflandırıldı:
 
 Başlangıç modeli Qwen3-1.7B-Base Apache 2.0 lisanslıdır. CPT ve SFT verisi açık lisanslı kaynaklardan gelir ya da
 onlardan türetildi: CC BY 4.0 (PALNI, Erickson), CC BY 2.5 CA (Morin), MIT (TheAlgorithms/Python) ve CC BY-SA 4.0
-(Vikipedi; Instruction Dataset örneklerinin %67'si Vikipedi metinlerinden üretildi). Ticari olmayan kullanım (NC)
+(Vikipedi; Instruction Dataset örneklerinin %67'sini Vikipedi metinlerinden ürettim). Ticari olmayan kullanım (NC)
 kısıtı taşıyan kaynak yok. Instruction örneklerini Google Gemini API ile ürettim; üretimde API'nin kullanım koşulları
 geçerliydi. Modeli akademik bir ders projesi için hazırladım ve gizli depoda paylaşıyorum. Herkese açık yapılırsa,
 CC BY-SA 4.0 içeriğin atıf ve "aynı lisansla paylaş" koşulları göz önünde bulundurulmalı.
