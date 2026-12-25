@@ -8,7 +8,9 @@
   token'ları toplanır, hedefe ulaşınca durulur. Adım 2'nin 300 test makalesi atlanır (final/vikipedi.py).
 - İkisi birleştirilip seed'le karıştırılır. Token sayımı S0'ın tokenizer'ıyla (Qwen3-1.7B-Base, özel token
   eklenmeden); bu tokenizer vizedeki Qwen3-4B-Base'inkiyle aynı kuralları kullanıyor.
-- Doğrulama: corpus'un doğrulama kümesinden 300 doküman; kümede 58 doküman olduğu için hepsi.
+- Doğrulama: corpus'un doğrulama kümesinden 300 doküman. Corpus v2.0'da kümede 1.370 doküman var; dosyadaki
+  sırayla ilk 300'ü alınır (Adım 2'deki "ilk 300 doküman" kuralıyla aynı). Corpus v1.0'da kümede 58 doküman
+  vardı, hepsi alınmıştı.
 """
 from __future__ import annotations
 

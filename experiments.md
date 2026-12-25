@@ -1902,3 +1902,65 @@ için vize test kümesinin 58 dokümanı, 8 cp-algorithms dokümanı ve 234 Stac
 sırasıyla verildiği için cp-algorithms Stack Exchange'ten önce geliyor); doğrulama kümesinin ilk 300'ü de aynı
 bileşimde. Rehber'in tanımını olduğu gibi uyguluyorum ve bileşimini EVAL_CARD'a yazacağım. Sıradaki iş: Adım 2'de
 S0'ın yeni alan perplexity'si, Adım 3'ün CPT verisi ve Adım 4–9'un yeni corpus'la tekrarı.
+
+## 25.12.2026 — Yeni corpus'la eğitime hazırlık: Adım 3 ve not defterleri
+
+**Yeniden yapılanlar ve geçerli kalanlar.** Corpus değiştiği için alan metnine bağlı her adım yeniden yapılacak:
+- S0'ın alan perplexity'si (Adım 2)
+- CPT verisi (Adım 3)
+- CPT ve S2 (Adım 4–5)
+- SFT ve S3 (Adım 6–7)
+- puanlama ve sonuçlar (Adım 8–9)
+
+Corpus'a bağlı olmayanlar aynı kalıyor:
+- Değerlendirme seti (Adım 1): 150 sorunun kimliği, metni ve türü 13.12'deki ilk sürümle aynı.
+- SFT verisi ve SFT ayarları: instruction dosyaları vizedekiyle bayt bayt aynı.
+- S1'in 150 cevabı (`cevaplar_S1.jsonl`).
+- S0 ve S1'in TurkishMMLU puanları (47,22 ve 44,67): aynı model sürümleri, aynı sınav ve ayarlar.
+
+S0'ın 15.12'deki alan perplexity'si (5,758) test kümesinin 58 dokümanında ölçülmüştü; yeni ölçüm yeni test
+kümesinin ilk 300 dokümanında olacağı için ikisi karşılaştırılamaz. Adım 2'deki perplexity hücresi genel
+perplexity'yi de ölçüyor. Genel test metni değişmediği için yine 9,690 çıkması gerekiyor; çıkarsa ölçüm
+tekrarlanabiliyor demektir.
+
+**Adım 3 — CPT verisi.**
+- **Alan metni:** eğitim kümesinin tamamı, 10.958 doküman ve 8.568.754 token. Bu, Rehber'in 20 milyon sınırının
+  altında; sayı, vizedeki tokenizer'la yaptığım sayımla aynı.
+- **Genel metin:** aynı Vikipedi akışından ve aynı ölçütle. İlk 300 uygun makale genel test metni olduğu için
+  atlandı. Sonrakiler, alan token'ının dokuzda biri (952.084) dolana kadar alındı: 471 makale, 954.097 token.
+- **Akış:** 1.493 makale okundu; 722'si 1.000 karakterden kısa olduğu için atlandı. Okunan makalelerin hiçbiri
+  corpus'taki Türkçe Vikipedi maddeleriyle eşleşmedi. 16.12'deki CPT'nin 61 genel makalesi yeni listenin ilk 61
+  makalesi; akış sırası değişmedi.
+- **Toplam:** 9.522.851 token, genel pay %10,0.
+- **Doğrulama:** doğrulama kümesinin (1.370 doküman) ilk 300 dokümanı, 355.768 token. Bileşimi test kümesinin ilk
+  300 dokümanıyla aynı: 58 vize dokümanı, 8 cp-algorithms dokümanı ve 234 Stack Exchange başlığı.
+
+Kontroller (metin özetleriyle karşılaştırarak):
+- `cpt_train.jsonl`'deki hiçbir metin test ya da doğrulama kümesinde veya genel test metninde geçmiyor.
+- Train'in 10.958 metninin hepsi `cpt_train.jsonl`'de.
+
+Sayılar `reports/final/cpt_bilgi.json`'da.
+
+**Not defterleri.**
+- **Doğrulama ve kayıt aralığı:** CPT'de artık Rehber'deki gibi 200 adım. 16.12'deki eğitim 82 adım sürdüğü için 10
+  kullanmıştım. Yeni veri 1.024 token'lık yaklaşık 9.311 blok ediyor; 16'lık efektif batch'le bu yaklaşık 582
+  adım. Doğrulama 200., 400. ve son adımda yapılacak; son adımdaki doğrulamayı ve kaydı kütüphane kendisi yapıyor.
+  Eğrinin başlangıcı da görünsün diye `eval_on_start=True` ekledim: eğitimden önce S0'ın doğrulama loss'u ölçülüyor.
+  Rehber'in CPT tablosundaki değerlerin hepsi aynen kullanılıyor.
+- **Tahmini süre:** 16.12'deki hızla (82 adım 30,5 dakika) yaklaşık 3–3,5 saat. Bu, Rehber'in 10 saat sınırının
+  altında. Oturum kapanırsa en fazla 200 adım tekrarlanır.
+- **Adım 7 koruması:** Adım 7'deki cevap üretme hücresi cevaplanmış soruları atlıyor. Drive'da önceki S3'ün
+  `cevaplar_S3.jsonl` dosyası kalsaydı yeni S3 hiç cevap üretmezdi. Merge hücresi artık bu dosya varken başlamıyor
+  ve dosyayı taşımayı söylüyor. CPT ve SFT hücreleri, eski checkpoint'ler dururken yeni bir eğitime zaten
+  başlamıyordu.
+- **Açıklamalar:** Adım 2'deki "corpus testinde 58 doküman" açıklamaları "ilk 300 doküman" oldu.
+- **HF yükleme:** Aynı depolara ikinci yükleme yeni bir commit olacak ve önceki model deponun geçmişinde kalacak.
+  Commit mesajını "v1.0" yerine "v1.0: Domain Corpus v2.0 ile eğitilmiş model" yaptım.
+
+**Yerel deneme.** Altı not defterini yeni verinin küçük bir parçasıyla CPU'da baştan sona yeniden çalıştırdım
+(`python -m final.not_defteri_testi`; Qwen3-0.6B). Adım 2, 4, 5, 6 ve 7 hatasız bitti. CPT'de doğrulama eğitimden
+önce (adım 0) ve sonda yapılıyor; loss eğrisi ve özet hücresi adım 0'daki ölçümle de çalışıyor.
+
+Gösterim not defteri küçük denemede durdu. Soruyu, deneme modunda yalnızca birkaç soru döndüren
+`sorulari_oku()`'dan arıyordu ve EV131 o listede değildi. Asıl modda 150 sorunun hepsi okunduğu için hata
+çıkmazdı. Soruyu artık doğrudan `eval_v1.0.jsonl`'den arıyor; yeniden denedim, hatasız.

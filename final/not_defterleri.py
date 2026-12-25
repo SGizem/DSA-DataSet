@@ -73,14 +73,13 @@ AYARLAR = code(f'''
 
     MAX_LEN = 1024        # sequence length (Rehber Adım 4 ve 6)
     MAX_YENI = 512        # cevap başına en fazla üretilen token (Rehber Adım 2)
-    N_PPL = 20 if DENEME else 300        # perplexity metin sayısı (Rehber Adım 2: 300; corpus testinde 58 doküman var)
+    N_PPL = 20 if DENEME else 300        # perplexity metin sayısı (Rehber Adım 2: test kümesinin ilk 300 dokümanı)
     N_SORU = 10 if DENEME else None      # değerlendirme sorusu (None: hepsi)
     MMLU_LIMIT = 10 if DENEME else None  # TurkishMMLU'da ders başına soru (None: hepsi, 100)
     N_CPT, N_CPT_VAL = (50, 10) if DENEME else (None, None)    # CPT doküman sayısı (Rehber §4: örneğin 50 doküman)
     N_SFT, N_SFT_VAL = (300, 50) if DENEME else (None, None)   # SFT eğitim ve doğrulama örneği
-    # Doğrulama ve kayıt aralığı. CPT: Rehber 200 diyor; bizim CPT'miz yaklaşık 80 adım sürdüğü için 200'de hiç
-    # doğrulama yapılmaz ve loss eğrisinde doğrulama çizgisi olmazdı, 10 kullanıyoruz (experiments.md). SFT: Rehber 50.
-    CPT_ADIM, CPT_LOG = (2, 1) if DENEME else (10, 5)
+    # Doğrulama ve kayıt aralığı (Rehber: CPT 200, SFT 50). Küçük denemede eğitim birkaç adım sürdüğü için daha sık.
+    CPT_ADIM, CPT_LOG = (2, 1) if DENEME else (200, 5)
     SFT_ADIM, SFT_LOG = (10, 2) if DENEME else (50, 10)
 
     CIHAZ = "cuda" if torch.cuda.is_available() else "cpu"
@@ -313,8 +312,8 @@ ADIM2 = [
     *setup_cells(),
     md("""
         ## 2.1 S0'ın perplexity'si
-        Alan: corpus'un test kümesi (58 doküman; Rehber "ilk 300" diyor, kümede 58 var). Genel: Türkçe Vikipedi'den
-        300 makale (hiçbir eğitimde kullanılmıyor). Aynı fonksiyon Adım 5'te S2 için de kullanılıyor.
+        Alan: corpus'un test kümesindeki (`test.jsonl`) ilk 300 doküman. Genel: Türkçe Vikipedi'den 300 makale
+        (hiçbir eğitimde kullanılmıyor). Aynı fonksiyon Adım 5'te S2 için de kullanılıyor.
     """),
     code('''
         model, tok = model_yukle(*S0)
@@ -396,10 +395,12 @@ ADIM4 = [
     '''),
     md("""
         ## 4.2 Eğitim ayarları (Rehber Adım 4 tablosu)
-        Rehberin tablosunda olmayan üç ayar: `eval_strategy="steps"` (olmadan doğrulama hiç yapılmaz),
-        `logging_steps` (varsayılanı 500; eğitimimiz daha kısa olduğu için eğitim loss'u hiç yazılmazdı) ve
-        `per_device_eval_batch_size=4` (eğitimle aynı; varsayılan 8, T4'ün belleğini zorlar).
-        Rehberden tek farkımız doğrulama/kayıt aralığı: 200 yerine `CPT_ADIM` (gerekçe ayarlar hücresinde).
+        Rehberin tablosundaki değerlerin hepsi aynen kullanılıyor; doğrulama ve kayıt her 200 adımda bir
+        (`CPT_ADIM`). Tabloda olmayan dört ayar ekledim: `eval_strategy="steps"` (olmadan doğrulama hiç yapılmaz),
+        `logging_steps` (varsayılanı 500; eğitim bundan kısa sürdüğü için eğitim loss'u neredeyse hiç
+        yazılmazdı), `per_device_eval_batch_size=4` (eğitimle aynı; varsayılan 8, T4'ün belleğini zorlar) ve
+        `eval_on_start=True` (eğitim başlamadan bir doğrulama ölçümü: loss eğrisindeki doğrulama çizgisi S0'ın
+        değerinden başlar). Eğitimin son adımında doğrulama ve kayıt kütüphane tarafından kendiliğinden yapılır.
     """),
     code('''
         lora = LoraConfig(r=32, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM")
@@ -415,7 +416,7 @@ ADIM4 = [
             gradient_checkpointing=True,
             fp16=FP16, bf16=False,
             eval_strategy="steps", eval_steps=CPT_ADIM, save_steps=CPT_ADIM, save_total_limit=2,
-            logging_steps=CPT_LOG,
+            eval_on_start=True, logging_steps=CPT_LOG,
             report_to="tensorboard",
             seed=SEED,
         )
@@ -749,6 +750,12 @@ ADIM7 = [
     code('''
         from peft import PeftModel
 
+        # 7.3 cevaplanmış soruları atladığı için önceki bir S3'ün cevap dosyası burada kalırsa yeni S3 hiç cevap
+        # üretmez. Merge yalnızca yeni bir SFT'den sonra, bir kez çalıştırılır.
+        if (EVAL / "cevaplar_S3.jsonl").exists():
+            raise RuntimeError(f"{EVAL / 'cevaplar_S3.jsonl'} zaten var. Oturum 7.3 sırasında kapandıysa 7.1'i atlayıp "
+                               "7.2'den devam edin. Yeni bir SFT'den sonraysa bu dosya önceki S3'ündür: Drive'da "
+                               "başka bir klasöre taşıyın.")
         tok = AutoTokenizer.from_pretrained(str(DOMAIN_BASE))
         tok.chat_template = AutoTokenizer.from_pretrained(S1[0], revision=S1[1]).chat_template
         taban = AutoModelForCausalLM.from_pretrained(str(DOMAIN_BASE), dtype=DTYPE)
@@ -836,7 +843,9 @@ HF_YUKLEME = [
             api = HfApi(token=userdata.get("HF_TOKEN"))   # Secrets'tan okunur, ekrana yazdırılmaz
             for klasor, depo in DEPOLAR.items():
                 api.create_repo(depo, private=True, exist_ok=True)
-                api.upload_folder(folder_path=str(klasor), repo_id=depo, commit_message="v1.0")
+                # Aynı depoya ikinci yükleme yeni bir commit olur; önceki model deponun geçmişinde kalır.
+                api.upload_folder(folder_path=str(klasor), repo_id=depo,
+                                  commit_message="v1.0: Domain Corpus v2.0 ile eğitilmiş model")
                 print("Yüklendi:", f"https://huggingface.co/{depo}",
                       "| dosyalar:", sorted(api.list_repo_files(depo)))
     '''),
@@ -855,7 +864,7 @@ SUNUM_DEMO = [
     md("## Değerlendirme setinden bir soru"),
     code('''
         SORU_ID = "EV131"   # göstermek istediğiniz sorunun id'si (eval/eval_v1.0.jsonl)
-        s = next(x for x in sorulari_oku() if x["id"] == SORU_ID)
+        s = next(x for x in read_jsonl(EVAL_GIRDI / "eval_v1.0.jsonl") if x["id"] == SORU_ID)   # bütün setten
         cevap, n, durdu = cevap_uret(model, tok, s["question"])
         print(f"SORU ({s['id']}, {s['task_type']}):", s["question"], "\\n\\nCEVAP:", cevap)
         print(f"\\n[{n} token, {'<|im_end|> ile bitti' if durdu else '512 token sınırında kesildi'}]")
