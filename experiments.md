@@ -1964,3 +1964,59 @@ Sayılar `reports/final/cpt_bilgi.json`'da.
 Gösterim not defteri küçük denemede durdu. Soruyu, deneme modunda yalnızca birkaç soru döndüren
 `sorulari_oku()`'dan arıyordu ve EV131 o listede değildi. Asıl modda 150 sorunun hepsi okunduğu için hata
 çıkmazdı. Soruyu artık doğrudan `eval_v1.0.jsonl`'den arıyor; yeniden denedim, hatasız.
+
+## 25.12.2026 — Yeni corpus'la Adım 2: S0'ın alan perplexity'si
+
+`adim2_hazir_modeller.ipynb`'yi Colab T4'te bütün hücreleriyle çalıştırdım (`DENEME = False`).
+
+| Ölçüm | 25.12.2026 | 15.12.2026 |
+|---|---|---|
+| S0 alan perplexity'si | 6,491 (test kümesinin ilk 300 dokümanı) | 5,758 (vize test kümesinin 58 dokümanı) |
+| S0 genel perplexity'si | 9,6904 | 9,6904 |
+| S0 TurkishMMLU | 47,22 | 47,22 |
+| S1 TurkishMMLU | 44,67 | 44,67 |
+
+- **Tekrarlanabilirlik:** Genel perplexity ve iki TurkishMMLU puanı 15.12'deki ölçümle aynı; dokuz dersin her biri de
+  aynı. Ölçüm tekrarlanabiliyor; Colab ortamı ve kod önceki koşudakiyle aynı sonucu veriyor.
+- **Alan perplexity'si:** Model ve fonksiyon aynı, değişen yalnızca metinler. Yeni 300 doküman 58 vize dokümanı, 8
+  cp-algorithms dokümanı ve 234 Stack Exchange başlığından oluşuyor. Bu yüzden 6,491 ile 5,758 karşılaştırılamaz.
+  Adım 5'te S2'nin alan perplexity'sini 6,491 ile karşılaştıracağım.
+- **S1 cevapları:** 150 cevap zaten vardı; hücre hepsini atladı, dosya değişmedi.
+
+## 25.12.2026 — Yeni corpus'la Adım 4: CPT eğitimi
+
+`adim4_cpt.ipynb`'yi Colab T4'te bütün hücreleriyle çalıştırdım (`DENEME = False`). Model: Qwen3-1.7B-Base (S0),
+LoRA r=32, alpha=32, bütün doğrusal katmanlar; eğitilen parametre 34.865.152 (adapter dosyası 139,5 MB, float32).
+Veri: Adım 3'teki `cpt_train.jsonl` (8.568.754 alan token'ı + 954.097 genel Türkçe token, %10), 1.024 token'lık
+9.318 blok = 9.541.632 token, 1 epoch, 583 adım. Ayarlar Rehber'in CPT tablosundaki gibi, doğrulama ve kayıt 200
+adımda bir. Eğitim tek oturumda bitti, bağlantı kopmadı. Süre 155,2 dakika (2 saat 35 dakika); ilerleme çubuğu adım
+385'te 1 saat 39 dakika geçtiğini ve 51 dakika kaldığını gösteriyordu. Adapter `models/cpt_adapter`'da, eğri
+`eval/loss_egrisi_cpt.png`'de, özet `eval/cpt_ozet.json`'da.
+
+| Adım | 0 (eğitimden önce) | 200 | 400 | 583 |
+|---|---|---|---|---|
+| Doğrulama loss'u | 1,7200 | 1,6722 | 1,6679 | 1,6673 |
+| Doğrulama perplexity'si | 5,584 | 5,324 | 5,301 | 5,298 |
+| Token doğruluğu | %59,9 | %60,5 | %60,6 | %60,6 |
+
+Doğrulama loss'u %3,1, perplexity'si %5,1 düştü; düşüşün büyük kısmı ilk 200 adımda. Eğitim loss'unun 100 adımlık
+ortalamaları 1,698, 1,658, 1,689, 1,670, 1,680, 1,687 (eğitim boyunca ortalama 1,680). Gradient normu 0,09–0,17
+arasında, `nan` ya da ani sıçrama yok. Learning rate 20. adımda 1e-4'e çıktı, cosine ile sona doğru sıfıra indi.
+
+Eğriyi Rehber §9'daki şekillerle karşılaştırdım: doğrulama çizgisi önce hızla düşüyor, sonra düzleşiyor (Şekil 2,
+sağlıklı eğitim). Yükselmediği için ezberleme yok (Şekil 3); düştüğü ve eğitilen parametre sayısı sıfır olmadığı için
+öğrenmeme yok (Şekil 4); loss birden yükselmediği ve `nan` olmadığı için learning rate sorunu da yok (Şekil 5).
+Şekil 2'den iki farkı 16.12'deki eğitimdekiyle aynı:
+
+- Doğrulama çizgisi eğitim çizgisinin üstünde değil, ortasında. Doğrulama dosyası yalnızca alan metni (corpus
+  doğrulama kümesinin ilk 300 dokümanı), eğitim verisinin %10'u ise Türkçe Vikipedi. Qwen3 bu alan metnini Türkçe
+  Vikipedi'den daha iyi tahmin ediyor (Adım 2'de S0'ın alan perplexity'si 6,49, genel perplexity'si 9,69); eğitim
+  verisindeki Türkçe Vikipedi payı eğitim loss'unu yukarı çekiyor.
+- Eğitim çizgisi zikzaklı (1,54–1,81) ve gözle bakınca düşüşü görünmüyor. Tek epoch olduğu için her nokta daha önce
+  görülmemiş yaklaşık 80 bloğun (5 adım) ortalaması; hangi metinlerin o 5 adıma düştüğüne göre değişiyor. Doğrulama
+  loss'undaki 0,05'lik düşüş bu dalgalanmanın içinde kalıyor; düşüş doğrulama kümesinde açıkça görünüyor.
+
+16.12'deki eğitimde doğrulama loss'u 1,6345 → 1,6136'ydı (%1,3). Doğrulama kümeleri farklı olduğu için iki sayı
+birebir karşılaştırılamaz. CPT'nin etkisini Adım 5'te S2'nin test kümesindeki alan perplexity'sini S0'ın 6,491'iyle,
+genel perplexity'sini 9,690'la ve TurkishMMLU puanını 47,22'yle karşılaştırarak ölçeceğim. Genel perplexity belirgin
+şekilde artarsa genel Türkçe payını %20'ye çıkarıp CPT'yi tekrarlayacağım.
