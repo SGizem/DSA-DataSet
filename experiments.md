@@ -2020,3 +2020,70 @@ sağlıklı eğitim). Yükselmediği için ezberleme yok (Şekil 3); düştüğ�
 birebir karşılaştırılamaz. CPT'nin etkisini Adım 5'te S2'nin test kümesindeki alan perplexity'sini S0'ın 6,491'iyle,
 genel perplexity'sini 9,690'la ve TurkishMMLU puanını 47,22'yle karşılaştırarak ölçeceğim. Genel perplexity belirgin
 şekilde artarsa genel Türkçe payını %20'ye çıkarıp CPT'yi tekrarlayacağım.
+
+## 25.12.2026 — Yeni corpus'la Adım 5: Domain Base v1.0 (S2)
+
+`adim5_domain_base.ipynb`'yi Colab T4'te bütün hücreleriyle çalıştırdım (`DENEME = False`). Yeni CPT adapter'ını
+S0 ile birleştirip `models/domain_base_v1.0`'a kaydettim (float16, 3,44 GB). S2'yi Adım 2'deki fonksiyonlarla, aynı
+metinlerde ve aynı TurkishMMLU ayarlarıyla ölçtüm:
+
+| Ölçüm | S0 | S2 | Fark |
+|---|---|---|---|
+| Alan perplexity (test kümesinin ilk 300 dokümanı) | 6,491 | 6,107 | −0,384 (%5,9 düşüş) |
+| Genel perplexity (Türkçe Vikipedi, 300 makale) | 9,690 | 9,201 | −0,489 (%5,1 düşüş) |
+| TurkishMMLU | %47,22 | %47,22 | 0 |
+
+Rehber'in üç beklentisine göre:
+
+- **Alan perplexity'si düştü** (%5,9). Düşüş Rehber'in örneğindeki kadar büyük değil (orada 9,8 → 6,4). S0 bu
+  metinleri zaten iyi tahmin ediyor: test kümesinin ilk 300 dokümanının 234'ü İngilizce Stack Exchange başlığı,
+  Qwen3'ün ön eğitimde çok gördüğü türden. Adım 4'te doğrulama loss'u da aynı yönde düşmüştü (perplexity 5,584 →
+  5,298, %5,1).
+- **Unutma yok.** Genel Türkçe perplexity'si artmak yerine %5,1 düştü. Eğitim verisindeki genel Türkçe payı yine
+  %10, ama miktar 133.811 token'dan 954.097 token'a çıktı; bu makaleler genel testteki 300 makaleden farklı (Adım 3'te
+  kontrol ettim). Genel Türkçe payını %20'ye çıkarmam gerekmedi.
+- **TurkishMMLU değişmedi.** İki model de 900 sorunun 425'ini doğru cevapladı. Derslere göre değişimler −2 ile +5
+  puan arasında (din kültürü 56 → 61, kimya 44 → 42, fizik 38 → 40); toplamın aynı çıkması bir rastlantı. Ölçülen
+  modelin gerçekten S2 olduğunu iki yerden kontrol ettim: sonuç dosyasında model yolu `models/domain_base_v1.0`, ve
+  ders puanları S0'ınkinden farklı.
+
+16.12'deki S2 ile karşılaştırma: genel perplexity aynı 300 makalede ölçüldüğü için doğrudan karşılaştırılabilir;
+eski S2'de 9,542, yeni S2'de 9,201. TurkishMMLU eski S2'de %46,89, yenisinde %47,22. Alan perplexity'sindeki düşüş
+eskisinde %3,0, yenisinde %5,9; ama iki ölçüm farklı metinlerde yapıldığı için bu iki oran kesin bir karşılaştırma
+değil.
+
+Cümle tamamlama (`eval/cumle_tamamlama.json`, kanıt değil, sunum için): S0 cümleyi yine çoğunlukla bir soru kalıbına
+çeviriyor ("Bu ifade doğru mu?", "Is this statement true or false? Additionally, can you explain..."). S2 bir ders
+kitabı ya da forum cevabı gibi devam ediyor: Dijkstra'nın negatif kenarlarda neden kullanılamadığını açıklıyor;
+doğrusal yoklamada kümelenme (clustering) sorununu ve çözüm olarak double hashing'i anlatıyor; quicksort için en kötü
+durumu Θ(n²), ortalamayı Θ(n log n) olarak yazıyor ve en kötü durumun pivot en küçük ya da en büyük eleman olduğunda
+oluştuğunu söylüyor. S2'nin hataları da var: iki çocuklu düğüm silmede "en sol düğümü sileriz" diyor (doğrusu düğümü
+sağ alt ağacın en küçüğüyle ya da sol alt ağacın en büyüğüyle değiştirmek) ve aynı cümleyi tekrarlıyor; quicksort'ta
+en kötü durumun olasılığını yanlış veriyor (1/n!). Bunlar base model çıktısı; soru cevaplamayı Adım 6'daki SFT
+öğretecek.
+
+## 25.12.2026 — Yeni corpus'la Adım 6: SFT eğitimi
+
+`adim6_sft.ipynb`'yi Colab T4'te bütün hücreleriyle çalıştırdım (`DENEME = False`). Başlangıç modeli yeni Domain Base
+v1.0 (S2). Veri ve ayarlar 16.12'deki SFT ile aynı (Instruction Dataset v1.0, Rehber'in SFT tablosu, özel işaret
+satırları 1e-3 ile eğitiliyor); değişen yalnızca başlangıç modeli. Not defteri çıktısında: "Öğrenme hızları: LoRA
+0.0001 | özel işaretler 0.001 | parametre: 8192", eğitilen parametre 17.440.768 (%1,00), hepsi float32. 1.024 token'ı
+aşan 72 eğitim (2.579 → 2.507) ve 10 doğrulama örneği (324 → 314) yine çıkarıldı; görev türleri 16.12'dekiyle aynı
+(eğitimde 31 algoritma izleme, 24 çoktan seçmeli soru üretimi, 9 kod okuma, 5 hata bulma, 2 karşılaştırma, 1 konu
+özeti). Chat template kontrolünde loss'a yalnızca boş düşünme etiketi ve cevap giriyor. Süre 75,6 dakika, 314 adım,
+tek oturum.
+
+| Adım | 50 | 100 | 150 | 200 | 250 | 300 | 314 |
+|---|---|---|---|---|---|---|---|
+| Doğrulama loss'u | 1,2883 | 1,2313 | 1,2024 | 1,1937 | 1,1879 | 1,1854 | 1,1853 |
+
+Eğitim loss'u 1,767'den (ilk 10 adım) 1,040'a indi; gradient normu 0,55–1,30, `nan` ya da sıçrama yok. Eğri yine
+Rehber §9'daki Şekil 2'ye benziyor: iki çizgi de önce hızla sonra yavaş düşüyor, doğrulama çizgisi eğitimin biraz
+üstünde ve sonda düzleşiyor. İkinci epoch başlarken (yaklaşık 157. adım) eğitim loss'u bir basamak iniyor
+(100–157. adımlarda ortalama 1,199, 157–200. adımlarda 1,077): model aynı örnekleri ikinci kez görüyor. Doğrulama
+loss'u ikinci epoch'ta da düştü, yükselmedi; Şekil 3'teki ezberleme yok. En iyi checkpoint son checkpoint
+(`checkpoint-314`, doğrulama loss'u 1,1853) ve adapter `models/sft_adapter`'a bu hâliyle kaydedildi.
+
+16.12'deki SFT'de doğrulama loss'u 1,2879 → 1,1863'tü; aynı doğrulama örneklerinde yeni S2'den başlayan SFT 1,1853'te
+bitti. Fark çok küçük: CPT'nin modele kattığı alan bilgisi SFT verisindeki cevapların tahmin edilmesini belirgin
+şekilde kolaylaştırmadı. Asıl karşılaştırmayı Adım 7'de S3'ün cevaplarıyla yapacağım.
