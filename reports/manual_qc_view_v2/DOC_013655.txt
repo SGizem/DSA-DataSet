@@ -1,0 +1,36 @@
+document_id: DOC_013655
+title: maxsubarraysum.go
+source_name: thealgorithms_go
+url: https://github.com/TheAlgorithms/Go/blob/5ba447ec5ff3d1213de65b92e726ee74c5d5cc19/dynamic/maxsubarraysum.go
+language: code
+document_type: kod
+publication_year: 
+subtopic: karmasiklik_analizi
+split: train
+char_count: 588
+token_count: 158
+
+===== BAŞ (ilk 1500 karakter) =====
+// maxsubarraysum.go
+// description: Implementation of Kadane's algorithm for Maximum Subarray Sum
+// reference: https://en.wikipedia.org/wiki/Maximum_subarray_problem
+// time complexity: O(n)
+// space complexity: O(1)
+
+package dynamic
+
+import "github.com/TheAlgorithms/Go/math/max"
+
+// MaxSubArraySum returns the sum of the maximum subarray in the input array
+func MaxSubArraySum(nums []int) int {
+	maxSum := nums[0]
+	currentSum := nums[0]
+
+	for i := 1; i < len(nums); i++ {
+		currentSum = max.Int(nums[i], currentSum+nums[i])
+		maxSum = max.Int(maxSum, currentSum)
+	}
+
+	return maxSum
+}
+

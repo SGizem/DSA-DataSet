@@ -1,0 +1,47 @@
+document_id: DOC_014808
+title: Las Vegas algoritması
+source_name: vikipedi_tr_ek
+url: https://tr.wikipedia.org/wiki/Las_Vegas_algoritması
+language: tr
+document_type: ansiklopedi
+publication_year: 2025
+subtopic: siralama_ve_arama
+split: train
+char_count: 2467
+token_count: 785
+
+===== BAŞ (ilk 1500 karakter) =====
+Las Vegas algoritmaları, doğruluğu garanti eden ancak çalışma süresi rastgele değişebilen algoritmalardır. Bu algoritmalar, genellikle çözümün doğruluğunun garanti edildiği ancak çözüm bulma süresinin rastgele olabileceği durumlarda kullanılır. Bu özellikleri, onları özellikle zor problemlerde ve doğrulamanın kolay olduğu ancak çözüm bulmanın zor olduğu durumlarda cazip kılar.
+Tarihçe
+Las Vegas algoritmaları, 1979 yılında László Babai tarafından graf izomorfizmi problemi bağlamında, Monte Carlo algoritmalarının bir karşıtı olarak tanıtılmıştır. Babai, "Las Vegas algoritması" terimini, bağımsız para atışlarına dayalı bir örnekle açıklamıştır: algoritma, bir dizi bağımsız yazı-tura atışına dayanır ve küçük bir başarısızlık olasılığı içerir. Ancak, Monte Carlo algoritmalarının aksine, Las Vegas algoritması her zaman doğru bir sonuç üretir.
+Özellikler
+- Doğruluk garantisi: Las Vegas algoritmaları, üretilen her sonucun doğruluğunu garanti eder.
+- Rastgele çalışma süresi: Algoritmanın çalışma süresi, rastgele seçimlere bağlı olarak değişir.
+- Sonlu beklenti: Algoritmaların çalışma süresi sonlu bir bekleme süresine sahiptir.
+Kullanım Alanları
+Las Vegas algoritmaları, genellikle çözümün doğruluğunun kolayca doğrulanabildiği ancak çözüm bulmanın zor olduğu problemlerde kullanılır. Bu tür problemler şunları içerir:
+- Graf izomorfizmi problemleri
+- Önerme mantığı doyurulabilirlik (SAT) problemleri
+- Rastgele pivot seçimiyle sıralama algoritmaları (QuickSort gibi)
+- Minimum kesim problem
+
+===== ORTA (1233. karakterden 700 karakter) =====
+ği ancak çözüm bulmanın zor olduğu problemlerde kullanılır. Bu tür problemler şunları içerir:
+- Graf izomorfizmi problemleri
+- Önerme mantığı doyurulabilirlik (SAT) problemleri
+- Rastgele pivot seçimiyle sıralama algoritmaları (QuickSort gibi)
+- Minimum kesim problemleri (Karger's Min-Cut algoritması gibi)
+Örnekler
+- Rastgele Pivot Seçimli QuickSort: QuickSort algoritması, rastgele bir pivot seçerek diziyi sıralar. Bu algoritma her zaman doğru sıralama sağlar, ancak rastgele pivot seçimi nedeniyle çalışma süresi değişebilir.
+- Karger's Min-Cut Algoritması: Karger's algoritması, bir grafın minimum kesimini bulmak için rastgele kenarları birleştirir. Algoritma her çalıştırıldığında doğru minim
+
+===== SON (son 500 karakter) =====
+ birçok çalıştırma yapılır.
+Avantajlar ve Dezavantajlar
+Avantajlar:
+- Doğru sonuç garantisi: Sonuçlar her zaman doğrudur.
+- Esneklik: Rastgele seçimler, bazı problemlerde çözüm süresini kısaltabilir.
+Dezavantajlar:
+- Çalışma süresinin belirsizliği: Algoritmaların çalışma süresi, rastgele seçimlere bağlı olarak değişir, bu da bazı durumlarda verimsizliğe yol açabilir.
+- Başarısızlık riski: Bazı durumlarda algoritma çözüm bulamayabilir, ancak bu durum bildirildiği için doğru sonuçlar elde edilir.
+

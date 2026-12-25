@@ -1,0 +1,24 @@
+document_id: DOC_011558
+title: Query regarding Length of an Input and Time Complexity of algorithms
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/143440
+language: en
+document_type: soru_cevap
+publication_year: 2021
+subtopic: karmasiklik_analizi
+split: train
+char_count: 1437
+token_count: 344
+
+===== BAŞ (ilk 1500 karakter) =====
+Query regarding Length of an Input and Time Complexity of algorithms
+
+What is actually meant when we say 'size/length of an input'? As far as I have interpreted it in different books,it means the values of the parameters to be inputted in an algorithm. But I am actually confused of what it really is. And further they state that time complexity of algorithms is usually a function of the size of the input. For instance,if I take the problem of multiplication of square matrix of order $p$ by itself, then is $p$ the size of the input? If so then,the time complexity does depend on it. Is my interpretation correct?
+
+Answer:
+The input size, is roughly measured by "how many values do we store here?", and if you want to be more specific, you will also include "how much data (in terms of bits) do the values take?".
+
+In the matrix case, if the matrix is of order $p\times p$, then it has $p^2$ elements in it. Hence, its "size" will be said to be $O(p^2)$.
+
+When talking in formal terms for turing machines, the input is simply a string. This string can encode matrices, or anything else you want - but it still will always be a string. Think of how you write a vector: as a combination of letters, brackets and numbers - its a string! Strings are nice: the input size is defined to be the number of "letters" in the string. For example, the binary string "1101" will have size $4$, while the binary string "010101" will have size $6$.
+

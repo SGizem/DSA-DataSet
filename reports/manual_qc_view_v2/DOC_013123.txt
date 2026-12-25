@@ -1,0 +1,70 @@
+document_id: DOC_013123
+title: Finding optimal sequence of attacks to minimize number of soldiers needed
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/165732
+language: en
+document_type: soru_cevap
+publication_year: 2024
+subtopic: algoritma_paradigmalari
+split: train
+char_count: 13973
+token_count: 4268
+
+===== BAŞ (ilk 1500 karakter) =====
+Finding optimal sequence of attacks to minimize number of soldiers needed
+
+The problem
+
+Trying to improve my algorithms I bumped into a problem by Pedro Pablo Gómez Martín and Marco Antonio Gómez Martín, which I can summarise like this:
+
+You are given a list of enemy bases you want to conquer. You can only attack one base at a time. Each base $i$
+requires a minimum number of soldiers $s_i$ to be conquered, will take out a
+certain number $b_i$ of the soldiers who attack and will require a certain
+number $r_i$ of soldiers to stay back holding it, as you move the remaining
+army to the next battle.
+
+The following relationship will always hold for a base $i$: $s_i \geq b_i$. Note that it is possible that $r_i \gt s_i$.
+
+Determine the best sequence to follow in order to minimize the number
+of soldiers needed to conquer all bases.
+
+I know, given a certain order, how to compute the number of soldiers needed, and the solution space is finite, so brute-forcing it is always a possibility, but far from ideal. It looks like there is a greedy algorithm to find the right order.
+
+My work
+
+Finding the minimum number of soldiers needed for a given order
+
+I found a series of inequations which I believe give me the number of soldiers $x$ needed to conquer and hold $n$ bases if attacked in from $1$ to $n$:
+
+- We need enough soldiers to conquer the first base: $x_{a} = s_1$
+
+- Before each subsequent battle, we need enough soldiers to take it after all the losses of the previous battles: $x_{b} = \
+
+===== ORTA (6986. karakterden 700 karakter) =====
+, sorting in descending order of $s_i - l_i$ results in the minimum number of soldiers needed.
+
+Let's take two bases, called $B_a$ and $B_b$.
+
+$B_a$ requires $s_a$ soldiers to be taken, and will incur in a loss of $l_a$. Similarly, $B$ requires $s_b$ soldiers, and will incur in a loss of $l_b$ soldiers.
+
+Let's state that $s_a - l_a \geq s_b - l_b$. This means that $s_a + l_b \geq s_b + l_a$ (1).
+
+Case 1: We attack $B_a$ before $B_b$.
+
+In order to guarantee winning all battles and holding all bases, we need:
+
+- Enough soldiers to win the first battle: $s_a$
+
+- Enough soldiers to win the second battle after the first one: $s_b+l_a$
+
+- Enough soldiers to withhold all casualties and soldiers lef
+
+===== SON (son 500 karakter) =====
+ $B_i$ and $B_j$ that we choose, their relative order will be optimal:
+
+- If they are consecutive, the optimality is proven by Corollary 1.
+
+- If they are not consecutive, the bases in the middle can be reduced to a single equivalent base (Lemma 2), and the resulting sequence will still be sorted according to our criterion (Lemma 3). In that case, the optimality is proven by Lemma 1.
+
+Since all bases are optimally sorted with respect to all other bases, the sorting of the whole list is optimal.
+

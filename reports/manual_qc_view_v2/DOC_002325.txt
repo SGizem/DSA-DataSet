@@ -1,0 +1,58 @@
+document_id: DOC_002325
+title: Why is constant always dropped from big O analysis?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/23703
+language: en
+document_type: soru_cevap
+publication_year: 2014
+subtopic: karmasiklik_analizi
+split: train
+char_count: 3422
+token_count: 900
+
+===== BAŞ (ilk 1500 karakter) =====
+Why is constant always dropped from big O analysis?
+
+Suppose I have an algorithm that has a performance of $O(n + 2)$. Here if n gets really large the 2 becomes insignificant. In this case it's perfectly clear the real performance is $O(n)$.
+
+However, say another algorithm has a performance of $O(n^2/2)$. Here if n gets really large then $n^2/2$ is exactly half of $n^2$, which is not significantly smaller than $n^2$. So why we drop 1/2 from $O(n^2/2)$ and it becomes $O(n^2)$?
+
+Answer:
+Big-O notation only describes the growth rate of algorithms in terms of mathematical function, rather than the actual running time of algorithms on some machine. As growth rate of function $f(n)=n^2$ is same as the growth rate of the function $g(n)=n^2/2$, we can say f(n) and g(n) both belongs to the same complexity set. See How:
+
+Mathematically, Let $f(x)$ and $g(x)$ be positive for $x$ sufficiently large. We say that $f$ and $g$ grow at the same rate as $x$ tends to infinity, if
+
+$\qquad\displaystyle \lim_{x \to \infty} \frac{f(x)}{g(x)} = M$
+
+for some $M \in \mathbb{R} -\{0\}$.
+
+Now let $f(x)=x^2$ and $g(x)=x^2/2$, then $\lim_{x \to \infty} f(x)/g(x)=2$. Thus $x^2$ and $x^2/2 $ both have same growth rate and we can say $O(x^2/2)=O(x^2)$.
+
+Answer:
+When we evaluate complexity of algorithms, we count the number of computation
+steps, or of memory locations. But these costs are in arbitrary
+units. For example we have no idea how long it takes on computer X to
+actually execute one step of the algor
+
+===== ORTA (1711. karakterden 700 karakter) =====
+/2 factor you mention is irrelevant. It is just the same
+as changing the computer, or changing the time unit. If you count in
+hours rather than seconds, you can get a whooping improvement factor of 3600.
+But you wait just as long to get the answer.
+
+Here I did not mention that since it is supposed to be an asymptotic estimate,
+we first remove all that is asymptotically negligible
+
+Another useful aspect of this definition of big-O is that you can
+ignore in the analysis the fact that some computations steps are more
+expensive than others. As long as there is a bound to the cost ratio
+between steps, they can simply be all considered costing the
+same. This can impact the total time only by a con
+
+===== SON (son 500 karakter) =====
+ number (roughly $1/c$) of letters in $M_1$'s work alphabet. Compressing states and transitions in the same way results in a Turing machine $M_2$ that is faster by a fixed constant (after you pay the linear time to rewrite the input).
+
+In result, you can manipulate the constant in complexity function (both time and space) as needed.
+
+And remember, that the extra $n + 2$ term is not that important, since people don't care about algorithms that give you an answer before they read the whole input.
+

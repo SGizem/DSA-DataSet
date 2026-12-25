@@ -1,0 +1,52 @@
+document_id: DOC_013247
+title: 8.11. Quicksort
+source_name: opendsa_cs3
+url: https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/Quicksort.html
+language: en
+document_type: ders_kitabi
+publication_year: 
+subtopic: siralama_ve_arama
+split: train
+char_count: 17658
+token_count: 4250
+
+===== BAŞ (ilk 1500 karakter) =====
+8.11. Quicksort
+8.11.1. Introduction
+While Mergesort uses the most obvious form of divide and conquer (split the list in half then sort the halves), this is not the only way that we can break down the sorting problem. We saw that doing the merge step for Mergesort when using an array implementation is not so easy. So perhaps a different divide and conquer strategy might turn out to be more efficient?
+Quicksort is aptly named because, when properly
+implemented, it is the fastest known general-purpose in-memory sorting
+algorithm in the average case.
+It does not require the extra array needed by Mergesort, so it is
+space efficient as well.
+Quicksort is widely used, and is typically the algorithm implemented
+in a library sort routine such as the UNIX qsort
+function.
+Interestingly, Quicksort is hampered by exceedingly poor worst-case
+performance, thus making it inappropriate for certain applications.
+Before we get to Quicksort, consider for a moment the practicality of using a Binary Search Tree for sorting. You could insert all of the values to be sorted into the BST one by one, then traverse the completed tree using an inorder traversal. The output would form a sorted list. This approach has a number of drawbacks, including the extra space required by BST pointers and the amount of time required to insert nodes into the tree. However, this method introduces some interesting ideas. First, the root of the BST (i.e., the first node inserted) splits the list into two sublists: The l
+
+===== ORTA (8829. karakterden 700 karakter) =====
+e occur? Only when each pivot yields a bad partitioning of the array. If the pivot values are selected at random, then this is extremely unlikely to happen. When selecting the middle position of the current subarray, it is still unlikely to happen. It does not take many good partitionings for Quicksort to work fairly well.
+This visualization explains the best-case running time of Quick Sort
+Quicksort’s average-case behavior falls somewhere between the extremes of worst and best case. Average-case analysis considers the cost for all possible arrangements of input, summing the costs and dividing by the number of cases. We make one reasonable simplifying assumption: At each partition step, the 
+
+===== SON (son 500 karakter) =====
+0));
+            if (l > r) break;
+            swap(A, l, r);
+        }
+        swap(A, l, j);  // Put pivot value in place
+        // Put new subarrays onto Stack if they are small
+        if ((l-i) > THRESHOLD) {   // Left partition
+            Stack[++top] = i;
+            Stack[++top] = l-1;
+        }
+        if ((j-l) > THRESHOLD) {   // Right partition
+            Stack[++top] = l+1;
+            Stack[++top] = j;
+        }
+    }
+    inssort(A);                    // Final Insertion Sort
+}
+

@@ -1,0 +1,89 @@
+document_id: DOC_014094
+title: InfixToPostfix.java
+source_name: thealgorithms_java
+url: https://github.com/TheAlgorithms/Java/blob/c01edae7b36b200d9d0a2158df9ec02d62d55692/src/main/java/com/thealgorithms/stacks/InfixToPostfix.java
+language: code
+document_type: kod
+publication_year: 
+subtopic: yigin_ve_kuyruk
+split: train
+char_count: 3766
+token_count: 736
+
+===== BAŞ (ilk 1500 karakter) =====
+package com.thealgorithms.stacks;
+
+import java.util.Stack;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * Utility class for converting an infix arithmetic expression
+ * into its equivalent postfix (Reverse Polish Notation) form.
+ * <p>
+ * This class provides a static method to perform the conversion,
+ * validating balanced brackets before processing.
+ * </p>
+ */
+public final class InfixToPostfix {
+
+    private InfixToPostfix() {
+    }
+
+    /**
+     * Converts a given infix expression string to a postfix expression string.
+     * <p>
+     * The method first checks if the brackets in the input expression are balanced
+     * by calling {@code BalancedBrackets.isBalanced} on the filtered brackets.
+     * If the brackets are not balanced, it throws an IllegalArgumentException.
+     * </p>
+     * <p>
+     * Supported operators are: {@code +, -, *, /, ^}
+     * and operands can be letters or digits.
+     * </p>
+     *
+     * @param infixExpression the arithmetic expression in infix notation
+     * @return the equivalent postfix notation expression
+     * @throws IllegalArgumentException if the brackets in the expression are unbalanced
+     */
+    public static String infix2PostFix(String infixExpression) {
+        if (!BalancedBrackets.isBalanced(filterBrackets(infixExpression))) {
+            throw new IllegalArgumentException("Invalid expression: unbalanced brackets.");
+        }
+
+        StringBuilder output = new StringBuilder();
+        Stack<Character>
+
+===== ORTA (1883. karakterden 700 karakter) =====
+    } else if (token == ')') {
+                // Pop and append until '(' is found
+                while (!operatorStack.isEmpty() && operatorStack.peek() != '(') {
+                    output.append(operatorStack.pop());
+                }
+                operatorStack.pop(); // Remove '(' from stack
+            } else {
+                // Pop operators with higher or equal precedence and append them
+                while (!operatorStack.isEmpty() && precedence(token) <= precedence(operatorStack.peek())) {
+                    output.append(operatorStack.pop());
+                }
+                operatorStack.push(token);
+            }
+        }
+
+        // Pop any remaining operators
+       
+
+===== SON (son 500 karakter) =====
+the bracket characters from the input string.
+     * Supports parentheses (), curly braces {}, square brackets [], and angle brackets &lt;&gt;.
+     *
+     * @param input the original expression string
+     * @return a string containing only bracket characters from the input
+     */
+    private static String filterBrackets(String input) {
+        Pattern pattern = Pattern.compile("[^(){}\\[\\]<>]");
+        Matcher matcher = pattern.matcher(input);
+        return matcher.replaceAll("");
+    }
+}
+

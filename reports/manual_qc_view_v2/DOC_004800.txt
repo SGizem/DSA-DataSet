@@ -1,0 +1,68 @@
+document_id: DOC_004800
+title: Trying to understand this Quicksort Correctness proof
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/63666
+language: en
+document_type: soru_cevap
+publication_year: 2016
+subtopic: siralama_ve_arama
+split: train
+char_count: 6436
+token_count: 1816
+
+===== BAŞ (ilk 1500 karakter) =====
+Trying to understand this Quicksort Correctness proof
+
+This proof is a proof by induction, and goes as follows:
+
+P(n) is the assertion that "Quicksort correctly sorts every input array of length n."
+
+Base case: every input array of length 1 is already sorted (P(1) holds)
+
+Inductive step: fix n => 2. Fix some input array of length n.
+
+Need to show: if P(k) holds for all k < n, then P(n) holds as well
+
+He then draws an array A partitioned around some pivot p. So he draws p, and calls the part of the array that is < p as the 1st part, and the part that is > p is the second part. The length of part 1 = k1, and the length of part 2 is k2. By the correctness proof of the Partition subroutine (proved earlier), the pivot p winds up in the correct position.
+
+By inductive hypothesis: 1st, 2nd parts get sorted correctly by recursive calls. (Using P(K1),P(k2))
+
+So: after recursive calls, entire array is correctly sorted.
+
+QED
+
+My confusion: I have a lot of problem seeing exactly how this proves the correctness of it. So we assume that P(k) does indeed hold for all natural numbers k < n.
+
+Most of the induction proofs I had seen so far go something like: Prove base case, and show that P(n) => P(n+1). They usually also involved some sort of algebraic manipulation. This proof seems very different, and I don't understand how to apply the concept of Induction to it. I can somewhat reason that the correctness of the Partition subroutine is the key. So is the reasoning for its correctness as fol
+
+===== ORTA (3218. karakterden 700 karakter) =====
+ that it will be correctly sorted. Since the second subarray has $n-k-1<n$ elements, we can assume that it will be correctly sorted. Thus, putting all the pieces together, we will wind up having sorted the array.
+
+Answer:
+This proof uses the principle of complete induction:
+
+Suppose that:
+
+- Base case: $P(1)$
+
+- Step: For every $n > 1$, if $P(1),\ldots,P(n-1)$ hold (induction hypothesis) then $P(n)$ also holds.
+
+Then $P(n)$ holds for all $n \geq 1$.
+
+You can prove this principle using the usual induction principle by considering the property
+$$ Q(m) \Leftrightarrow P(1) \text{ and } P(2) \text{ and } \cdots \text{ and } P(m) $$
+I leave you the details.
+
+Now, let's use complete induction to p
+
+===== SON (son 500 karakter) =====
+ursion/induction.
+
+(b) i and j are in the second partition - A[i] < A[j] follows by recursion/induction.
+
+(c) i is in the first partition and j is the index of the pivot - A[i] < A[j] follows by proof of partition procedure.
+
+(c) i is the index of the pivot and j is in the second partition - A[i] < A[j] follows by proof of partition procedure.
+
+(e) i is in first partition and j is in second partition - then by partition procedure, A[i] < pivot, and pivot < A[j]. So by transitivity, A[i] < A[j].
+

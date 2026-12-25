@@ -496,29 +496,6 @@ instruction,DOC_000605:0:coktan_secmeli_soru_uretimi,judge,not_grounded,"Soru ve
 instruction,OOD:33:bilgi_yetersizligi,auto_check,duplicate_instruction,benzer: OOD:0:bilgi_yetersizligi (Jaccard 1.0),2026-10-22T13:42:22
 instruction,OOD:72:bilgi_yetersizligi,auto_check,duplicate_instruction,benzer: OOD:49:bilgi_yetersizligi (Jaccard 1.0),2026-10-22T13:42:22
 instruction,OOD:7:bilgi_yetersizligi,auto_check,duplicate_instruction,benzer: OOD:102:bilgi_yetersizligi (Jaccard 1.0),2026-10-22T13:42:22
-document,DOC_000185,extract,too_short,chars=176 < 200,2026-10-22T18:41:23
-document,DOC_000140,filter,too_short,chars=193 < 500,2026-10-22T18:43:17
-document,DOC_000142,filter,too_short,chars=355 < 500,2026-10-22T18:43:17
-document,DOC_000143,filter,too_short,chars=354 < 500,2026-10-22T18:43:17
-document,DOC_000144,filter,too_short,chars=208 < 500,2026-10-22T18:43:17
-document,DOC_000151,filter,too_short,chars=480 < 500,2026-10-22T18:43:17
-document,DOC_000155,filter,too_short,chars=477 < 500,2026-10-22T18:43:17
-document,DOC_000160,filter,too_short,chars=430 < 500,2026-10-22T18:43:17
-document,DOC_000170,filter,too_short,chars=411 < 500,2026-10-22T18:43:17
-document,DOC_000175,filter,too_short,chars=292 < 500,2026-10-22T18:43:17
-document,DOC_000176,filter,too_short,chars=220 < 500,2026-10-22T18:43:17
-document,DOC_000177,filter,out_of_domain,elle inceledim: cogunlugu Gauss eliminasyonu (sayisal lineer cebir); kalibrasyon etiketi 0,2026-10-22T18:43:17
-document,DOC_000178,filter,too_short,chars=323 < 500,2026-10-22T18:43:17
-document,DOC_000187,filter,too_short,chars=418 < 500,2026-10-22T18:43:17
-document,DOC_000200,filter,too_short,chars=405 < 500,2026-10-22T18:43:18
-document,DOC_000281,filter,too_short,chars=212 < 500,2026-10-22T18:43:20
-document,DOC_000325,filter,too_short,chars=479 < 500,2026-10-22T18:43:22
-document,DOC_000333,filter,out_of_domain,elle inceledim: veritabani ve dosya sistemi indeksleme,2026-10-22T18:43:22
-document,DOC_000345,filter,out_of_domain,elle inceledim: isletim sistemi dinamik bellek yonetimi,2026-10-22T18:43:22
-document,DOC_000362,filter,too_short,chars=456 < 500,2026-10-22T18:43:23
-document,DOC_000401,filter,too_short,chars=184 < 500,2026-10-22T18:43:24
-document,DOC_000423,filter,out_of_domain,elle inceledim: veritabani depolama motoru yapisi,2026-10-22T18:43:24
-document,DOC_000566,filter,out_of_domain,elle inceledim: ana bellek veritabanlarinin indeks yapisi,2026-10-22T18:43:29
 instruction,DOC_000001:18:kavram_aciklama,manual_qc,manual_rejected,"başarısız: instruction_clear, task_type_ok; not: bağlamsız talimat metindeki N, I, E simgelerini tanımlamadan kullanıyor; bir kavramı açıklatmıyor, değer soruyor",2026-10-26T17:45:40
 instruction,DOC_000002:43:karmasiklik_analizi,manual_qc,manual_rejected,"başarısız: grounded_in_source; not: O(n) sonucu metinde var ama gerekçe (""alt ağaç sınırları doğrusal taramayla"", ""sabit sayıda karşılaştırma"") metinde yok; metin yalnızca alıştırma listesi",2026-10-26T17:45:40
 instruction,DOC_000003:7:algoritma_izleme,manual_qc,manual_rejected,"başarısız: response_correct; not: sonuç {2, 3} doğru ama izleme karışık: 2. adım CS(X,1,2) çağrısını CS(X,1,5)'in içinden yapılmış gibi anlatıyor; ilk dalın None döndüğü gösterilmiyor",2026-10-26T17:45:40
@@ -570,3 +547,1390 @@ instruction,DOC_000559:7:coktan_secmeli_soru_uretimi,manual_qc,manual_rejected,"
 instruction,DOC_000598:6:kavram_aciklama,manual_qc,manual_rejected,"başarısız: response_correct, grounded_in_source; not: HATA: WAVL'ı ""çocuklarının rank farkı en fazla bir olan ağaç"" diye tanımlıyor; bu AVL koşulu, metin de bazı WAVL ağaçlarında çocuk yükseklik farkının birden fazla olduğunu söylüyor",2026-10-26T17:45:40
 instruction,DOC_000239:14:coktan_secmeli_soru_uretimi,build,not_grounded,passage v1.0 corpus metninde yok (temizlikte silinmiş): 5 kelimelik dizilerin %1.9'i bulundu,2026-10-26T17:45:43
 instruction,DOC_000239:14:karsilastirma,build,not_grounded,passage v1.0 corpus metninde yok (temizlikte silinmiş): 5 kelimelik dizilerin %1.9'i bulundu,2026-10-26T17:45:43
+document,DOC_000185,extract,too_short,chars=176 < 200,2026-12-25T18:42:25
+document,DOC_013240,extract,too_short,chars=106 < 200,2026-12-25T18:46:15
+document,DOC_000140,filter,too_short,chars=193 < 500,2026-12-25T19:05:44
+document,DOC_000142,filter,too_short,chars=355 < 500,2026-12-25T19:05:44
+document,DOC_000143,filter,too_short,chars=354 < 500,2026-12-25T19:05:44
+document,DOC_000144,filter,too_short,chars=208 < 500,2026-12-25T19:05:44
+document,DOC_000151,filter,too_short,chars=480 < 500,2026-12-25T19:05:44
+document,DOC_000155,filter,too_short,chars=477 < 500,2026-12-25T19:05:44
+document,DOC_000160,filter,too_short,chars=430 < 500,2026-12-25T19:05:44
+document,DOC_000170,filter,too_short,chars=411 < 500,2026-12-25T19:05:45
+document,DOC_000175,filter,too_short,chars=292 < 500,2026-12-25T19:05:45
+document,DOC_000176,filter,too_short,chars=220 < 500,2026-12-25T19:05:45
+document,DOC_000177,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): cogunlugu Gauss eliminasyonu (sayisal lineer cebir); kalibrasyon etiketi 0,2026-12-25T19:05:45
+document,DOC_000178,filter,too_short,chars=323 < 500,2026-12-25T19:05:45
+document,DOC_000187,filter,too_short,chars=418 < 500,2026-12-25T19:05:45
+document,DOC_000200,filter,too_short,chars=405 < 500,2026-12-25T19:05:45
+document,DOC_000281,filter,too_short,chars=212 < 500,2026-12-25T19:05:47
+document,DOC_000325,filter,too_short,chars=479 < 500,2026-12-25T19:05:48
+document,DOC_000333,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): veritabani ve dosya sistemi indeksleme,2026-12-25T19:05:48
+document,DOC_000345,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): isletim sistemi dinamik bellek yonetimi,2026-12-25T19:05:49
+document,DOC_000362,filter,too_short,chars=456 < 500,2026-12-25T19:05:49
+document,DOC_000401,filter,too_short,chars=184 < 500,2026-12-25T19:05:50
+document,DOC_000423,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): veritabani depolama motoru yapisi,2026-12-25T19:05:51
+document,DOC_000566,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): ana bellek veritabanlarinin indeks yapisi,2026-12-25T19:05:55
+document,DOC_000617,filter,out_of_domain,domain_score=2.22 < 2.5,2026-12-25T19:05:56
+document,DOC_000637,filter,out_of_domain,domain_score=1.08 < 2.5,2026-12-25T19:05:56
+document,DOC_000692,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:05:58
+document,DOC_000702,filter,out_of_domain,"kapsam dışı etiket: data-mining, natural-language-processing",2026-12-25T19:05:58
+document,DOC_000703,filter,out_of_domain,kapsam dışı etiket: cellular-automata,2026-12-25T19:05:58
+document,DOC_000717,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:05:58
+document,DOC_000723,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:05:58
+document,DOC_000726,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:05:58
+document,DOC_000737,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:05:58
+document,DOC_000751,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:05:59
+document,DOC_000752,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:05:59
+document,DOC_000763,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:05:59
+document,DOC_000788,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:05:59
+document,DOC_000795,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:05:59
+document,DOC_000809,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:00
+document,DOC_000811,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: EXPTIME),2026-12-25T19:06:00
+document,DOC_000829,filter,out_of_domain,domain_score=1.69 < 2.5,2026-12-25T19:06:00
+document,DOC_000837,filter,too_short,chars=398 < 500,2026-12-25T19:06:00
+document,DOC_000845,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:00
+document,DOC_000853,filter,out_of_domain,domain_score=1.64 < 2.5,2026-12-25T19:06:01
+document,DOC_000854,filter,out_of_domain,kapsam dışı etiket: evolutionary-computing,2026-12-25T19:06:01
+document,DOC_000872,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:06:01
+document,DOC_000873,filter,too_short,chars=431 < 500,2026-12-25T19:06:01
+document,DOC_000876,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:06:01
+document,DOC_000879,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:06:01
+document,DOC_000881,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:01
+document,DOC_000885,filter,out_of_domain,domain_score=1.95 < 2.5,2026-12-25T19:06:01
+document,DOC_000899,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:01
+document,DOC_000906,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:01
+document,DOC_000916,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:02
+document,DOC_000925,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:02
+document,DOC_000935,filter,too_short,chars=461 < 500,2026-12-25T19:06:02
+document,DOC_000940,filter,out_of_domain,domain_score=2.41 < 2.5,2026-12-25T19:06:02
+document,DOC_000941,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:02
+document,DOC_000947,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:06:02
+document,DOC_000951,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:06:02
+document,DOC_000966,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:06:02
+document,DOC_000968,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:02
+document,DOC_000970,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: P=NP),2026-12-25T19:06:02
+document,DOC_000998,filter,out_of_domain,domain_score=1.1 < 2.5,2026-12-25T19:06:03
+document,DOC_001042,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:04
+document,DOC_001059,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:04
+document,DOC_001090,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:04
+document,DOC_001105,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:04
+document,DOC_001113,filter,out_of_domain,domain_score=2.33 < 2.5,2026-12-25T19:06:05
+document,DOC_001125,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:06:05
+document,DOC_001146,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NPSPACE),2026-12-25T19:06:05
+document,DOC_001180,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: polynomial hierarchy),2026-12-25T19:06:06
+document,DOC_001181,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: polynomial hierarchy),2026-12-25T19:06:06
+document,DOC_001182,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: polynomial hierarchy),2026-12-25T19:06:06
+document,DOC_001187,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NTIME),2026-12-25T19:06:06
+document,DOC_001192,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:06
+document,DOC_001199,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:06
+document,DOC_001201,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:06
+document,DOC_001204,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:06
+document,DOC_001212,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:06
+document,DOC_001214,filter,out_of_domain,domain_score=1.84 < 2.5,2026-12-25T19:06:06
+document,DOC_001229,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: DTIME),2026-12-25T19:06:06
+document,DOC_001240,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:06:06
+document,DOC_001243,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:06:07
+document,DOC_001259,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:07
+document,DOC_001261,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:06:07
+document,DOC_001285,filter,out_of_domain,kapsam dışı etiket: evolutionary-computing,2026-12-25T19:06:07
+document,DOC_001287,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:06:07
+document,DOC_001303,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:06:07
+document,DOC_001311,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:06:08
+document,DOC_001312,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:08
+document,DOC_001314,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:06:08
+document,DOC_001315,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:06:08
+document,DOC_001316,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:08
+document,DOC_001320,filter,too_short,chars=371 < 500,2026-12-25T19:06:08
+document,DOC_001326,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:08
+document,DOC_001336,filter,too_short,chars=334 < 500,2026-12-25T19:06:08
+document,DOC_001348,filter,too_short,chars=403 < 500,2026-12-25T19:06:08
+document,DOC_001349,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:08
+document,DOC_001361,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:08
+document,DOC_001364,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:06:08
+document,DOC_001373,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:06:09
+document,DOC_001378,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:09
+document,DOC_001394,filter,too_short,chars=467 < 500,2026-12-25T19:06:09
+document,DOC_001414,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:09
+document,DOC_001423,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:09
+document,DOC_001424,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PCP),2026-12-25T19:06:09
+document,DOC_001457,filter,too_short,chars=462 < 500,2026-12-25T19:06:10
+document,DOC_001481,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:10
+document,DOC_001486,filter,out_of_domain,"kapsam dışı etiket: evolutionary-computing, genetic-algorithms",2026-12-25T19:06:10
+document,DOC_001490,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:10
+document,DOC_001491,filter,too_short,chars=450 < 500,2026-12-25T19:06:10
+document,DOC_001493,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:10
+document,DOC_001496,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:11
+document,DOC_001506,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:11
+document,DOC_001512,filter,too_short,chars=433 < 500,2026-12-25T19:06:11
+document,DOC_001519,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:11
+document,DOC_001524,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:06:11
+document,DOC_001535,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:11
+document,DOC_001546,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:06:11
+document,DOC_001553,filter,too_short,chars=489 < 500,2026-12-25T19:06:11
+document,DOC_001555,filter,too_short,chars=365 < 500,2026-12-25T19:06:11
+document,DOC_001568,filter,out_of_domain,domain_score=2.49 < 2.5,2026-12-25T19:06:12
+document,DOC_001571,filter,too_short,chars=459 < 500,2026-12-25T19:06:12
+document,DOC_001575,filter,too_short,chars=421 < 500,2026-12-25T19:06:12
+document,DOC_001579,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:12
+document,DOC_001580,filter,too_short,chars=421 < 500,2026-12-25T19:06:12
+document,DOC_001586,filter,too_short,chars=356 < 500,2026-12-25T19:06:12
+document,DOC_001604,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:12
+document,DOC_001609,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:06:12
+document,DOC_001617,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:12
+document,DOC_001619,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:06:12
+document,DOC_001624,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:06:12
+document,DOC_001631,filter,out_of_domain,domain_score=1.0 < 2.5,2026-12-25T19:06:13
+document,DOC_001632,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:13
+document,DOC_001633,filter,too_short,chars=476 < 500,2026-12-25T19:06:13
+document,DOC_001644,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:13
+document,DOC_001645,filter,too_short,chars=240 < 500,2026-12-25T19:06:13
+document,DOC_001651,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:13
+document,DOC_001682,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:06:13
+document,DOC_001685,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:14
+document,DOC_001700,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:14
+document,DOC_001702,filter,out_of_domain,kapsam dışı etiket: evolutionary-computing,2026-12-25T19:06:14
+document,DOC_001703,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:14
+document,DOC_001783,filter,out_of_domain,kapsam dışı etiket: interactive-proof-systems,2026-12-25T19:06:15
+document,DOC_001793,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:15
+document,DOC_001795,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:15
+document,DOC_001805,filter,too_short,chars=366 < 500,2026-12-25T19:06:15
+document,DOC_001808,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NTIME),2026-12-25T19:06:15
+document,DOC_001811,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:16
+document,DOC_001815,filter,too_short,chars=484 < 500,2026-12-25T19:06:16
+document,DOC_001830,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:16
+document,DOC_001833,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:06:16
+document,DOC_001843,filter,out_of_domain,domain_score=1.82 < 2.5,2026-12-25T19:06:16
+document,DOC_001853,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:16
+document,DOC_001871,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: P=NP),2026-12-25T19:06:16
+document,DOC_001875,filter,out_of_domain,"kapsam dışı etiket: one-way-functions, proof-of-work",2026-12-25T19:06:16
+document,DOC_001880,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:16
+document,DOC_001883,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:17
+document,DOC_001887,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:17
+document,DOC_001914,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:17
+document,DOC_001916,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:17
+document,DOC_001918,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:17
+document,DOC_001919,filter,too_short,chars=374 < 500,2026-12-25T19:06:17
+document,DOC_001921,filter,too_short,chars=462 < 500,2026-12-25T19:06:17
+document,DOC_001924,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:17
+document,DOC_001929,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:06:17
+document,DOC_001930,filter,out_of_domain,"kapsam dışı etiket: image-processing, signal-processing",2026-12-25T19:06:17
+document,DOC_001940,filter,too_short,chars=484 < 500,2026-12-25T19:06:17
+document,DOC_001958,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:06:18
+document,DOC_001970,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:06:18
+document,DOC_001985,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:18
+document,DOC_001989,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:06:18
+document,DOC_001991,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:18
+document,DOC_001995,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:18
+document,DOC_001997,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:06:18
+document,DOC_001998,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:18
+document,DOC_002000,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:06:18
+document,DOC_002033,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:06:19
+document,DOC_002035,filter,out_of_domain,domain_score=1.61 < 2.5,2026-12-25T19:06:19
+document,DOC_002060,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:06:19
+document,DOC_002063,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:19
+document,DOC_002079,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:20
+document,DOC_002086,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:20
+document,DOC_002097,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:06:20
+document,DOC_002098,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:06:20
+document,DOC_002101,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:06:20
+document,DOC_002103,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:06:20
+document,DOC_002110,filter,out_of_domain,"kapsam dışı etiket: computer-vision, image-processing",2026-12-25T19:06:20
+document,DOC_002112,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:06:20
+document,DOC_002118,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:20
+document,DOC_002120,filter,out_of_domain,domain_score=1.36 < 2.5,2026-12-25T19:06:20
+document,DOC_002129,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:20
+document,DOC_002130,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:20
+document,DOC_002138,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:21
+document,DOC_002140,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:21
+document,DOC_002143,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:21
+document,DOC_002146,filter,too_short,chars=449 < 500,2026-12-25T19:06:21
+document,DOC_002149,filter,too_short,chars=438 < 500,2026-12-25T19:06:21
+document,DOC_002151,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:21
+document,DOC_002157,filter,out_of_domain,domain_score=1.78 < 2.5,2026-12-25T19:06:21
+document,DOC_002162,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:06:21
+document,DOC_002163,filter,too_short,chars=423 < 500,2026-12-25T19:06:21
+document,DOC_002174,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:21
+document,DOC_002192,filter,too_short,chars=309 < 500,2026-12-25T19:06:21
+document,DOC_002194,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:06:21
+document,DOC_002198,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:06:21
+document,DOC_002204,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:22
+document,DOC_002215,filter,too_short,chars=398 < 500,2026-12-25T19:06:22
+document,DOC_002220,filter,too_short,chars=465 < 500,2026-12-25T19:06:22
+document,DOC_002235,filter,out_of_domain,kapsam dışı etiket: evolutionary-computing,2026-12-25T19:06:22
+document,DOC_002240,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:06:22
+document,DOC_002261,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:22
+document,DOC_002262,filter,out_of_domain,domain_score=1.92 < 2.5,2026-12-25T19:06:22
+document,DOC_002264,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:22
+document,DOC_002283,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: polynomial hierarchy),2026-12-25T19:06:23
+document,DOC_002291,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:06:23
+document,DOC_002316,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:23
+document,DOC_002321,filter,out_of_domain,domain_score=2.4 < 2.5,2026-12-25T19:06:23
+document,DOC_002326,filter,too_short,chars=384 < 500,2026-12-25T19:06:23
+document,DOC_002330,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:06:23
+document,DOC_002332,filter,too_short,chars=438 < 500,2026-12-25T19:06:23
+document,DOC_002361,filter,too_short,chars=404 < 500,2026-12-25T19:06:24
+document,DOC_002369,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:24
+document,DOC_002374,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:24
+document,DOC_002381,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NPSPACE),2026-12-25T19:06:24
+document,DOC_002439,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:25
+document,DOC_002466,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:25
+document,DOC_002484,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:06:26
+document,DOC_002503,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:26
+document,DOC_002512,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:06:26
+document,DOC_002514,filter,out_of_domain,domain_score=1.03 < 2.5,2026-12-25T19:06:26
+document,DOC_002516,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:26
+document,DOC_002519,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:26
+document,DOC_002527,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:26
+document,DOC_002531,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:06:26
+document,DOC_002532,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:26
+document,DOC_002533,filter,out_of_domain,kapsam dışı etiket: cellular-automata,2026-12-25T19:06:26
+document,DOC_002553,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:27
+document,DOC_002556,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:27
+document,DOC_002584,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:06:27
+document,DOC_002591,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:27
+document,DOC_002596,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:27
+document,DOC_002605,filter,too_short,chars=424 < 500,2026-12-25T19:06:28
+document,DOC_002620,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:28
+document,DOC_002633,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:28
+document,DOC_002641,filter,too_short,chars=463 < 500,2026-12-25T19:06:28
+document,DOC_002659,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:29
+document,DOC_002678,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:29
+document,DOC_002681,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:29
+document,DOC_002691,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:29
+document,DOC_002704,filter,too_short,chars=371 < 500,2026-12-25T19:06:29
+document,DOC_002727,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:06:30
+document,DOC_002733,filter,too_short,chars=433 < 500,2026-12-25T19:06:30
+document,DOC_002740,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:30
+document,DOC_002778,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:30
+document,DOC_002781,filter,too_short,chars=497 < 500,2026-12-25T19:06:30
+document,DOC_002788,filter,too_short,chars=481 < 500,2026-12-25T19:06:31
+document,DOC_002790,filter,out_of_domain,kapsam dışı etiket: oracle-machines,2026-12-25T19:06:31
+document,DOC_002800,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:31
+document,DOC_002805,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:31
+document,DOC_002834,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:31
+document,DOC_002858,filter,too_short,chars=330 < 500,2026-12-25T19:06:32
+document,DOC_002868,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:32
+document,DOC_002888,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:32
+document,DOC_002890,filter,too_short,chars=481 < 500,2026-12-25T19:06:32
+document,DOC_002892,filter,out_of_domain,domain_score=2.09 < 2.5,2026-12-25T19:06:32
+document,DOC_002899,filter,too_short,chars=488 < 500,2026-12-25T19:06:32
+document,DOC_002915,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:06:32
+document,DOC_002930,filter,too_short,chars=448 < 500,2026-12-25T19:06:33
+document,DOC_002931,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:33
+document,DOC_002950,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:06:33
+document,DOC_002953,filter,out_of_domain,kapsam dışı etiket: oracle-machines,2026-12-25T19:06:33
+document,DOC_002958,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:33
+document,DOC_002965,filter,out_of_domain,kapsam dışı etiket: oracle-machines,2026-12-25T19:06:33
+document,DOC_002976,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:33
+document,DOC_002999,filter,too_short,chars=487 < 500,2026-12-25T19:06:34
+document,DOC_003016,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:34
+document,DOC_003018,filter,out_of_domain,domain_score=2.08 < 2.5,2026-12-25T19:06:34
+document,DOC_003022,filter,out_of_domain,domain_score=2.45 < 2.5,2026-12-25T19:06:34
+document,DOC_003028,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:34
+document,DOC_003037,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:34
+document,DOC_003056,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:35
+document,DOC_003063,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:35
+document,DOC_003071,filter,out_of_domain,domain_score=1.38 < 2.5,2026-12-25T19:06:35
+document,DOC_003078,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:35
+document,DOC_003090,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:35
+document,DOC_003095,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:35
+document,DOC_003108,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:35
+document,DOC_003113,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:35
+document,DOC_003132,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:36
+document,DOC_003135,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:36
+document,DOC_003150,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:36
+document,DOC_003163,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:36
+document,DOC_003183,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:36
+document,DOC_003202,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: RP),2026-12-25T19:06:37
+document,DOC_003218,filter,too_short,chars=401 < 500,2026-12-25T19:06:37
+document,DOC_003232,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:37
+document,DOC_003233,filter,out_of_domain,kapsam dışı etiket: evolutionary-computing,2026-12-25T19:06:37
+document,DOC_003236,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:37
+document,DOC_003240,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:37
+document,DOC_003247,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:37
+document,DOC_003255,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:37
+document,DOC_003261,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:37
+document,DOC_003296,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:38
+document,DOC_003298,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:38
+document,DOC_003299,filter,too_short,chars=460 < 500,2026-12-25T19:06:38
+document,DOC_003304,filter,out_of_domain,"kapsam dışı etiket: computer-vision, image-processing",2026-12-25T19:06:38
+document,DOC_003325,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:39
+document,DOC_003328,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:06:39
+document,DOC_003330,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:06:39
+document,DOC_003333,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PCP),2026-12-25T19:06:39
+document,DOC_003357,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:39
+document,DOC_003364,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PCP),2026-12-25T19:06:39
+document,DOC_003371,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:39
+document,DOC_003372,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:06:39
+document,DOC_003375,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:39
+document,DOC_003384,filter,too_short,chars=467 < 500,2026-12-25T19:06:39
+document,DOC_003389,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:39
+document,DOC_003393,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:06:40
+document,DOC_003403,filter,too_short,chars=272 < 500,2026-12-25T19:06:40
+document,DOC_003430,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:40
+document,DOC_003432,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:06:40
+document,DOC_003435,filter,too_short,chars=458 < 500,2026-12-25T19:06:40
+document,DOC_003441,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:40
+document,DOC_003445,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:40
+document,DOC_003462,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:41
+document,DOC_003463,filter,out_of_domain,domain_score=1.87 < 2.5,2026-12-25T19:06:41
+document,DOC_003468,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:41
+document,DOC_003476,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:06:41
+document,DOC_003514,filter,too_short,chars=414 < 500,2026-12-25T19:06:41
+document,DOC_003528,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:42
+document,DOC_003540,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:06:42
+document,DOC_003547,filter,too_short,chars=408 < 500,2026-12-25T19:06:42
+document,DOC_003566,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:42
+document,DOC_003582,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:43
+document,DOC_003589,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:43
+document,DOC_003635,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:43
+document,DOC_003657,filter,out_of_domain,kapsam dışı etiket: computer-vision,2026-12-25T19:06:44
+document,DOC_003664,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:44
+document,DOC_003666,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:44
+document,DOC_003673,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:44
+document,DOC_003680,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:44
+document,DOC_003700,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: RP),2026-12-25T19:06:44
+document,DOC_003704,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:45
+document,DOC_003710,filter,out_of_domain,kapsam dışı etiket: signal-processing,2026-12-25T19:06:45
+document,DOC_003715,filter,out_of_domain,kapsam dışı etiket: computer-vision,2026-12-25T19:06:45
+document,DOC_003719,filter,out_of_domain,domain_score=2.43 < 2.5,2026-12-25T19:06:45
+document,DOC_003720,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:45
+document,DOC_003730,filter,out_of_domain,domain_score=2.31 < 2.5,2026-12-25T19:06:45
+document,DOC_003739,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:45
+document,DOC_003749,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:06:45
+document,DOC_003750,filter,too_short,chars=383 < 500,2026-12-25T19:06:45
+document,DOC_003751,filter,out_of_domain,"kapsam dışı etiket: data-mining, natural-language-processing",2026-12-25T19:06:45
+document,DOC_003771,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:06:46
+document,DOC_003775,filter,wrong_language,language=af,2026-12-25T19:06:46
+document,DOC_003776,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:46
+document,DOC_003791,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:06:46
+document,DOC_003817,filter,out_of_domain,"kapsam dışı etiket: computer-vision, graphics, image-processing",2026-12-25T19:06:46
+document,DOC_003824,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:06:46
+document,DOC_003825,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:46
+document,DOC_003831,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:46
+document,DOC_003846,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:47
+document,DOC_003851,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:47
+document,DOC_003852,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:47
+document,DOC_003856,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:47
+document,DOC_003860,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:47
+document,DOC_003867,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:47
+document,DOC_003869,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:47
+document,DOC_003888,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:47
+document,DOC_003889,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:47
+document,DOC_003901,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:48
+document,DOC_003902,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:48
+document,DOC_003908,filter,too_short,chars=483 < 500,2026-12-25T19:06:48
+document,DOC_003938,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:48
+document,DOC_003943,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:06:48
+document,DOC_003965,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:48
+document,DOC_003966,filter,out_of_domain,domain_score=2.38 < 2.5,2026-12-25T19:06:48
+document,DOC_003981,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:49
+document,DOC_003988,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:49
+document,DOC_003994,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:06:49
+document,DOC_004005,filter,out_of_domain,"kapsam dışı etiket: computer-vision, image-processing",2026-12-25T19:06:49
+document,DOC_004007,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: P=NP),2026-12-25T19:06:49
+document,DOC_004026,filter,out_of_domain,"kapsam dışı etiket: computer-vision, graphics",2026-12-25T19:06:49
+document,DOC_004027,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:06:49
+document,DOC_004042,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:50
+document,DOC_004065,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:06:50
+document,DOC_004066,filter,out_of_domain,"kapsam dışı etiket: computer-vision, image-processing",2026-12-25T19:06:50
+document,DOC_004067,filter,too_short,chars=267 < 500,2026-12-25T19:06:50
+document,DOC_004100,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:51
+document,DOC_004107,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:51
+document,DOC_004118,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:51
+document,DOC_004135,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:51
+document,DOC_004142,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:51
+document,DOC_004168,filter,too_short,chars=459 < 500,2026-12-25T19:06:51
+document,DOC_004180,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:52
+document,DOC_004184,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:06:52
+document,DOC_004190,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:06:52
+document,DOC_004203,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:52
+document,DOC_004204,filter,too_short,chars=441 < 500,2026-12-25T19:06:52
+document,DOC_004205,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:06:52
+document,DOC_004217,filter,out_of_domain,domain_score=1.39 < 2.5,2026-12-25T19:06:52
+document,DOC_004218,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:52
+document,DOC_004228,filter,too_short,chars=474 < 500,2026-12-25T19:06:52
+document,DOC_004229,filter,out_of_domain,"kapsam dışı etiket: computer-vision, graphics, image-processing",2026-12-25T19:06:52
+document,DOC_004241,filter,out_of_domain,domain_score=1.89 < 2.5,2026-12-25T19:06:53
+document,DOC_004264,filter,out_of_domain,domain_score=2.44 < 2.5,2026-12-25T19:06:53
+document,DOC_004265,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:53
+document,DOC_004274,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:53
+document,DOC_004277,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:53
+document,DOC_004280,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: ZPP),2026-12-25T19:06:53
+document,DOC_004281,filter,out_of_domain,domain_score=1.33 < 2.5,2026-12-25T19:06:53
+document,DOC_004290,filter,out_of_domain,domain_score=1.87 < 2.5,2026-12-25T19:06:53
+document,DOC_004299,filter,out_of_domain,domain_score=1.64 < 2.5,2026-12-25T19:06:54
+document,DOC_004314,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:06:54
+document,DOC_004316,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:06:54
+document,DOC_004321,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:06:54
+document,DOC_004324,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:06:54
+document,DOC_004328,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:06:54
+document,DOC_004355,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:54
+document,DOC_004357,filter,too_short,chars=393 < 500,2026-12-25T19:06:54
+document,DOC_004365,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:54
+document,DOC_004367,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:06:55
+document,DOC_004372,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:55
+document,DOC_004380,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:06:55
+document,DOC_004390,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:55
+document,DOC_004395,filter,too_short,chars=427 < 500,2026-12-25T19:06:55
+document,DOC_004401,filter,too_short,chars=377 < 500,2026-12-25T19:06:55
+document,DOC_004412,filter,too_short,chars=375 < 500,2026-12-25T19:06:55
+document,DOC_004413,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:06:55
+document,DOC_004419,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:06:55
+document,DOC_004428,filter,too_short,chars=471 < 500,2026-12-25T19:06:55
+document,DOC_004437,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:06:56
+document,DOC_004438,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:06:56
+document,DOC_004447,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:06:56
+document,DOC_004461,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:56
+document,DOC_004474,filter,out_of_domain,domain_score=1.6 < 2.5,2026-12-25T19:06:56
+document,DOC_004478,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:06:56
+document,DOC_004486,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:06:56
+document,DOC_004492,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:06:56
+document,DOC_004495,filter,out_of_domain,domain_score=2.19 < 2.5,2026-12-25T19:06:56
+document,DOC_004505,filter,out_of_domain,domain_score=2.29 < 2.5,2026-12-25T19:06:57
+document,DOC_004509,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:06:57
+document,DOC_004513,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: P=NP),2026-12-25T19:06:57
+document,DOC_004517,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:06:57
+document,DOC_004526,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:06:57
+document,DOC_004536,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: DTIME),2026-12-25T19:06:57
+document,DOC_004553,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:06:57
+document,DOC_004570,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:06:58
+document,DOC_004578,filter,out_of_domain,domain_score=1.1 < 2.5,2026-12-25T19:06:58
+document,DOC_004589,filter,out_of_domain,kapsam dışı etiket: oracle-machines,2026-12-25T19:06:58
+document,DOC_004591,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:06:58
+document,DOC_004599,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:06:58
+document,DOC_004633,filter,out_of_domain,"kapsam dışı etiket: evolutionary-computing, genetic-algorithms",2026-12-25T19:06:59
+document,DOC_004637,filter,too_short,chars=450 < 500,2026-12-25T19:06:59
+document,DOC_004650,filter,out_of_domain,kapsam dışı etiket: computer-vision,2026-12-25T19:06:59
+document,DOC_004658,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:06:59
+document,DOC_004676,filter,too_short,chars=481 < 500,2026-12-25T19:06:59
+document,DOC_004692,filter,out_of_domain,domain_score=2.2 < 2.5,2026-12-25T19:07:00
+document,DOC_004701,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:00
+document,DOC_004713,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:07:00
+document,DOC_004726,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:07:00
+document,DOC_004727,filter,out_of_domain,"kapsam dışı etiket: evolutionary-computing, genetic-algorithms",2026-12-25T19:07:00
+document,DOC_004738,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:07:00
+document,DOC_004742,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: polynomial hierarchy),2026-12-25T19:07:00
+document,DOC_004747,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:00
+document,DOC_004790,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:01
+document,DOC_004793,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:01
+document,DOC_004816,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:01
+document,DOC_004844,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:07:02
+document,DOC_004859,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:07:02
+document,DOC_004868,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:02
+document,DOC_004872,filter,out_of_domain,kapsam dışı etiket: computer-vision,2026-12-25T19:07:02
+document,DOC_004900,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:03
+document,DOC_004902,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:03
+document,DOC_004908,filter,too_short,chars=424 < 500,2026-12-25T19:07:03
+document,DOC_004916,filter,too_short,chars=445 < 500,2026-12-25T19:07:03
+document,DOC_004919,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:03
+document,DOC_004923,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:07:03
+document,DOC_004976,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:04
+document,DOC_004996,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:04
+document,DOC_005000,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:07:04
+document,DOC_005024,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:04
+document,DOC_005046,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:05
+document,DOC_005050,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:05
+document,DOC_005076,filter,out_of_domain,"kapsam dışı etiket: clustering, data-mining",2026-12-25T19:07:05
+document,DOC_005084,filter,too_short,chars=484 < 500,2026-12-25T19:07:05
+document,DOC_005086,filter,too_short,chars=427 < 500,2026-12-25T19:07:05
+document,DOC_005096,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:07:05
+document,DOC_005102,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:07:05
+document,DOC_005126,filter,too_short,chars=241 < 500,2026-12-25T19:07:06
+document,DOC_005140,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:06
+document,DOC_005142,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:06
+document,DOC_005146,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:06
+document,DOC_005162,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:06
+document,DOC_005179,filter,out_of_domain,kapsam dışı etiket: cellular-automata,2026-12-25T19:07:07
+document,DOC_005193,filter,out_of_domain,domain_score=2.01 < 2.5,2026-12-25T19:07:07
+document,DOC_005200,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:07:07
+document,DOC_005208,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:07
+document,DOC_005210,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:07:07
+document,DOC_005218,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:07
+document,DOC_005222,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:07
+document,DOC_005227,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:07
+document,DOC_005229,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:07
+document,DOC_005240,filter,too_short,chars=381 < 500,2026-12-25T19:07:08
+document,DOC_005244,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:08
+document,DOC_005295,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: P vs. NP),2026-12-25T19:07:08
+document,DOC_005328,filter,too_short,chars=499 < 500,2026-12-25T19:07:09
+document,DOC_005337,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:09
+document,DOC_005364,filter,too_short,chars=463 < 500,2026-12-25T19:07:09
+document,DOC_005378,filter,too_short,chars=301 < 500,2026-12-25T19:07:10
+document,DOC_005385,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:10
+document,DOC_005393,filter,out_of_domain,domain_score=2.42 < 2.5,2026-12-25T19:07:10
+document,DOC_005394,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:10
+document,DOC_005396,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:07:10
+document,DOC_005397,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:10
+document,DOC_005403,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:10
+document,DOC_005407,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:10
+document,DOC_005413,filter,too_short,chars=471 < 500,2026-12-25T19:07:10
+document,DOC_005419,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:10
+document,DOC_005426,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:07:10
+document,DOC_005434,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:07:11
+document,DOC_005435,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:11
+document,DOC_005447,filter,too_short,chars=332 < 500,2026-12-25T19:07:11
+document,DOC_005458,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:11
+document,DOC_005464,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:11
+document,DOC_005475,filter,out_of_domain,domain_score=2.25 < 2.5,2026-12-25T19:07:11
+document,DOC_005476,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:11
+document,DOC_005477,filter,too_short,chars=327 < 500,2026-12-25T19:07:11
+document,DOC_005486,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:11
+document,DOC_005494,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:07:11
+document,DOC_005513,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:12
+document,DOC_005522,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:12
+document,DOC_005549,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:07:12
+document,DOC_005563,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:12
+document,DOC_005592,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:13
+document,DOC_005598,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:13
+document,DOC_005611,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:13
+document,DOC_005631,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:13
+document,DOC_005644,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:14
+document,DOC_005651,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:14
+document,DOC_005661,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:14
+document,DOC_005663,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:07:14
+document,DOC_005675,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:14
+document,DOC_005676,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: #P),2026-12-25T19:07:14
+document,DOC_005691,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:14
+document,DOC_005709,filter,too_short,chars=445 < 500,2026-12-25T19:07:15
+document,DOC_005719,filter,out_of_domain,domain_score=1.98 < 2.5,2026-12-25T19:07:15
+document,DOC_005725,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:15
+document,DOC_005732,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:07:15
+document,DOC_005749,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:15
+document,DOC_005754,filter,out_of_domain,domain_score=1.76 < 2.5,2026-12-25T19:07:15
+document,DOC_005768,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:15
+document,DOC_005781,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:16
+document,DOC_005798,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:16
+document,DOC_005819,filter,out_of_domain,domain_score=0.81 < 2.5,2026-12-25T19:07:16
+document,DOC_005827,filter,too_short,chars=458 < 500,2026-12-25T19:07:16
+document,DOC_005836,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:07:16
+document,DOC_005842,filter,out_of_domain,domain_score=2.11 < 2.5,2026-12-25T19:07:16
+document,DOC_005846,filter,out_of_domain,domain_score=1.77 < 2.5,2026-12-25T19:07:16
+document,DOC_005847,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:07:16
+document,DOC_005848,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: DSPACE),2026-12-25T19:07:16
+document,DOC_005858,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:17
+document,DOC_005874,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:07:17
+document,DOC_005880,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:17
+document,DOC_005900,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:17
+document,DOC_005906,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:17
+document,DOC_005912,filter,out_of_domain,kapsam dışı etiket: interactive-proof-systems,2026-12-25T19:07:17
+document,DOC_005922,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:18
+document,DOC_005937,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:18
+document,DOC_005968,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:18
+document,DOC_005974,filter,out_of_domain,"kapsam dışı etiket: interactive-proof-systems, proof-of-work",2026-12-25T19:07:18
+document,DOC_005996,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:07:19
+document,DOC_006009,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:19
+document,DOC_006015,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:19
+document,DOC_006020,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:07:19
+document,DOC_006035,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:19
+document,DOC_006065,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:07:20
+document,DOC_006068,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:07:20
+document,DOC_006075,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:07:20
+document,DOC_006078,filter,out_of_domain,domain_score=2.03 < 2.5,2026-12-25T19:07:20
+document,DOC_006081,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:07:20
+document,DOC_006083,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:20
+document,DOC_006084,filter,too_short,chars=354 < 500,2026-12-25T19:07:20
+document,DOC_006090,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:07:20
+document,DOC_006099,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:07:20
+document,DOC_006106,filter,out_of_domain,domain_score=1.89 < 2.5,2026-12-25T19:07:20
+document,DOC_006117,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:07:20
+document,DOC_006125,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:21
+document,DOC_006135,filter,too_short,chars=307 < 500,2026-12-25T19:07:21
+document,DOC_006141,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:07:21
+document,DOC_006142,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:07:21
+document,DOC_006152,filter,out_of_domain,kapsam dışı etiket: cellular-automata,2026-12-25T19:07:21
+document,DOC_006159,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:07:21
+document,DOC_006174,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:21
+document,DOC_006177,filter,out_of_domain,domain_score=2.38 < 2.5,2026-12-25T19:07:21
+document,DOC_006182,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:22
+document,DOC_006194,filter,too_short,chars=326 < 500,2026-12-25T19:07:22
+document,DOC_006204,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:22
+document,DOC_006223,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:22
+document,DOC_006232,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:07:22
+document,DOC_006234,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: P vs NP),2026-12-25T19:07:22
+document,DOC_006248,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:22
+document,DOC_006269,filter,out_of_domain,domain_score=1.17 < 2.5,2026-12-25T19:07:23
+document,DOC_006278,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:23
+document,DOC_006289,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:23
+document,DOC_006292,filter,too_short,chars=483 < 500,2026-12-25T19:07:23
+document,DOC_006301,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:23
+document,DOC_006309,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:23
+document,DOC_006314,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:07:23
+document,DOC_006320,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:23
+document,DOC_006339,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:24
+document,DOC_006347,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:07:24
+document,DOC_006373,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:24
+document,DOC_006393,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:24
+document,DOC_006401,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:07:24
+document,DOC_006416,filter,out_of_domain,kapsam dışı etiket: oracle-machines,2026-12-25T19:07:25
+document,DOC_006426,filter,too_short,chars=436 < 500,2026-12-25T19:07:25
+document,DOC_006456,filter,too_short,chars=393 < 500,2026-12-25T19:07:25
+document,DOC_006476,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:26
+document,DOC_006484,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:07:26
+document,DOC_006492,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:07:26
+document,DOC_006495,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:26
+document,DOC_006498,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:26
+document,DOC_006500,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:26
+document,DOC_006527,filter,too_short,chars=402 < 500,2026-12-25T19:07:26
+document,DOC_006546,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:26
+document,DOC_006548,filter,too_short,chars=450 < 500,2026-12-25T19:07:26
+document,DOC_006552,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:27
+document,DOC_006592,filter,out_of_domain,domain_score=1.29 < 2.5,2026-12-25T19:07:27
+document,DOC_006608,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:27
+document,DOC_006619,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:27
+document,DOC_006636,filter,too_short,chars=456 < 500,2026-12-25T19:07:28
+document,DOC_006642,filter,too_short,chars=457 < 500,2026-12-25T19:07:28
+document,DOC_006644,filter,too_short,chars=486 < 500,2026-12-25T19:07:28
+document,DOC_006648,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:28
+document,DOC_006650,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:28
+document,DOC_006656,filter,too_short,chars=428 < 500,2026-12-25T19:07:28
+document,DOC_006702,filter,too_short,chars=404 < 500,2026-12-25T19:07:29
+document,DOC_006726,filter,too_short,chars=470 < 500,2026-12-25T19:07:29
+document,DOC_006728,filter,too_short,chars=461 < 500,2026-12-25T19:07:29
+document,DOC_006732,filter,too_short,chars=432 < 500,2026-12-25T19:07:29
+document,DOC_006738,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:29
+document,DOC_006749,filter,too_short,chars=411 < 500,2026-12-25T19:07:29
+document,DOC_006752,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:29
+document,DOC_006779,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:30
+document,DOC_006780,filter,too_short,chars=363 < 500,2026-12-25T19:07:30
+document,DOC_006785,filter,out_of_domain,"kapsam dışı etiket: computer-vision, image-processing",2026-12-25T19:07:30
+document,DOC_006794,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:30
+document,DOC_006795,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:30
+document,DOC_006801,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:30
+document,DOC_006837,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:30
+document,DOC_006849,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:07:31
+document,DOC_006874,filter,too_short,chars=435 < 500,2026-12-25T19:07:31
+document,DOC_006877,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:31
+document,DOC_006878,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:07:31
+document,DOC_006881,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:07:31
+document,DOC_006884,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:31
+document,DOC_006888,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:31
+document,DOC_006911,filter,too_short,chars=478 < 500,2026-12-25T19:07:32
+document,DOC_006913,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:07:32
+document,DOC_006933,filter,out_of_domain,kapsam dışı etiket: signal-processing,2026-12-25T19:07:32
+document,DOC_006941,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:32
+document,DOC_006943,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:32
+document,DOC_006952,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:32
+document,DOC_006954,filter,out_of_domain,domain_score=2.13 < 2.5,2026-12-25T19:07:32
+document,DOC_006982,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:32
+document,DOC_007001,filter,too_short,chars=298 < 500,2026-12-25T19:07:33
+document,DOC_007007,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:33
+document,DOC_007018,filter,too_short,chars=383 < 500,2026-12-25T19:07:33
+document,DOC_007023,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:07:33
+document,DOC_007030,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:33
+document,DOC_007031,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:33
+document,DOC_007037,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:07:33
+document,DOC_007040,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:33
+document,DOC_007051,filter,too_short,chars=428 < 500,2026-12-25T19:07:33
+document,DOC_007065,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:34
+document,DOC_007080,filter,too_short,chars=469 < 500,2026-12-25T19:07:34
+document,DOC_007110,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:34
+document,DOC_007113,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:07:34
+document,DOC_007120,filter,out_of_domain,domain_score=1.94 < 2.5,2026-12-25T19:07:34
+document,DOC_007128,filter,too_short,chars=453 < 500,2026-12-25T19:07:35
+document,DOC_007141,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:35
+document,DOC_007146,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:35
+document,DOC_007214,filter,too_short,chars=368 < 500,2026-12-25T19:07:36
+document,DOC_007239,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:07:37
+document,DOC_007240,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:07:37
+document,DOC_007248,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: DTIME),2026-12-25T19:07:37
+document,DOC_007254,filter,too_short,chars=384 < 500,2026-12-25T19:07:37
+document,DOC_007260,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:07:37
+document,DOC_007261,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:37
+document,DOC_007278,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:37
+document,DOC_007280,filter,out_of_domain,"kapsam dışı etiket: computer-vision, image-processing",2026-12-25T19:07:37
+document,DOC_007305,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:38
+document,DOC_007307,filter,too_short,chars=446 < 500,2026-12-25T19:07:38
+document,DOC_007330,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:38
+document,DOC_007341,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:07:38
+document,DOC_007349,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:07:38
+document,DOC_007353,filter,too_short,chars=301 < 500,2026-12-25T19:07:38
+document,DOC_007358,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:07:38
+document,DOC_007376,filter,too_short,chars=457 < 500,2026-12-25T19:07:38
+document,DOC_007381,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:39
+document,DOC_007403,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:39
+document,DOC_007437,filter,out_of_domain,domain_score=1.81 < 2.5,2026-12-25T19:07:39
+document,DOC_007440,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:07:39
+document,DOC_007454,filter,too_short,chars=389 < 500,2026-12-25T19:07:40
+document,DOC_007463,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:40
+document,DOC_007482,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:40
+document,DOC_007484,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:07:40
+document,DOC_007486,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:40
+document,DOC_007489,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:40
+document,DOC_007508,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:07:40
+document,DOC_007510,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:40
+document,DOC_007542,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: DSPACE),2026-12-25T19:07:41
+document,DOC_007578,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:41
+document,DOC_007581,filter,out_of_domain,kapsam dışı etiket: computer-vision,2026-12-25T19:07:41
+document,DOC_007583,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:41
+document,DOC_007614,filter,out_of_domain,kapsam dışı etiket: one-way-functions,2026-12-25T19:07:42
+document,DOC_007626,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NEXP),2026-12-25T19:07:42
+document,DOC_007663,filter,too_short,chars=411 < 500,2026-12-25T19:07:43
+document,DOC_007664,filter,too_short,chars=353 < 500,2026-12-25T19:07:43
+document,DOC_007697,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:43
+document,DOC_007711,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:07:43
+document,DOC_007713,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:43
+document,DOC_007725,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:43
+document,DOC_007729,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:44
+document,DOC_007731,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:44
+document,DOC_007740,filter,too_short,chars=482 < 500,2026-12-25T19:07:44
+document,DOC_007741,filter,too_short,chars=471 < 500,2026-12-25T19:07:44
+document,DOC_007758,filter,out_of_domain,domain_score=2.08 < 2.5,2026-12-25T19:07:44
+document,DOC_007783,filter,too_short,chars=315 < 500,2026-12-25T19:07:44
+document,DOC_007795,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:07:45
+document,DOC_007799,filter,too_short,chars=498 < 500,2026-12-25T19:07:45
+document,DOC_007808,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:45
+document,DOC_007817,filter,out_of_domain,domain_score=2.48 < 2.5,2026-12-25T19:07:45
+document,DOC_007847,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:45
+document,DOC_007889,filter,out_of_domain,domain_score=2.45 < 2.5,2026-12-25T19:07:46
+document,DOC_007969,filter,out_of_domain,domain_score=1.94 < 2.5,2026-12-25T19:07:47
+document,DOC_007979,filter,too_short,chars=403 < 500,2026-12-25T19:07:47
+document,DOC_007987,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:47
+document,DOC_008001,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:48
+document,DOC_008007,filter,too_short,chars=464 < 500,2026-12-25T19:07:48
+document,DOC_008038,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:48
+document,DOC_008042,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:48
+document,DOC_008056,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:48
+document,DOC_008076,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:07:49
+document,DOC_008079,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: P\neq NP),2026-12-25T19:07:49
+document,DOC_008097,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:49
+document,DOC_008099,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:49
+document,DOC_008106,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:49
+document,DOC_008132,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:50
+document,DOC_008141,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:50
+document,DOC_008143,filter,too_short,chars=349 < 500,2026-12-25T19:07:50
+document,DOC_008168,filter,too_short,chars=332 < 500,2026-12-25T19:07:50
+document,DOC_008169,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:50
+document,DOC_008225,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:51
+document,DOC_008235,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:07:51
+document,DOC_008238,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:07:51
+document,DOC_008305,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:07:52
+document,DOC_008341,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:07:53
+document,DOC_008348,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:53
+document,DOC_008378,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:07:54
+document,DOC_008393,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:54
+document,DOC_008399,filter,out_of_domain,kapsam dışı etiket: computer-vision,2026-12-25T19:07:54
+document,DOC_008409,filter,out_of_domain,domain_score=2.24 < 2.5,2026-12-25T19:07:54
+document,DOC_008412,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:07:54
+document,DOC_008421,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:07:54
+document,DOC_008425,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:07:54
+document,DOC_008426,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:07:54
+document,DOC_008442,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:55
+document,DOC_008443,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:55
+document,DOC_008448,filter,out_of_domain,domain_score=2.22 < 2.5,2026-12-25T19:07:55
+document,DOC_008452,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:55
+document,DOC_008463,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:07:55
+document,DOC_008476,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:07:55
+document,DOC_008478,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:55
+document,DOC_008484,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: ZPP),2026-12-25T19:07:55
+document,DOC_008494,filter,out_of_domain,domain_score=1.71 < 2.5,2026-12-25T19:07:55
+document,DOC_008524,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:07:56
+document,DOC_008537,filter,out_of_domain,domain_score=1.85 < 2.5,2026-12-25T19:07:56
+document,DOC_008547,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:56
+document,DOC_008551,filter,too_short,chars=297 < 500,2026-12-25T19:07:56
+document,DOC_008577,filter,out_of_domain,domain_score=0.6 < 2.5,2026-12-25T19:07:57
+document,DOC_008584,filter,wrong_language,language=ca,2026-12-25T19:07:57
+document,DOC_008592,filter,out_of_domain,domain_score=2.01 < 2.5,2026-12-25T19:07:57
+document,DOC_008598,filter,too_short,chars=495 < 500,2026-12-25T19:07:57
+document,DOC_008600,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:57
+document,DOC_008604,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:57
+document,DOC_008610,filter,too_short,chars=277 < 500,2026-12-25T19:07:57
+document,DOC_008627,filter,too_short,chars=284 < 500,2026-12-25T19:07:57
+document,DOC_008632,filter,too_short,chars=438 < 500,2026-12-25T19:07:57
+document,DOC_008644,filter,too_short,chars=479 < 500,2026-12-25T19:07:58
+document,DOC_008652,filter,out_of_domain,domain_score=1.73 < 2.5,2026-12-25T19:07:58
+document,DOC_008665,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:07:58
+document,DOC_008669,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:58
+document,DOC_008677,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:07:58
+document,DOC_008678,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:07:58
+document,DOC_008682,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:07:58
+document,DOC_008696,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:58
+document,DOC_008711,filter,out_of_domain,kapsam dışı etiket: simulated-annealing,2026-12-25T19:07:59
+document,DOC_008717,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:07:59
+document,DOC_008721,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:07:59
+document,DOC_008726,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:07:59
+document,DOC_008728,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:59
+document,DOC_008744,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:07:59
+document,DOC_008756,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:07:59
+document,DOC_008776,filter,too_short,chars=391 < 500,2026-12-25T19:08:00
+document,DOC_008789,filter,too_short,chars=483 < 500,2026-12-25T19:08:00
+document,DOC_008815,filter,out_of_domain,kapsam dışı etiket: cellular-automata,2026-12-25T19:08:00
+document,DOC_008827,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:01
+document,DOC_008828,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:01
+document,DOC_008839,filter,too_short,chars=489 < 500,2026-12-25T19:08:01
+document,DOC_008843,filter,too_short,chars=426 < 500,2026-12-25T19:08:01
+document,DOC_008861,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:08:01
+document,DOC_008874,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:01
+document,DOC_008884,filter,out_of_domain,domain_score=1.97 < 2.5,2026-12-25T19:08:01
+document,DOC_008890,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:01
+document,DOC_008894,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:01
+document,DOC_008897,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:01
+document,DOC_008904,filter,too_short,chars=385 < 500,2026-12-25T19:08:02
+document,DOC_008941,filter,out_of_domain,kapsam dışı etiket: oracle-machines,2026-12-25T19:08:02
+document,DOC_008950,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:02
+document,DOC_008951,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:02
+document,DOC_008984,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:08:03
+document,DOC_009011,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:03
+document,DOC_009042,filter,out_of_domain,domain_score=1.6 < 2.5,2026-12-25T19:08:03
+document,DOC_009043,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:03
+document,DOC_009047,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:08:03
+document,DOC_009050,filter,out_of_domain,kapsam dışı etiket: cellular-automata,2026-12-25T19:08:04
+document,DOC_009084,filter,out_of_domain,domain_score=2.05 < 2.5,2026-12-25T19:08:04
+document,DOC_009086,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:04
+document,DOC_009089,filter,too_short,chars=338 < 500,2026-12-25T19:08:04
+document,DOC_009102,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:08:04
+document,DOC_009117,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:04
+document,DOC_009128,filter,out_of_domain,kapsam dışı etiket: one-way-functions,2026-12-25T19:08:05
+document,DOC_009143,filter,too_short,chars=445 < 500,2026-12-25T19:08:05
+document,DOC_009148,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:05
+document,DOC_009153,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:05
+document,DOC_009161,filter,too_short,chars=486 < 500,2026-12-25T19:08:05
+document,DOC_009162,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:05
+document,DOC_009179,filter,too_short,chars=477 < 500,2026-12-25T19:08:05
+document,DOC_009193,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:05
+document,DOC_009206,filter,out_of_domain,domain_score=1.71 < 2.5,2026-12-25T19:08:06
+document,DOC_009207,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:06
+document,DOC_009230,filter,too_short,chars=350 < 500,2026-12-25T19:08:06
+document,DOC_009232,filter,too_short,chars=480 < 500,2026-12-25T19:08:06
+document,DOC_009239,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:06
+document,DOC_009242,filter,too_short,chars=338 < 500,2026-12-25T19:08:06
+document,DOC_009256,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:06
+document,DOC_009281,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:07
+document,DOC_009286,filter,too_short,chars=407 < 500,2026-12-25T19:08:07
+document,DOC_009288,filter,too_short,chars=484 < 500,2026-12-25T19:08:07
+document,DOC_009295,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:08:07
+document,DOC_009316,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:07
+document,DOC_009329,filter,too_short,chars=496 < 500,2026-12-25T19:08:07
+document,DOC_009339,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:07
+document,DOC_009341,filter,too_short,chars=412 < 500,2026-12-25T19:08:07
+document,DOC_009344,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:07
+document,DOC_009348,filter,out_of_domain,kapsam dışı etiket: proof-of-work,2026-12-25T19:08:08
+document,DOC_009355,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:08:08
+document,DOC_009356,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:08:08
+document,DOC_009365,filter,out_of_domain,domain_score=2.06 < 2.5,2026-12-25T19:08:08
+document,DOC_009373,filter,too_short,chars=440 < 500,2026-12-25T19:08:08
+document,DOC_009380,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:08
+document,DOC_009391,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:08
+document,DOC_009418,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:08
+document,DOC_009419,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:09
+document,DOC_009421,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:09
+document,DOC_009423,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:09
+document,DOC_009424,filter,out_of_domain,domain_score=1.81 < 2.5,2026-12-25T19:08:09
+document,DOC_009435,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:08:09
+document,DOC_009436,filter,out_of_domain,domain_score=2.11 < 2.5,2026-12-25T19:08:09
+document,DOC_009459,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:09
+document,DOC_009470,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:08:09
+document,DOC_009474,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:09
+document,DOC_009492,filter,too_short,chars=498 < 500,2026-12-25T19:08:10
+document,DOC_009523,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:10
+document,DOC_009554,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:11
+document,DOC_009555,filter,too_short,chars=376 < 500,2026-12-25T19:08:11
+document,DOC_009556,filter,too_short,chars=488 < 500,2026-12-25T19:08:11
+document,DOC_009563,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:11
+document,DOC_009572,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:08:11
+document,DOC_009574,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:11
+document,DOC_009583,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:11
+document,DOC_009605,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:11
+document,DOC_009613,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:11
+document,DOC_009620,filter,too_short,chars=469 < 500,2026-12-25T19:08:11
+document,DOC_009674,filter,too_short,chars=380 < 500,2026-12-25T19:08:12
+document,DOC_009698,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:13
+document,DOC_009717,filter,out_of_domain,domain_score=1.35 < 2.5,2026-12-25T19:08:13
+document,DOC_009728,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:13
+document,DOC_009738,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:08:13
+document,DOC_009740,filter,out_of_domain,domain_score=2.48 < 2.5,2026-12-25T19:08:13
+document,DOC_009746,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:08:13
+document,DOC_009771,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:08:14
+document,DOC_009801,filter,out_of_domain,domain_score=1.46 < 2.5,2026-12-25T19:08:14
+document,DOC_009804,filter,too_short,chars=464 < 500,2026-12-25T19:08:14
+document,DOC_009814,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:08:14
+document,DOC_009815,filter,too_short,chars=307 < 500,2026-12-25T19:08:14
+document,DOC_009823,filter,too_short,chars=458 < 500,2026-12-25T19:08:14
+document,DOC_009826,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:14
+document,DOC_009835,filter,too_short,chars=471 < 500,2026-12-25T19:08:15
+document,DOC_009891,filter,out_of_domain,domain_score=1.87 < 2.5,2026-12-25T19:08:15
+document,DOC_009900,filter,too_short,chars=457 < 500,2026-12-25T19:08:15
+document,DOC_009918,filter,out_of_domain,domain_score=1.79 < 2.5,2026-12-25T19:08:16
+document,DOC_009942,filter,too_short,chars=409 < 500,2026-12-25T19:08:16
+document,DOC_009953,filter,too_short,chars=398 < 500,2026-12-25T19:08:16
+document,DOC_009954,filter,too_short,chars=497 < 500,2026-12-25T19:08:16
+document,DOC_009962,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:16
+document,DOC_009968,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:16
+document,DOC_009981,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:17
+document,DOC_009990,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:08:17
+document,DOC_010034,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:17
+document,DOC_010038,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:08:18
+document,DOC_010039,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:18
+document,DOC_010054,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NSPACE),2026-12-25T19:08:18
+document,DOC_010055,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:18
+document,DOC_010093,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:18
+document,DOC_010125,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: ZPP),2026-12-25T19:08:19
+document,DOC_010160,filter,too_short,chars=383 < 500,2026-12-25T19:08:19
+document,DOC_010172,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:19
+document,DOC_010179,filter,too_short,chars=371 < 500,2026-12-25T19:08:20
+document,DOC_010198,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:20
+document,DOC_010199,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:08:20
+document,DOC_010220,filter,too_short,chars=485 < 500,2026-12-25T19:08:20
+document,DOC_010248,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NSPACE),2026-12-25T19:08:21
+document,DOC_010285,filter,too_short,chars=360 < 500,2026-12-25T19:08:21
+document,DOC_010295,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:08:22
+document,DOC_010296,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:08:22
+document,DOC_010302,filter,out_of_domain,domain_score=0.87 < 2.5,2026-12-25T19:08:22
+document,DOC_010311,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:22
+document,DOC_010316,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:22
+document,DOC_010328,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:22
+document,DOC_010334,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:22
+document,DOC_010352,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:22
+document,DOC_010362,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:23
+document,DOC_010379,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:23
+document,DOC_010384,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:23
+document,DOC_010395,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:23
+document,DOC_010407,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:08:23
+document,DOC_010424,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:23
+document,DOC_010431,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:24
+document,DOC_010435,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:24
+document,DOC_010439,filter,too_short,chars=497 < 500,2026-12-25T19:08:24
+document,DOC_010460,filter,out_of_domain,domain_score=2.46 < 2.5,2026-12-25T19:08:24
+document,DOC_010481,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:08:24
+document,DOC_010489,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:24
+document,DOC_010492,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:08:24
+document,DOC_010495,filter,too_short,chars=489 < 500,2026-12-25T19:08:24
+document,DOC_010496,filter,out_of_domain,domain_score=1.2 < 2.5,2026-12-25T19:08:24
+document,DOC_010500,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:08:25
+document,DOC_010509,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:25
+document,DOC_010513,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:08:25
+document,DOC_010522,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:08:25
+document,DOC_010525,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:08:25
+document,DOC_010528,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:08:25
+document,DOC_010541,filter,too_short,chars=449 < 500,2026-12-25T19:08:25
+document,DOC_010542,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:25
+document,DOC_010545,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:25
+document,DOC_010567,filter,too_short,chars=344 < 500,2026-12-25T19:08:25
+document,DOC_010569,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:26
+document,DOC_010583,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:08:26
+document,DOC_010585,filter,too_short,chars=424 < 500,2026-12-25T19:08:26
+document,DOC_010587,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:08:26
+document,DOC_010594,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:26
+document,DOC_010596,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:26
+document,DOC_010599,filter,out_of_domain,kapsam dışı etiket: one-way-functions,2026-12-25T19:08:26
+document,DOC_010635,filter,too_short,chars=436 < 500,2026-12-25T19:08:26
+document,DOC_010638,filter,too_short,chars=352 < 500,2026-12-25T19:08:26
+document,DOC_010655,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:08:27
+document,DOC_010667,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:27
+document,DOC_010680,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:27
+document,DOC_010702,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:08:27
+document,DOC_010733,filter,too_short,chars=324 < 500,2026-12-25T19:08:28
+document,DOC_010735,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:28
+document,DOC_010741,filter,out_of_domain,domain_score=2.32 < 2.5,2026-12-25T19:08:28
+document,DOC_010746,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:28
+document,DOC_010767,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:28
+document,DOC_010794,filter,too_short,chars=330 < 500,2026-12-25T19:08:29
+document,DOC_010798,filter,too_short,chars=449 < 500,2026-12-25T19:08:29
+document,DOC_010807,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:29
+document,DOC_010813,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:29
+document,DOC_010821,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:29
+document,DOC_010833,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:29
+document,DOC_010856,filter,too_short,chars=433 < 500,2026-12-25T19:08:29
+document,DOC_010858,filter,too_short,chars=405 < 500,2026-12-25T19:08:29
+document,DOC_010868,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:08:30
+document,DOC_010873,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:30
+document,DOC_010875,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:08:30
+document,DOC_010879,filter,out_of_domain,kapsam dışı etiket: computer-vision,2026-12-25T19:08:30
+document,DOC_010895,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:30
+document,DOC_010929,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:31
+document,DOC_010934,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:31
+document,DOC_010945,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:31
+document,DOC_010961,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:31
+document,DOC_010973,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:31
+document,DOC_010974,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:31
+document,DOC_011002,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:32
+document,DOC_011011,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:32
+document,DOC_011018,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:32
+document,DOC_011027,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:08:32
+document,DOC_011042,filter,too_short,chars=419 < 500,2026-12-25T19:08:32
+document,DOC_011045,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:32
+document,DOC_011051,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:32
+document,DOC_011054,filter,too_short,chars=461 < 500,2026-12-25T19:08:32
+document,DOC_011057,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:32
+document,DOC_011061,filter,wrong_language,language=af,2026-12-25T19:08:32
+document,DOC_011068,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:32
+document,DOC_011069,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:08:32
+document,DOC_011074,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:32
+document,DOC_011078,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:33
+document,DOC_011101,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:33
+document,DOC_011115,filter,out_of_domain,kapsam dışı etiket: circuits,2026-12-25T19:08:33
+document,DOC_011125,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:33
+document,DOC_011128,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:33
+document,DOC_011132,filter,too_short,chars=479 < 500,2026-12-25T19:08:33
+document,DOC_011134,filter,too_short,chars=460 < 500,2026-12-25T19:08:33
+document,DOC_011148,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:34
+document,DOC_011153,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: RP),2026-12-25T19:08:34
+document,DOC_011160,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:34
+document,DOC_011167,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:34
+document,DOC_011172,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: P = NP),2026-12-25T19:08:34
+document,DOC_011184,filter,out_of_domain,domain_score=2.3 < 2.5,2026-12-25T19:08:34
+document,DOC_011187,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:34
+document,DOC_011201,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:34
+document,DOC_011218,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:34
+document,DOC_011226,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:35
+document,DOC_011230,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NL),2026-12-25T19:08:35
+document,DOC_011236,filter,too_short,chars=427 < 500,2026-12-25T19:08:35
+document,DOC_011244,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:35
+document,DOC_011249,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:08:35
+document,DOC_011251,filter,out_of_domain,domain_score=1.75 < 2.5,2026-12-25T19:08:35
+document,DOC_011273,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:35
+document,DOC_011277,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:35
+document,DOC_011282,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:35
+document,DOC_011283,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:08:35
+document,DOC_011291,filter,too_short,chars=296 < 500,2026-12-25T19:08:36
+document,DOC_011299,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:36
+document,DOC_011302,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:36
+document,DOC_011323,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:36
+document,DOC_011325,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:08:36
+document,DOC_011362,filter,too_short,chars=331 < 500,2026-12-25T19:08:36
+document,DOC_011364,filter,too_short,chars=476 < 500,2026-12-25T19:08:37
+document,DOC_011366,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:37
+document,DOC_011381,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:37
+document,DOC_011383,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NPSPACE),2026-12-25T19:08:37
+document,DOC_011393,filter,wrong_language,language=hu,2026-12-25T19:08:37
+document,DOC_011400,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:37
+document,DOC_011404,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:37
+document,DOC_011408,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:37
+document,DOC_011411,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:08:37
+document,DOC_011416,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:37
+document,DOC_011420,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: DTIME),2026-12-25T19:08:37
+document,DOC_011422,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:37
+document,DOC_011445,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:38
+document,DOC_011458,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:38
+document,DOC_011474,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:38
+document,DOC_011485,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:38
+document,DOC_011506,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:38
+document,DOC_011507,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:38
+document,DOC_011509,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:39
+document,DOC_011514,filter,too_short,chars=473 < 500,2026-12-25T19:08:39
+document,DOC_011517,filter,out_of_domain,kapsam dışı etiket: interactive-proof-systems,2026-12-25T19:08:39
+document,DOC_011534,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:39
+document,DOC_011542,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:39
+document,DOC_011557,filter,too_short,chars=308 < 500,2026-12-25T19:08:39
+document,DOC_011561,filter,too_short,chars=424 < 500,2026-12-25T19:08:39
+document,DOC_011562,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:08:39
+document,DOC_011563,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:08:39
+document,DOC_011569,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:08:39
+document,DOC_011578,filter,out_of_domain,domain_score=2.17 < 2.5,2026-12-25T19:08:40
+document,DOC_011614,filter,too_short,chars=385 < 500,2026-12-25T19:08:40
+document,DOC_011654,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:41
+document,DOC_011679,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:41
+document,DOC_011708,filter,out_of_domain,kapsam dışı etiket: clustering,2026-12-25T19:08:41
+document,DOC_011718,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:41
+document,DOC_011739,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:42
+document,DOC_011751,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:08:42
+document,DOC_011755,filter,too_short,chars=408 < 500,2026-12-25T19:08:42
+document,DOC_011761,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:08:42
+document,DOC_011767,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:08:42
+document,DOC_011780,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:42
+document,DOC_011800,filter,too_short,chars=432 < 500,2026-12-25T19:08:43
+document,DOC_011808,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:08:43
+document,DOC_011815,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:43
+document,DOC_011829,filter,too_short,chars=329 < 500,2026-12-25T19:08:43
+document,DOC_011849,filter,out_of_domain,domain_score=2.28 < 2.5,2026-12-25T19:08:43
+document,DOC_011872,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:44
+document,DOC_011874,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:44
+document,DOC_011876,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:44
+document,DOC_011892,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:44
+document,DOC_011896,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:08:44
+document,DOC_011902,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:44
+document,DOC_011907,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:44
+document,DOC_011917,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: P=NP),2026-12-25T19:08:44
+document,DOC_011925,filter,out_of_domain,domain_score=2.47 < 2.5,2026-12-25T19:08:44
+document,DOC_011927,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:08:45
+document,DOC_011948,filter,out_of_domain,domain_score=1.93 < 2.5,2026-12-25T19:08:45
+document,DOC_011974,filter,too_short,chars=407 < 500,2026-12-25T19:08:45
+document,DOC_011983,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:45
+document,DOC_011989,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:08:45
+document,DOC_011997,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:46
+document,DOC_012004,filter,out_of_domain,kapsam dışı etiket: genetic-algorithms,2026-12-25T19:08:46
+document,DOC_012006,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:46
+document,DOC_012039,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:08:46
+document,DOC_012049,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:46
+document,DOC_012070,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:47
+document,DOC_012082,filter,too_short,chars=334 < 500,2026-12-25T19:08:47
+document,DOC_012105,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:08:47
+document,DOC_012133,filter,too_short,chars=432 < 500,2026-12-25T19:08:48
+document,DOC_012137,filter,out_of_domain,domain_score=2.21 < 2.5,2026-12-25T19:08:48
+document,DOC_012146,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:48
+document,DOC_012149,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:08:48
+document,DOC_012157,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:48
+document,DOC_012165,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:48
+document,DOC_012171,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:48
+document,DOC_012176,filter,out_of_domain,domain_score=2.19 < 2.5,2026-12-25T19:08:48
+document,DOC_012187,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:48
+document,DOC_012188,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:48
+document,DOC_012198,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:49
+document,DOC_012200,filter,too_short,chars=370 < 500,2026-12-25T19:08:49
+document,DOC_012205,filter,too_short,chars=385 < 500,2026-12-25T19:08:49
+document,DOC_012242,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:49
+document,DOC_012246,filter,out_of_domain,kapsam dışı etiket: natural-language-processing,2026-12-25T19:08:49
+document,DOC_012249,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:49
+document,DOC_012253,filter,out_of_domain,kapsam dışı etiket: boolean-complexity,2026-12-25T19:08:49
+document,DOC_012289,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:50
+document,DOC_012296,filter,too_short,chars=473 < 500,2026-12-25T19:08:50
+document,DOC_012298,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-hard),2026-12-25T19:08:50
+document,DOC_012305,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:50
+document,DOC_012309,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:50
+document,DOC_012316,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:08:50
+document,DOC_012317,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:50
+document,DOC_012320,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:50
+document,DOC_012329,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:51
+document,DOC_012339,filter,out_of_domain,kapsam dışı etiket: simulated-annealing,2026-12-25T19:08:51
+document,DOC_012362,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:08:51
+document,DOC_012374,filter,out_of_domain,kapsam dışı etiket: graphics,2026-12-25T19:08:51
+document,DOC_012375,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:08:51
+document,DOC_012382,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:51
+document,DOC_012395,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:52
+document,DOC_012447,filter,out_of_domain,domain_score=2.28 < 2.5,2026-12-25T19:08:52
+document,DOC_012464,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:53
+document,DOC_012470,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:53
+document,DOC_012472,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:53
+document,DOC_012476,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:53
+document,DOC_012485,filter,out_of_domain,kapsam dışı etiket: database-theory,2026-12-25T19:08:53
+document,DOC_012513,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:53
+document,DOC_012519,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:08:54
+document,DOC_012527,filter,out_of_domain,domain_score=1.35 < 2.5,2026-12-25T19:08:54
+document,DOC_012528,filter,too_short,chars=416 < 500,2026-12-25T19:08:54
+document,DOC_012535,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:54
+document,DOC_012538,filter,too_short,chars=464 < 500,2026-12-25T19:08:54
+document,DOC_012540,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:54
+document,DOC_012547,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:08:54
+document,DOC_012560,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: complexity class),2026-12-25T19:08:54
+document,DOC_012584,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:54
+document,DOC_012591,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:08:55
+document,DOC_012592,filter,too_short,chars=418 < 500,2026-12-25T19:08:55
+document,DOC_012599,filter,too_short,chars=312 < 500,2026-12-25T19:08:55
+document,DOC_012611,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: Turing machine),2026-12-25T19:08:55
+document,DOC_012616,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:08:55
+document,DOC_012618,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:08:55
+document,DOC_012620,filter,out_of_domain,domain_score=2.15 < 2.5,2026-12-25T19:08:55
+document,DOC_012640,filter,too_short,chars=465 < 500,2026-12-25T19:08:55
+document,DOC_012642,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:08:55
+document,DOC_012645,filter,too_short,chars=473 < 500,2026-12-25T19:08:55
+document,DOC_012651,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: coNP),2026-12-25T19:08:55
+document,DOC_012658,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:56
+document,DOC_012659,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:08:56
+document,DOC_012665,filter,out_of_domain,kapsam dışı etiket: data-mining,2026-12-25T19:08:56
+document,DOC_012667,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:56
+document,DOC_012669,filter,too_short,chars=424 < 500,2026-12-25T19:08:56
+document,DOC_012672,filter,out_of_domain,domain_score=1.63 < 2.5,2026-12-25T19:08:56
+document,DOC_012682,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:08:56
+document,DOC_012698,filter,too_short,chars=476 < 500,2026-12-25T19:08:56
+document,DOC_012708,filter,out_of_domain,kapsam dışı etiket: cellular-automata,2026-12-25T19:08:56
+document,DOC_012722,filter,too_short,chars=248 < 500,2026-12-25T19:08:56
+document,DOC_012730,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:57
+document,DOC_012742,filter,too_short,chars=407 < 500,2026-12-25T19:08:57
+document,DOC_012767,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:57
+document,DOC_012772,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:57
+document,DOC_012789,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: co-NP),2026-12-25T19:08:58
+document,DOC_012790,filter,out_of_domain,"kapsam dışı etiket: boolean-complexity, circuits",2026-12-25T19:08:58
+document,DOC_012795,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:08:58
+document,DOC_012813,filter,out_of_domain,domain_score=1.81 < 2.5,2026-12-25T19:08:58
+document,DOC_012823,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:08:58
+document,DOC_012833,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:08:58
+document,DOC_012853,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: PSPACE),2026-12-25T19:08:58
+document,DOC_012882,filter,too_short,chars=492 < 500,2026-12-25T19:08:59
+document,DOC_012903,filter,too_short,chars=491 < 500,2026-12-25T19:08:59
+document,DOC_012913,filter,out_of_domain,kapsam dışı etiket: parameterized-complexity,2026-12-25T19:08:59
+document,DOC_012924,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:00
+document,DOC_012950,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:00
+document,DOC_012953,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:00
+document,DOC_012955,filter,out_of_domain,kapsam dışı etiket: interactive-proof-systems,2026-12-25T19:09:00
+document,DOC_012958,filter,too_short,chars=321 < 500,2026-12-25T19:09:00
+document,DOC_012960,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:00
+document,DOC_012972,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:00
+document,DOC_012977,filter,out_of_domain,kapsam dışı etiket: interactive-proof-systems,2026-12-25T19:09:00
+document,DOC_012982,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:09:00
+document,DOC_012994,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:01
+document,DOC_012998,filter,too_much_noise,noise_ratio=0.3202 > 0.15,2026-12-25T19:09:01
+document,DOC_013019,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: BPP),2026-12-25T19:09:01
+document,DOC_013047,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: \mathsf{),2026-12-25T19:09:01
+document,DOC_013048,filter,out_of_domain,kapsam dışı etiket: p-vs-np,2026-12-25T19:09:01
+document,DOC_013062,filter,too_short,chars=495 < 500,2026-12-25T19:09:02
+document,DOC_013063,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:02
+document,DOC_013066,filter,out_of_domain,kapsam dışı etiket: image-processing,2026-12-25T19:09:02
+document,DOC_013069,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:02
+document,DOC_013072,filter,out_of_domain,domain_score=2.43 < 2.5,2026-12-25T19:09:02
+document,DOC_013075,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:02
+document,DOC_013087,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:02
+document,DOC_013131,filter,out_of_domain,domain_score=1.28 < 2.5,2026-12-25T19:09:02
+document,DOC_013137,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP-complete),2026-12-25T19:09:03
+document,DOC_013143,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: NP),2026-12-25T19:09:03
+document,DOC_013158,filter,out_of_domain,domain_score=1.96 < 2.5,2026-12-25T19:09:03
+document,DOC_013163,filter,out_of_domain,karmaşıklık sınıfı sorusu (complexity-theory etiketi; soruda: DSPACE),2026-12-25T19:09:03
+document,DOC_013200,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:04
+document,DOC_013236,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:04
+document,DOC_013265,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:05
+document,DOC_013488,filter,out_of_domain,içerik yok: Go paket aciklamasi (tek yorum ve package satiri),2026-12-25T19:09:06
+document,DOC_013499,filter,too_short,chars=96 < 150,2026-12-25T19:09:06
+document,DOC_013518,filter,too_short,chars=89 < 150,2026-12-25T19:09:06
+document,DOC_013543,filter,too_short,chars=82 < 150,2026-12-25T19:09:06
+document,DOC_013562,filter,too_short,chars=113 < 150,2026-12-25T19:09:07
+document,DOC_013589,filter,out_of_domain,içerik yok: Go paket aciklamasi (tek yorum ve package satiri),2026-12-25T19:09:07
+document,DOC_013600,filter,too_short,chars=127 < 150,2026-12-25T19:09:07
+document,DOC_013631,filter,too_short,chars=106 < 150,2026-12-25T19:09:07
+document,DOC_013632,filter,too_short,chars=87 < 150,2026-12-25T19:09:07
+document,DOC_013684,filter,too_short,chars=129 < 150,2026-12-25T19:09:07
+document,DOC_013710,filter,too_short,chars=87 < 150,2026-12-25T19:09:07
+document,DOC_014621,filter,out_of_domain,içerik yok: Rust modul listesi (mod ve pub use satirlari),2026-12-25T19:09:11
+document,DOC_014624,filter,too_short,chars=48 < 150,2026-12-25T19:09:11
+document,DOC_014654,filter,out_of_domain,içerik yok: Rust modul listesi (mod ve pub use satirlari),2026-12-25T19:09:11
+document,DOC_014681,filter,out_of_domain,içerik yok: Rust modul listesi (mod ve pub use satirlari),2026-12-25T19:09:11
+document,DOC_014707,filter,out_of_domain,içerik yok: Rust modul listesi (mod ve pub use satirlari),2026-12-25T19:09:11
+document,DOC_014730,filter,out_of_domain,içerik yok: Rust modul listesi (mod ve pub use satirlari),2026-12-25T19:09:12
+document,DOC_014745,filter,out_of_domain,içerik yok: Rust modul listesi (mod ve pub use satirlari),2026-12-25T19:09:12
+document,DOC_014754,filter,out_of_domain,içerik yok: Rust modul listesi (mod ve pub use satirlari),2026-12-25T19:09:12
+document,DOC_014770,filter,out_of_domain,içerik yok: Rust modul listesi (mod ve pub use satirlari),2026-12-25T19:09:12
+document,DOC_014791,filter,out_of_domain,içerik yok: Rust modul listesi (mod ve pub use satirlari),2026-12-25T19:09:12
+document,DOC_014802,filter,held_out_eval,değerlendirme metninde: genel Turkce test metninde (eval/genel_test.jsonl),2026-12-25T19:09:12
+document,DOC_014809,filter,out_of_domain,domain_score=2.04 < 2.5,2026-12-25T19:09:12
+document,DOC_014810,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): cogunlugu metasezgisel optimizasyon algoritmalari listesi,2026-12-25T19:09:12
+document,DOC_014813,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): sayisal optimizasyon ve yerel arama (metasezgisel),2026-12-25T19:09:12
+document,DOC_014826,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): Newton yontemi (sayisal analiz) ve ag akisi (Ford-Fulkerson); vizede de akis alinmadi,2026-12-25T19:09:12
+document,DOC_014846,filter,too_short,chars=124 < 500,2026-12-25T19:09:13
+document,DOC_014868,filter,out_of_domain,"kapsam dışı listesi (filter.out_of_scope_urls): bilgisayar grafigi (isin izleme, sahne bolumleme)",2026-12-25T19:09:13
+document,DOC_014869,filter,out_of_domain,domain_score=1.44 < 2.5,2026-12-25T19:09:13
+document,DOC_014874,filter,out_of_domain,"kapsam dışı listesi (filter.out_of_scope_urls): bilgisayar grafigi (isin izleme, sahne bolumleme)",2026-12-25T19:09:14
+document,DOC_014875,filter,out_of_domain,"kapsam dışı listesi (filter.out_of_scope_urls): bilgisayar grafigi (isin izleme, sahne bolumleme)",2026-12-25T19:09:14
+document,DOC_014880,filter,too_short,chars=138 < 500,2026-12-25T19:09:14
+document,DOC_014882,filter,too_short,chars=371 < 500,2026-12-25T19:09:14
+document,DOC_014891,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): eszamanli ve paralel veri yapisi,2026-12-25T19:09:14
+document,DOC_014892,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): eszamanli ve paralel veri yapisi,2026-12-25T19:09:14
+document,DOC_014898,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): eszamanli ve paralel veri yapisi,2026-12-25T19:09:14
+document,DOC_014911,filter,too_short,chars=488 < 500,2026-12-25T19:09:14
+document,DOC_014917,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): hesaplamali geometri,2026-12-25T19:09:15
+document,DOC_014921,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): veritabani ve uzamsal indeks yapisi,2026-12-25T19:09:15
+document,DOC_014923,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): veritabani ve uzamsal indeks yapisi,2026-12-25T19:09:15
+document,DOC_014932,filter,too_short,chars=389 < 500,2026-12-25T19:09:15
+document,DOC_014943,filter,too_short,chars=498 < 500,2026-12-25T19:09:15
+document,DOC_014945,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): veritabani ve uzamsal indeks yapisi,2026-12-25T19:09:15
+document,DOC_014946,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): sayisal optimizasyon ve yerel arama (metasezgisel),2026-12-25T19:09:15
+document,DOC_014951,filter,out_of_domain,"kapsam dışı listesi (filter.out_of_scope_urls): bilgisayar grafigi (isin izleme, sahne bolumleme)",2026-12-25T19:09:15
+document,DOC_014958,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): bilgisayar donanimi ve performans olcumu,2026-12-25T19:09:15
+document,DOC_014963,filter,too_short,chars=454 < 500,2026-12-25T19:09:15
+document,DOC_014966,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): veritabani ve uzamsal indeks yapisi,2026-12-25T19:09:15
+document,DOC_014972,filter,too_short,chars=177 < 500,2026-12-25T19:09:16
+document,DOC_014977,filter,too_short,chars=497 < 500,2026-12-25T19:09:16
+document,DOC_015000,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): eszamanli ve paralel veri yapisi,2026-12-25T19:09:16
+document,DOC_015003,filter,too_short,chars=390 < 500,2026-12-25T19:09:16
+document,DOC_015007,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): veritabani ve uzamsal indeks yapisi,2026-12-25T19:09:16
+document,DOC_015009,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): ag bilimi (web sayfasi siralama),2026-12-25T19:09:16
+document,DOC_015016,filter,too_short,chars=491 < 500,2026-12-25T19:09:16
+document,DOC_015022,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): veritabani ve uzamsal indeks yapisi,2026-12-25T19:09:17
+document,DOC_015028,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): hesaplamali geometri,2026-12-25T19:09:17
+document,DOC_015029,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): hesaplamali geometri,2026-12-25T19:09:17
+document,DOC_015030,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): hesaplamali geometri,2026-12-25T19:09:17
+document,DOC_015059,filter,out_of_domain,domain_score=0.0 < 2.5,2026-12-25T19:09:17
+document,DOC_015072,filter,out_of_domain,kapsam dışı listesi (filter.out_of_scope_urls): loop-erased random walk: olasilik kurami ve fizik modeli,2026-12-25T19:09:18
+document,DOC_015082,filter,too_short,chars=316 < 500,2026-12-25T19:09:18
+document,DOC_015085,filter,out_of_domain,"kapsam dışı listesi (filter.out_of_scope_urls): bilgisayar grafigi (isin izleme, sahne bolumleme)",2026-12-25T19:09:18
+document,DOC_014165,dedup,duplicate,kept=DOC_000036,2026-12-25T19:10:00
+document,DOC_014168,dedup,duplicate,kept=DOC_000037,2026-12-25T19:10:00
+document,DOC_014169,dedup,duplicate,kept=DOC_000038,2026-12-25T19:10:00
+document,DOC_014171,dedup,duplicate,kept=DOC_000039,2026-12-25T19:10:00
+document,DOC_014176,dedup,duplicate,kept=DOC_000040,2026-12-25T19:10:00
+document,DOC_014178,dedup,duplicate,kept=DOC_000041,2026-12-25T19:10:00
+document,DOC_014182,dedup,duplicate,kept=DOC_000042,2026-12-25T19:10:00
+document,DOC_014185,dedup,duplicate,kept=DOC_000043,2026-12-25T19:10:00
+document,DOC_014190,dedup,duplicate,kept=DOC_000044,2026-12-25T19:10:00
+document,DOC_014192,dedup,duplicate,kept=DOC_000045,2026-12-25T19:10:00
+document,DOC_014193,dedup,duplicate,kept=DOC_000046,2026-12-25T19:10:00
+document,DOC_014194,dedup,duplicate,kept=DOC_000047,2026-12-25T19:10:00
+document,DOC_014200,dedup,duplicate,kept=DOC_000048,2026-12-25T19:10:00
+document,DOC_014208,dedup,duplicate,kept=DOC_000049,2026-12-25T19:10:00
+document,DOC_014218,dedup,duplicate,kept=DOC_000050,2026-12-25T19:10:00
+document,DOC_014219,dedup,duplicate,kept=DOC_000051,2026-12-25T19:10:00
+document,DOC_014222,dedup,duplicate,kept=DOC_000052,2026-12-25T19:10:00
+document,DOC_014228,dedup,duplicate,kept=DOC_000054,2026-12-25T19:10:00
+document,DOC_014233,dedup,duplicate,kept=DOC_000055,2026-12-25T19:10:00
+document,DOC_014234,dedup,duplicate,kept=DOC_000056,2026-12-25T19:10:00
+document,DOC_014235,dedup,duplicate,kept=DOC_000057,2026-12-25T19:10:00
+document,DOC_014239,dedup,duplicate,kept=DOC_000058,2026-12-25T19:10:00
+document,DOC_014241,dedup,duplicate,kept=DOC_000059,2026-12-25T19:10:00
+document,DOC_014247,dedup,duplicate,kept=DOC_000060,2026-12-25T19:10:00
+document,DOC_014250,dedup,duplicate,kept=DOC_000061,2026-12-25T19:10:00
+document,DOC_014253,dedup,duplicate,kept=DOC_000062,2026-12-25T19:10:00
+document,DOC_014255,dedup,duplicate,kept=DOC_000063,2026-12-25T19:10:00
+document,DOC_014258,dedup,duplicate,kept=DOC_000064,2026-12-25T19:10:00
+document,DOC_014262,dedup,duplicate,kept=DOC_000065,2026-12-25T19:10:00
+document,DOC_014268,dedup,duplicate,kept=DOC_000066,2026-12-25T19:10:00
+document,DOC_014278,dedup,duplicate,kept=DOC_000067,2026-12-25T19:10:00
+document,DOC_014279,dedup,duplicate,kept=DOC_000068,2026-12-25T19:10:00
+document,DOC_014281,dedup,duplicate,kept=DOC_000069,2026-12-25T19:10:00
+document,DOC_014282,dedup,duplicate,kept=DOC_000070,2026-12-25T19:10:00
+document,DOC_014283,dedup,duplicate,kept=DOC_000071,2026-12-25T19:10:00
+document,DOC_014284,dedup,duplicate,kept=DOC_000072,2026-12-25T19:10:00
+document,DOC_014289,dedup,duplicate,kept=DOC_000073,2026-12-25T19:10:00
+document,DOC_014291,dedup,duplicate,kept=DOC_000074,2026-12-25T19:10:00
+document,DOC_014295,dedup,duplicate,kept=DOC_000075,2026-12-25T19:10:00
+document,DOC_014297,dedup,duplicate,kept=DOC_000116,2026-12-25T19:10:00
+document,DOC_014298,dedup,duplicate,kept=DOC_000117,2026-12-25T19:10:00
+document,DOC_014301,dedup,duplicate,kept=DOC_000118,2026-12-25T19:10:00
+document,DOC_014302,dedup,duplicate,kept=DOC_000119,2026-12-25T19:10:00
+document,DOC_014303,dedup,duplicate,kept=DOC_000120,2026-12-25T19:10:00
+document,DOC_014304,dedup,near_duplicate,kept=DOC_000121 jaccard=0.9564,2026-12-25T19:10:00
+document,DOC_014309,dedup,duplicate,kept=DOC_000122,2026-12-25T19:10:00
+document,DOC_014310,dedup,duplicate,kept=DOC_000123,2026-12-25T19:10:00
+document,DOC_014311,dedup,duplicate,kept=DOC_000124,2026-12-25T19:10:00
+document,DOC_014313,dedup,duplicate,kept=DOC_000125,2026-12-25T19:10:00
+document,DOC_014323,dedup,duplicate,kept=DOC_000126,2026-12-25T19:10:00
+document,DOC_014329,dedup,duplicate,kept=DOC_000127,2026-12-25T19:10:00
+document,DOC_014332,dedup,duplicate,kept=DOC_000128,2026-12-25T19:10:00
+document,DOC_014335,dedup,duplicate,kept=DOC_000129,2026-12-25T19:10:00
+document,DOC_014338,dedup,duplicate,kept=DOC_000130,2026-12-25T19:10:00
+document,DOC_014340,dedup,duplicate,kept=DOC_000131,2026-12-25T19:10:00
+document,DOC_014342,dedup,duplicate,kept=DOC_000132,2026-12-25T19:10:00
+document,DOC_014345,dedup,duplicate,kept=DOC_000133,2026-12-25T19:10:00
+document,DOC_014350,dedup,duplicate,kept=DOC_000134,2026-12-25T19:10:00
+document,DOC_014351,dedup,duplicate,kept=DOC_000135,2026-12-25T19:10:00
+document,DOC_014354,dedup,near_duplicate,kept=DOC_000106 jaccard=0.9744,2026-12-25T19:10:00
+document,DOC_014355,dedup,duplicate,kept=DOC_000107,2026-12-25T19:10:00
+document,DOC_014356,dedup,duplicate,kept=DOC_000108,2026-12-25T19:10:00
+document,DOC_014357,dedup,duplicate,kept=DOC_000109,2026-12-25T19:10:00
+document,DOC_014358,dedup,duplicate,kept=DOC_000110,2026-12-25T19:10:00
+document,DOC_014362,dedup,duplicate,kept=DOC_000111,2026-12-25T19:10:00
+document,DOC_014363,dedup,duplicate,kept=DOC_000112,2026-12-25T19:10:00
+document,DOC_014365,dedup,duplicate,kept=DOC_000113,2026-12-25T19:10:00
+document,DOC_014366,dedup,duplicate,kept=DOC_000114,2026-12-25T19:10:00
+document,DOC_014368,dedup,duplicate,kept=DOC_000115,2026-12-25T19:10:00
+document,DOC_014370,dedup,duplicate,kept=DOC_000092,2026-12-25T19:10:00
+document,DOC_014371,dedup,duplicate,kept=DOC_000093,2026-12-25T19:10:00
+document,DOC_014373,dedup,duplicate,kept=DOC_000094,2026-12-25T19:10:00
+document,DOC_014379,dedup,duplicate,kept=DOC_000095,2026-12-25T19:10:00
+document,DOC_014381,dedup,duplicate,kept=DOC_000096,2026-12-25T19:10:00
+document,DOC_014382,dedup,duplicate,kept=DOC_000097,2026-12-25T19:10:00
+document,DOC_014385,dedup,duplicate,kept=DOC_000098,2026-12-25T19:10:00
+document,DOC_014394,dedup,duplicate,kept=DOC_000099,2026-12-25T19:10:00
+document,DOC_014396,dedup,duplicate,kept=DOC_000101,2026-12-25T19:10:00
+document,DOC_014400,dedup,duplicate,kept=DOC_000103,2026-12-25T19:10:00
+document,DOC_014423,dedup,duplicate,kept=DOC_000104,2026-12-25T19:10:00
+document,DOC_014428,dedup,duplicate,kept=DOC_000105,2026-12-25T19:10:00
+document,DOC_014430,dedup,duplicate,kept=DOC_000076,2026-12-25T19:10:00
+document,DOC_014431,dedup,duplicate,kept=DOC_000077,2026-12-25T19:10:00
+document,DOC_014434,dedup,duplicate,kept=DOC_000078,2026-12-25T19:10:00
+document,DOC_014435,dedup,duplicate,kept=DOC_000079,2026-12-25T19:10:00
+document,DOC_014436,dedup,duplicate,kept=DOC_000080,2026-12-25T19:10:00
+document,DOC_014437,dedup,duplicate,kept=DOC_000081,2026-12-25T19:10:00
+document,DOC_014443,dedup,duplicate,kept=DOC_000082,2026-12-25T19:10:00
+document,DOC_014444,dedup,duplicate,kept=DOC_000083,2026-12-25T19:10:00
+document,DOC_014446,dedup,duplicate,kept=DOC_000084,2026-12-25T19:10:00
+document,DOC_014456,dedup,duplicate,kept=DOC_000085,2026-12-25T19:10:00
+document,DOC_014463,dedup,duplicate,kept=DOC_000086,2026-12-25T19:10:00
+document,DOC_014468,dedup,duplicate,kept=DOC_000088,2026-12-25T19:10:00
+document,DOC_014475,dedup,duplicate,kept=DOC_000089,2026-12-25T19:10:00
+document,DOC_014477,dedup,duplicate,kept=DOC_000090,2026-12-25T19:10:00
+document,DOC_014843,dedup,near_duplicate,kept=DOC_000239 jaccard=0.9861,2026-12-25T19:10:01
+document,DOC_014850,dedup,duplicate,kept=DOC_000586,2026-12-25T19:10:01
+document,DOC_014860,dedup,near_duplicate,kept=DOC_000438 jaccard=0.9047,2026-12-25T19:10:01
+document,DOC_014908,dedup,duplicate,kept=DOC_014900,2026-12-25T19:10:01
+document,DOC_014960,dedup,duplicate,kept=DOC_000586,2026-12-25T19:10:01
+document,DOC_014973,dedup,duplicate,kept=DOC_000586,2026-12-25T19:10:01
+document,DOC_014981,dedup,duplicate,kept=DOC_014980,2026-12-25T19:10:01
+document,DOC_015047,dedup,duplicate,kept=DOC_000586,2026-12-25T19:10:01

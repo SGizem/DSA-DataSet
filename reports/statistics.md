@@ -1,4 +1,4 @@
-# İstatistik raporu — Domain Corpus v1.0
+# İstatistik raporu — Domain Corpus v2.0
 
 `python -m scripts.08_statistics` üretir. Kaynak: `data/registry.csv`, `reports/exclusions.csv`, `data/final/*.jsonl`, `reports/token_stats.json`.
 
@@ -6,22 +6,24 @@
 
 | Özellik | Değer |
 | --- | --- |
-| Veri kaynağı sayısı | 6 |
-| Ham doküman | 609 |
-| Ham dosya boyutu | 114,6 MB (587 dosya) |
-| Extraction başarılı | 608 |
-| Extraction başarısız | 1 |
-| Filtering sonrası | 586 |
-| Exact duplicate | 0 |
-| Near duplicate | 0 |
-| Final doküman | 586 |
-| Final corpus dosya boyutu (3 JSONL, metadata dahil) | 6,6 MB |
-| Toplam karakter | 6.223.372 |
-| Toplam kelime | 1.028.018 |
-| Toplam token | 1.512.566 |
-| Türkçe içerik (token) | %3,8 |
+| Veri kaynağı sayısı | 17 |
+| Ham doküman | 15.085 |
+| Ham dosya boyutu | 216,5 MB (15.063 dosya) |
+| Extraction başarılı | 15.083 |
+| Extraction başarısız | 2 |
+| Filtering sonrası | 13.801 |
+| Exact duplicate | 99 |
+| Near duplicate | 4 |
+| Final doküman | 13.698 |
+| Final corpus dosya boyutu (3 JSONL, metadata dahil) | 47,6 MB |
+| Toplam karakter | 40.888.458 |
+| Toplam kelime | 6.739.898 |
+| Toplam token | 10.732.812 |
+| Türkçe içerik (token) | %0,8 |
 | Manuel kontrol örneği | 150 |
 | Manuel kalite başarısı | %90,0 |
+| Manuel kontrol örneği, v2.0 yeni kaynaklar (2. tur) | 138 |
+| Manuel kalite başarısı, v2.0 yeni kaynaklar (2. tur) | %94,2 |
 | Instruction örneği | 3.212 |
 | Instruction kontrol örneği | 200 |
 
@@ -29,77 +31,104 @@
 
 | Aşama | Kalan doküman | Bu aşamada elenen |
 | --- | --- | --- |
-| Ham (indirilen) | 609 | — |
-| Extraction sonrası | 608 | 1 |
-| Temizleme ve filtreleme sonrası | 586 | 22 |
-| Exact duplicate sonrası | 586 | 0 |
-| Near duplicate sonrası | 586 | 0 |
-| Final | 586 | — |
+| Ham (indirilen) | 15.085 | — |
+| Extraction sonrası | 15.083 | 2 |
+| Temizleme ve filtreleme sonrası | 13.801 | 1.282 |
+| Exact duplicate sonrası | 13.702 | 99 |
+| Near duplicate sonrası | 13.698 | 4 |
+| Final | 13.698 | — |
 
 ## (b) Eleme sebepleri
 
 | Aşama | Sebep | Doküman |
 | --- | --- | --- |
-| filter | too_short | 17 |
-| filter | out_of_domain | 5 |
-| extract | too_short | 1 |
+| filter | out_of_domain | 1.032 |
+| filter | too_short | 244 |
+| dedup | duplicate | 99 |
+| dedup | near_duplicate | 4 |
+| filter | wrong_language | 4 |
+| extract | too_short | 2 |
+| filter | held_out_eval | 1 |
+| filter | too_much_noise | 1 |
 
-Toplam elenen: 23
+Toplam elenen: 1.387
 
 ## (c) Kaynaklar
 
-Kaynak sayısı: 6
+Kaynak sayısı: 17
 
 | Kaynak | Doküman | Doküman payı | Token | Token payı | Kelime | Karakter |
 | --- | --- | --- | --- | --- | --- | --- |
-| wikipedia_en | 397 | %67,7 | 982.088 | %64,9 | 706.465 | 4.243.656 |
-| erickson_algorithms | 10 | %1,7 | 178.257 | %11,8 | 119.299 | 674.425 |
-| open_data_structures | 14 | %2,4 | 113.108 | %7,5 | 72.403 | 394.219 |
-| thealgorithms_python | 100 | %17,1 | 105.305 | %7,0 | 45.541 | 389.291 |
-| open_guide_dsa | 11 | %1,9 | 77.086 | %5,1 | 60.976 | 347.863 |
-| vikipedi_tr | 54 | %9,2 | 56.722 | %3,8 | 23.334 | 173.918 |
+| cs_stackexchange | 11.287 | %82,4 | 7.175.085 | %66,9 | 4.590.657 | 26.753.067 |
+| wikipedia_en | 397 | %2,9 | 982.088 | %9,2 | 706.465 | 4.243.656 |
+| thealgorithms_java | 450 | %3,3 | 345.253 | %3,2 | 194.722 | 1.488.905 |
+| thealgorithms_python_ek | 351 | %2,6 | 318.525 | %3,0 | 137.266 | 1.149.198 |
+| thealgorithms_cpp | 214 | %1,6 | 276.005 | %2,6 | 138.496 | 1.013.866 |
+| wikipedia_en_ek | 199 | %1,5 | 267.335 | %2,5 | 189.133 | 1.153.522 |
+| thealgorithms_rust | 177 | %1,3 | 238.002 | %2,2 | 97.605 | 868.273 |
+| cp_algorithms | 76 | %0,6 | 191.216 | %1,8 | 123.315 | 718.410 |
+| erickson_algorithms | 10 | %0,1 | 178.257 | %1,7 | 119.299 | 674.426 |
+| opendsa_cs3 | 99 | %0,7 | 152.010 | %1,4 | 108.244 | 644.499 |
+| thealgorithms_go | 220 | %1,6 | 135.351 | %1,3 | 60.141 | 412.821 |
+| open_data_structures | 14 | %0,1 | 113.109 | %1,1 | 72.403 | 394.221 |
+| thealgorithms_python | 100 | %0,7 | 105.305 | %1,0 | 45.541 | 389.291 |
+| wikibooks_en | 19 | %0,1 | 91.492 | %0,9 | 60.126 | 373.370 |
+| open_guide_dsa | 11 | %0,1 | 77.086 | %0,7 | 60.976 | 347.863 |
+| vikipedi_tr | 54 | %0,4 | 56.722 | %0,5 | 23.334 | 173.918 |
+| vikipedi_tr_ek | 20 | %0,1 | 29.971 | %0,3 | 12.175 | 89.152 |
 
-**UYARI:** `wikipedia_en` kaynağının token payı %64,9 (sınır %50).
+**UYARI:** `cs_stackexchange` kaynağının token payı %66,9 (sınır %50).
 
 ## (d) Dil dağılımı (token bazlı)
 
 | Dil | Doküman | Token | Token payı |
 | --- | --- | --- | --- |
-| en | 432 | 1.350.539 | %89,3 |
-| code | 100 | 105.305 | %7,0 |
-| tr | 54 | 56.722 | %3,8 |
+| en | 12.112 | 9.227.678 | %86,0 |
+| code | 1.512 | 1.418.441 | %13,2 |
+| tr | 74 | 86.693 | %0,8 |
 
 ## (e) Alt konu dağılımı
 
 | Alt konu | Doküman | Doküman payı | Token | Token payı |
 | --- | --- | --- | --- | --- |
-| siralama_ve_arama | 147 | %25,1 | 279.831 | %18,5 |
-| agaclar | 133 | %22,7 | 321.170 | %21,2 |
-| graflar | 86 | %14,7 | 272.266 | %18,0 |
-| diziler_ve_listeler | 55 | %9,4 | 120.123 | %7,9 |
-| ozyineleme_ve_dp | 44 | %7,5 | 171.115 | %11,3 |
-| hash_tablolari | 37 | %6,3 | 101.468 | %6,7 |
-| karmasiklik_analizi | 33 | %5,6 | 95.810 | %6,3 |
-| yigin_ve_kuyruk | 30 | %5,1 | 91.239 | %6,0 |
-| algoritma_paradigmalari | 18 | %3,1 | 58.153 | %3,8 |
-| genel | 3 | %0,5 | 1.391 | %0,1 |
+| graflar | 3.062 | %22,4 | 2.205.750 | %20,6 |
+| karmasiklik_analizi | 3.020 | %22,0 | 1.968.348 | %18,3 |
+| agaclar | 1.878 | %13,7 | 1.704.810 | %15,9 |
+| siralama_ve_arama | 1.779 | %13,0 | 1.454.961 | %13,6 |
+| diziler_ve_listeler | 1.106 | %8,1 | 950.915 | %8,9 |
+| ozyineleme_ve_dp | 986 | %7,2 | 884.760 | %8,2 |
+| hash_tablolari | 539 | %3,9 | 509.150 | %4,7 |
+| genel | 480 | %3,5 | 237.188 | %2,2 |
+| algoritma_paradigmalari | 472 | %3,4 | 442.816 | %4,1 |
+| yigin_ve_kuyruk | 376 | %2,7 | 374.114 | %3,5 |
 
 ## (f) Split boyutları
 
 | Split | Doküman | Doküman payı | Token | Token payı |
 | --- | --- | --- | --- | --- |
-| train | 470 | %80,2 | 1.199.337 | %79,3 |
-| validation | 58 | %9,9 | 177.085 | %11,7 |
-| test | 58 | %9,9 | 136.144 | %9,0 |
+| train | 10.958 | %80,0 | 8.568.754 | %79,8 |
+| validation | 1.370 | %10,0 | 1.099.994 | %10,2 |
+| test | 1.370 | %10,0 | 1.064.064 | %9,9 |
 
 | Kaynak | train | validation | test |
 | --- | --- | --- | --- |
+| cp_algorithms | 60 | 8 | 8 |
+| cs_stackexchange | 9.029 | 1.129 | 1.129 |
 | erickson_algorithms | 8 | 1 | 1 |
 | open_data_structures | 12 | 1 | 1 |
 | open_guide_dsa | 9 | 1 | 1 |
+| opendsa_cs3 | 79 | 10 | 10 |
+| thealgorithms_cpp | 172 | 21 | 21 |
+| thealgorithms_go | 176 | 22 | 22 |
+| thealgorithms_java | 360 | 45 | 45 |
 | thealgorithms_python | 80 | 10 | 10 |
+| thealgorithms_python_ek | 281 | 35 | 35 |
+| thealgorithms_rust | 141 | 18 | 18 |
 | vikipedi_tr | 44 | 5 | 5 |
+| vikipedi_tr_ek | 16 | 2 | 2 |
+| wikibooks_en | 15 | 2 | 2 |
 | wikipedia_en | 317 | 40 | 40 |
+| wikipedia_en_ek | 159 | 20 | 20 |
 
 ## (g) Token istatistikleri (doküman başına)
 
@@ -107,10 +136,10 @@ Tokenizer: `Qwen/Qwen3-4B-Base` (revision `906bfd4`), özel token eklenmeden.
 
 | Küme | Doküman | Toplam | Min | Medyan | Ortalama | P95 | Max |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tümü | 586 | 1.512.566 | 106 | 1.564,0 | 2.581,2 | 8.143,5 | 33.370 |
-| train | 470 | 1.199.337 | 106 | 1.522,0 | 2.551,8 | 8.086,5 | 33.370 |
-| validation | 58 | 177.085 | 226 | 1.946,5 | 3.053,2 | 8.293,8 | 21.380 |
-| test | 58 | 136.144 | 136 | 1.552,5 | 2.347,3 | 7.208,0 | 9.031 |
+| Tümü | 13.698 | 10.732.812 | 34 | 545,5 | 783,5 | 2.038,3 | 33.370 |
+| train | 10.958 | 8.568.754 | 34 | 545,0 | 782,0 | 2.038,3 | 33.370 |
+| validation | 1.370 | 1.099.994 | 82 | 555,0 | 802,9 | 2.049,8 | 21.380 |
+| test | 1.370 | 1.064.064 | 106 | 541,0 | 776,7 | 2.003,4 | 9.438 |
 
 80.000 token'dan uzun doküman: 0
 
@@ -199,6 +228,18 @@ Corpus manuel kontrolü: 150 örneği inceledim.
 | no_broken_chars | 146/150 | %97,3 |
 | metadata_ok | 146/150 | %97,3 |
 | hepsi başarılı | 135/150 | %90,0 |
+
+Corpus v2.0 yeni kaynakları manuel kontrolü (2. tur, reports/quality_report_v2.md): 138 doküman kontrol edildi.
+
+| Kontrol | Başarılı | Oran |
+| --- | --- | --- |
+| readable | 138/138 | %100,0 |
+| in_domain | 135/138 | %97,8 |
+| extraction_ok | 138/138 | %100,0 |
+| header_footer_clean | 138/138 | %100,0 |
+| no_broken_chars | 138/138 | %100,0 |
+| metadata_ok | 132/138 | %95,7 |
+| hepsi başarılı | 130/138 | %94,2 |
 
 Instruction manuel kontrolü: 200 örneği inceledim.
 

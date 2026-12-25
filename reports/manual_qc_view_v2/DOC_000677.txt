@@ -1,0 +1,40 @@
+document_id: DOC_000677
+title: Strongly connected components and the condensation graph
+source_name: cp_algorithms
+url: https://cp-algorithms.com/graph/strongly-connected-components.html
+language: en
+document_type: ders_kitabi
+publication_year: 
+subtopic: graflar
+split: train
+char_count: 25205
+token_count: 6207
+
+===== BAŞ (ilk 1500 karakter) =====
+Strongly connected components and the condensation graph
+Definitions
+Let $G=(V,E)$ be a directed graph with vertices $V$ and edges $E \subseteq V \times V$. We denote with $n=|V|$ the number of vertices and with $m=|E|$ the number of edges in $G$. It is easy to extend all definitions in this article to multigraphs, but we will not focus on that.
+A subset of vertices $C \subseteq V$ is called a strongly connected component if the following conditions hold:
+- for all $u,v\in C$, if $u \neq v$ there exists a path from $u$ to $v$ and a path from $v$ to $u$, and
+- $C$ is maximal, in the sense that no vertex can be added without violating the above condition.
+We denote with $\text{SCC}(G)$ the set of strongly connected components of $G$. These strongly connected components do not intersect with each other, and cover all vertices in the graph. Thus, the set $\text{SCC}(G)$ is a partition of $V$.
+Consider this graph $G_\text{example}$, in which the strongly connected components are highlighted:
+Here we have $\text{SCC}(G_\text{example})=\{\{0,7\},\{1,2,3,5,6\},\{4,9\},\{8\}\}.$ We can confirm that within each strongly connected component, all vertices are reachable from each other.
+We define the condensation graph $G^{\text{SCC}}=(V^{\text{SCC}}, E^{\text{SCC}})$ as follows:
+- the vertices of $G^{\text{SCC}}$ are the strongly connected components of $G$; i.e., $V^{\text{SCC}} = \text{SCC}(G)$, and
+- for all vertices $C_i,C_j$ of the condensation graph, there is an edge from $C_i$ to 
+
+===== ORTA (12602. karakterden 700 karakter) =====
+x $r$. All the vertices in the path from $r$ to $v$ belong to the same SCC. All these vertices are reachable from $r$, and all of them reach $v$, and since by definition $v$ reaches $r$, all these vertices reach each other. Since all paths from a root to every other vertex of the SCC belong to the same SCC, the subgraph formed is connected.
+Note that the SCCs perfectly split the DFS tree in connected subgraphs.
+The idea of the algorithm is then the following:
+- We perform a sequence of DFS calls, recursively applying them to vertices of the adjacency lists.
+- Once we finish traversing the adjacency list of a vertex, we somehow are able to determine whether it is a root or not. This method wi
+
+===== SON (son 500 karakter) =====
+to $C'$ in $G^\text{SCC}$ for each edge from some $a\in C$ to some $b\in C'$ in $G$ (if $C\neq C'$). This implies that in our implementation, we can have multiple edges between two components in the condensation graph.
+Literature
+- Thomas Cormen, Charles Leiserson, Ronald Rivest, Clifford Stein. Introduction to Algorithms [2005].
+- M. Sharir. A strong-connectivity algorithm and its applications in data-flow analysis [1979].
+- Robert Tarjan. Depth-first search and linear graph algorithms [1972].
+

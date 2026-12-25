@@ -4,7 +4,8 @@
 
 Her doküman için hesaplanır ve registry'ye yazılır: language, subtopic, char_count, word_count,
 domain_score, noise_ratio. Eleme sırası (ilk eşleşen sebep yazılır):
-too_short -> wrong_language -> too_much_noise -> out_of_domain.
+held_out_eval -> too_short -> wrong_language -> too_much_noise -> out_of_domain.
+held_out_eval: config.filter.held_out_urls'deki dokümanlar (final dönemi değerlendirme metninde bulunanlar).
 
 --calibration-report: etiketli CSV'den her aday eşiğin hata sayılarını reports/calibration_domain_report.md'ye yazar.
 --calibrate: reports/calibration_domain.csv üretir (domain_score çeyreklerine göre tabakalı 50 doküman,
@@ -14,6 +15,9 @@ null ise ve --calibrate verilmemişse script çalışmaz.
 from __future__ import annotations
 
 import argparse
+import html
+import json
+from fnmatch import fnmatchcase
 import random
 import re
 import sys
@@ -74,7 +78,9 @@ def detect_language(text: str, rng: random.Random, samples: int, size: int) -> s
     if len(text) <= size:
         chunks = [text]
     else:
-        starts = sorted(rng.sample(range(len(text) - size + 1), samples))
+        # Başlangıç noktası sayısı parça sayısından azsa (metin size'tan biraz uzun) hepsi alınır.
+        positions = range(len(text) - size + 1)
+        starts = sorted(rng.sample(positions, min(samples, len(positions))))
         chunks = [text[s:s + size] for s in starts]
     votes: Counter = Counter()
     for chunk in chunks:
@@ -136,7 +142,27 @@ class Scorer:
         return best if body[best] else "genel"
 
 
-def measure(row: pd.Series, text: str, scorer: Scorer, cfg: dict[str, Any], seed: int) -> dict[str, Any]:
+def se_tag_set(thread: dict[str, Any]) -> set[str]:
+    return set(re.findall(r"[^|<>]+", thread.get("tags", "")))
+
+
+def se_subtopic(thread: dict[str, Any], mapping: dict[str, list[str]]) -> str | None:
+    """Soru-cevap başlığının alt konusu etiketlerinden: mapping'deki sırayla ilk eşleşen alt konu, yoksa None.
+
+    Neden: soruların başlığı konuyu çoğu zaman taşımıyor ("What makes an algorithm greedy?" dışında "Ordering the
+    tasks to minimize penalties"), gövdede de her konudan kelime geçiyor; manuel kontrolde (25.12.2026) 87 soru-cevap
+    dokümanının 11'inde başlık/gövde yöntemi yanlış alt konu verdi. Etiketleri soruyu soran ve site kullanıcıları
+    veriyor. Sıra özelden genele: veri yapısı etiketleri önce, her soruda geçen karmaşıklık etiketleri en sonda.
+    """
+    tags = se_tag_set(thread)
+    for name, names in mapping.items():
+        if tags & set(names):
+            return name
+    return None
+
+
+def measure(row: pd.Series, text: str, scorer: Scorer, cfg: dict[str, Any], seed: int,
+            thread: dict[str, Any] | None = None) -> dict[str, Any]:
     f = cfg["filter"]
     is_code = row["source_type"] == "code"
     # Doküman başına ayrı seed: sonuç, dokümanların işlenme sırasından ve --limit'ten bağımsız.
@@ -153,7 +179,8 @@ def measure(row: pd.Series, text: str, scorer: Scorer, cfg: dict[str, Any], seed
         "word_count": len(text.split()),
         "noise_ratio": noise_ratio(text),
         "domain_score": "" if is_code else scorer.domain_score(text, language),
-        "subtopic": scorer.subtopic(text, language, subtopic_title(row)),
+        "subtopic": (thread is not None and se_subtopic(thread, f.get("stackexchange_subtopic_tags") or {}))
+                    or scorer.subtopic(text, language, subtopic_title(row)),
     }
 
 
@@ -169,9 +196,40 @@ def subtopic_title(row: pd.Series) -> str:
     return " ".join(parts).replace("_", " ")
 
 
-def exclusion(row: pd.Series, m: dict[str, Any], cfg: dict[str, Any]) -> tuple[str, str] | None:
-    """Eleme sırası: too_short -> wrong_language -> too_much_noise -> out_of_domain. Döner: (sebep, ayrıntı)."""
+def se_thread(row: pd.Series) -> dict[str, Any] | None:
+    """Soru-cevap dokümanının ham başlık dosyası (etiketler ve soru gövdesi için); başka türde None."""
+    if row["source_type"] != "stackexchange":
+        return None
+    return json.loads((PROJECT_ROOT / row["original_path"]).read_text(encoding="utf-8"))
+
+
+def se_scope(thread: dict[str, Any], f: dict[str, Any]) -> str | None:
+    """Soru-cevap başlığı kapsam dışıysa gerekçesi. İki kural (config.filter):
+    - stackexchange_exclude_tags: bu etiketlerden birini taşıyan başlık;
+    - stackexchange_theory: tag etiketini taşıyan ve sorusunda (başlık + soru gövdesi, cevaplar değil) pattern'e
+      uyan bir karmaşıklık sınıfı adı geçen başlık. Etiketin kendisi çok geniş: zaman karmaşıklığı soruları da taşıyor.
+    """
+    tags = se_tag_set(thread)
+    bad = sorted(tags & set(f.get("stackexchange_exclude_tags") or []))
+    if bad:
+        return f"kapsam dışı etiket: {', '.join(bad)}"
+    theory = f.get("stackexchange_theory")
+    if theory and theory["tag"] in tags:
+        question = thread.get("title", "") + " " + html.unescape(re.sub(r"<[^>]+>", " ", thread.get("body", "")))
+        hit = re.search(theory["pattern"], question)
+        if hit:
+            return f"karmaşıklık sınıfı sorusu ({theory['tag']} etiketi; soruda: {hit.group(0)})"
+    return None
+
+
+def exclusion(row: pd.Series, m: dict[str, Any], cfg: dict[str, Any],
+              thread: dict[str, Any] | None = None) -> tuple[str, str] | None:
+    """Eleme sırası: held_out_eval -> too_short -> wrong_language -> too_much_noise -> out_of_domain.
+    thread: soru-cevap dokümanının ham başlığı (se_thread). Döner: (sebep, ayrıntı)."""
     f = cfg["filter"]
+    held_out = f.get("held_out_urls") or {}
+    if row["url"] in held_out:
+        return "held_out_eval", f"değerlendirme metninde: {held_out[row['url']]}"
     is_code = row["source_type"] == "code"
     minimum = f["min_chars"]["code" if is_code else "prose"]
     if m["char_count"] < minimum:
@@ -182,7 +240,13 @@ def exclusion(row: pd.Series, m: dict[str, Any], cfg: dict[str, Any]) -> tuple[s
         return "too_much_noise", f"noise_ratio={m['noise_ratio']} > {f['max_noise_ratio']}"
     manual = f.get("out_of_scope_urls") or {}
     if row["url"] in manual:
-        return "out_of_domain", f"elle inceledim: {manual[row['url']]}"
+        return "out_of_domain", f"kapsam dışı listesi (filter.out_of_scope_urls): {manual[row['url']]}"
+    if thread is not None and (why := se_scope(thread, f)):
+        return "out_of_domain", why
+    if is_code:
+        for pattern, why in f.get("index_code_files") or []:
+            if fnmatchcase(row["url"], pattern):
+                return "out_of_domain", f"içerik yok: {why}"
     threshold = f["domain_score_threshold"]
     if not is_code and threshold is not None and m["domain_score"] < threshold:
         return "out_of_domain", f"domain_score={m['domain_score']} < {threshold}"
@@ -298,12 +362,13 @@ def main() -> None:
     mismatched = []
     for idx in pending:
         row = registry.loc[idx]
-        m = measure(row, read(row["cleaned_path"]), scorer, cfg, seed)
+        thread = se_thread(row)
+        m = measure(row, read(row["cleaned_path"]), scorer, cfg, seed, thread)
         for key, value in m.items():
             registry.loc[idx, key] = str(value)
         if row["source_type"] != "code" and m["language"] != row["language"]:
             mismatched.append(f"{row['document_id']}:{row['language']}->{m['language']}")
-        failure = exclusion(row, m, cfg)
+        failure = exclusion(row, m, cfg, thread)
         if failure:
             reason, detail = failure
             registry.loc[idx, ["status", "exclusion_stage", "exclusion_reason", "exclusion_detail", "split"]] = \

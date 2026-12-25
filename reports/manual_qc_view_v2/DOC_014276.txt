@@ -1,0 +1,110 @@
+document_id: DOC_014276
+title: infix_to_prefix_conversion.py
+source_name: thealgorithms_python_ek
+url: https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/data_structures/stacks/infix_to_prefix_conversion.py
+language: code
+document_type: kod
+publication_year: 
+subtopic: yigin_ve_kuyruk
+split: train
+char_count: 5827
+token_count: 1624
+
+===== BAŞ (ilk 1500 karakter) =====
+"""
+Output:
+
+Enter an Infix Equation = a + b ^c
+ Symbol  |  Stack  | Postfix
+----------------------------
+   c     |         | c
+   ^     | ^       | c
+   b     | ^       | cb
+   +     | +       | cb^
+   a     | +       | cb^a
+         |         | cb^a+
+
+         a+b^c (Infix) ->  +a^bc (Prefix)
+"""
+
+
+def infix_2_postfix(infix: str) -> str:
+    """
+    >>> infix_2_postfix("a+b^c")  # doctest: +NORMALIZE_WHITESPACE
+     Symbol  |  Stack  | Postfix
+    ----------------------------
+       a     |         | a
+       +     | +       | a
+       b     | +       | ab
+       ^     | +^      | ab
+       c     | +^      | abc
+             | +       | abc^
+             |         | abc^+
+    'abc^+'
+
+    >>> infix_2_postfix("1*((-a)*2+b)")   # doctest: +NORMALIZE_WHITESPACE
+      Symbol  |    Stack     |   Postfix
+    -------------------------------------------
+       1     |              | 1
+       *     | *            | 1
+       (     | *(           | 1
+       (     | *((          | 1
+       -     | *((-         | 1
+       a     | *((-         | 1a
+       )     | *(           | 1a-
+       *     | *(*          | 1a-
+       2     | *(*          | 1a-2
+       +     | *(+          | 1a-2*
+       b     | *(+          | 1a-2*b
+       )     | *            | 1a-2*b+
+             |              | 1a-2*b+*
+    '1a-2*b+*'
+
+    >>> infix_2_postfix("")
+     Symbol  |  Stack  | Postfix
+    ----------------------------
+    ''
+
+    >>> infix_2_postfix("(()")
+    Traceback (most recent call last):
+     
+
+===== ORTA (2913. karakterden 700 karakter) =====
+= priority[stack[-1]]:
+                post_fix.append(stack.pop())  # pop stack & add to Postfix
+            stack.append(x)  # push x to stack
+
+        print(
+            x.center(8),
+            ("".join(stack)).ljust(print_width),
+            ("".join(post_fix)).ljust(print_width),
+            sep=" | ",
+        )  # Output in tabular format
+
+    while len(stack) > 0:  # while stack is not empty
+        if stack[-1] == "(":  # open bracket with no close bracket
+            raise ValueError("invalid expression")
+
+        post_fix.append(stack.pop())  # pop stack & add to Postfix
+        print(
+            " ".center(8),
+            ("".join(stack)).ljust(print_width),
+            ("".join
+
+===== SON (son 500 karakter) =====
+         case ")":
+                reversed_infix[i] = "("  # change ")" to "("
+
+    # call infix_2_postfix on Infix, return reverse of Postfix
+    return (infix_2_postfix("".join(reversed_infix)))[::-1]
+
+
+if __name__ == "__main__":
+    from doctest import testmod
+
+    testmod()
+
+    Infix = input("\nEnter an Infix Equation = ")  # Input an Infix equation
+    Infix = "".join(Infix.split())  # Remove spaces from the input
+    print("\n\t", Infix, "(Infix) -> ", infix_2_prefix(Infix), "(Prefix)")
+

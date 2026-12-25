@@ -1,0 +1,35 @@
+document_id: DOC_005206
+title: Maximal majoritarian program under incomplete voting
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/68383
+language: en
+document_type: soru_cevap
+publication_year: 2017
+subtopic: agaclar
+split: train
+char_count: 4984
+token_count: 1098
+
+===== BAŞ (ilk 1500 karakter) =====
+Maximal majoritarian program under incomplete voting
+
+I have conducted two surveys on French political preferences. As half of each sample (of ~1000 persons) gave a satisfactory margin error, I have randomly displayed (or not) several questions. Now, I have an incomplete dataset of the preferences of the sample over many political propositions (I can provide it if needed). For the sake of simplicity, let us assume that for each proposition of reform, either the respondent agrees for a change (True), or not (False), either the question was not asked to him-her (NA).
+
+I am looking for a political program (i.e. a set of propositions) which gathers a majority of adhesion: I call this a majoritarian program. For a program to be majoritarian, we need that a majority of the respondents agree jointly with all the propositions of the set. As the dataset is incomplete, we need to check that any subset of propositions in the program gathers a majority (i.e. gathers more True than False). Indeed, it could be that only 5 respondents have voted to all the propositions in the program, by chance all favorably; then, we could still not deduce that this program is majoritarian because one of its proposition could have failed to obtain a majority itself.
+Finally, I am looking for the maximal majoritarian program, i.e. the largest one (in terms of number of propositions).
+
+Does anyone have an idea on how to solve exactly this computational problem? Any insight on the question is welcome, includi
+
+===== ORTA (2492. karakterden 700 karakter) =====
+rogram with the adequate number of highest-ranked propositions. (The gain function values individual adhesion to the program as well as its size.) However, this method is just an heuristic for the problem, and its solution is simply a proxy for the real answer. Indeed, the necessary check of the potentially maximal program may take too long a time (as we need to examine each subset of propositions in the program). Nonetheless, I will implement this method soon.
+
+Answer:
+We can formalize this problem as follows.  Let the propositions be numbered $1,2,\dots,n$.  We have a function $f$ that, given a subset $S \subseteq \{1,2,\dots,n\}$ of propositions, returns true or false according to whether
+
+===== SON (son 500 karakter) =====
+g to grow that set.
+
+The running time could be exponential. If you get lucky, you could hope that it runs more efficiently than that, though I don't know if you'll be lucky.
+
+As a heuristic, you could sort the propositions by order of polarization, from most unanimous to most controversial. That might speed up the search, or allow you to cut off the search after a certain time limit and take the best you've seen so far (with no guarantee that it is optimal, but the hope that it might be close).
+

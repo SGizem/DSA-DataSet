@@ -1,0 +1,28 @@
+document_id: DOC_002232
+title: How many times can you divide a list of n elements in 1/2
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/22656
+language: en
+document_type: soru_cevap
+publication_year: 2014
+subtopic: ozyineleme_ve_dp
+split: train
+char_count: 1701
+token_count: 421
+
+===== BAŞ (ilk 1500 karakter) =====
+How many times can you divide a list of n elements in 1/2
+
+I am trying to wrap my head around recursion and divide and conquer algorithms. Can someone provide a proof and explanation of how many times a list of n elements can be divided in 1/2 on both sides.. In other words the total number of half divisions in a recursive divide procedure on a list of size n.
+
+Answer:
+Lets assume that the base case in the recursive division procedure is a list of only 1 element.
+
+You mentioned that division is done on both sides. So it turns out that there is no need to think in terms of recursive division. This is because no matter what the procedure is, you end up sub-dividing until there is only 1 element.
+
+So a similar question will be: how many times can we divide a list of n elements into its single elements? Well we do this every day, and we do this n-1 times!
+
+Answer:
+You haven't explained what "divide in half" means, but let's assume that it means to divide the list into two halves of as equal size as possible (equal if the number of elements is even, almost equal if it's odd).
+
+You can draw recursive "division in half" as a tree. The root is labelled by the original number of vertices, $n$. A node labelled $1$ is a leaf. Any other node labelled $m > 2$ has two children labelled $\lfloor m/2 \rfloor$ and $\lceil m/2 \rceil$ (this is the "division in half"). As yemelitc shows in their answer, the number of leaves is $n-1$; this is irrespective of the division being "in half". On the 

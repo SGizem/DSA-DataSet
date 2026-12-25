@@ -5,8 +5,11 @@ akışı ve aynı uygunluk ölçütünü kullanır:
 - veri setinin tamamı indirilmez (streaming=True), akış seed'le karıştırılır;
 - 1.000 karakterden kısa makaleler atlanır (Rehber Adım 2'nin ölçütü; Adım 3 bir ölçüt vermiyor, aynı dağılımdan
   alınsın diye aynısı kullanılır);
-- corpus'taki Türkçe Vikipedi maddeleri (vikipedi_tr, 69 madde; 5'i corpus test kümesinde) atlanır. Alınsaydı
-  corpus test dokümanları CPT eğitimine girebilirdi.
+- corpus'taki Türkçe Vikipedi maddeleri atlanır (vikipedi_tr 69 madde ve corpus v2.0'da eklenen vikipedi_tr_ek
+  24 madde, elenenler dahil). Alınsaydı corpus test dokümanları CPT eğitimine girebilirdi. Tek istisna: genel
+  test metnine daha önce seçilmiş "Düğüm (matematik)" (corpus v2.0'da vikipedi_tr_ek'e de girdi). Bu madde
+  corpus'tan held_out_eval olarak elenir (config.filter.held_out_urls) ve burada atlanmaz; böylece genel test
+  metni corpus v2.0'dan önceki hâliyle aynı kalır.
 Uygun makalelerin ilk 300'ü genel test metnidir; CPT bu 300'ü atlayıp sıradakileri alır. Böylece test makaleleri
 hiçbir eğitimde kullanılmaz (Rehber Adım 3: "kesinlikle tekrar kullanmayın").
 """
@@ -28,6 +31,7 @@ WIKI_CONFIG = "20231101.tr"
 BUFFER_SIZE = 50_000
 MIN_CHARS = 1000
 N_TEST = 300
+TR_WIKI_SOURCES = ("vikipedi_tr", "vikipedi_tr_ek")
 
 
 def title_key(title: str) -> str:
@@ -35,9 +39,10 @@ def title_key(title: str) -> str:
 
 
 def corpus_titles() -> set[str]:
-    """Corpus'taki bütün Türkçe Vikipedi maddelerinin başlıkları (elenenler dahil), URL'den de okunarak."""
+    """Corpus'taki bütün Türkçe Vikipedi maddelerinin başlıkları (elenenler dahil), URL'den de okunarak.
+    Değerlendirme metni için corpus'tan elenen maddeler (held_out_eval) dahil edilmez."""
     reg = pd.read_csv(REGISTRY)
-    rows = reg[reg["source_name"] == "vikipedi_tr"]
+    rows = reg[reg["source_name"].isin(TR_WIKI_SOURCES) & (reg["exclusion_reason"] != "held_out_eval")]
     keys = {title_key(t) for t in rows["title"].dropna()}
     keys |= {title_key(unquote(urlsplit(u).path.rsplit("/", 1)[-1])) for u in rows["url"].dropna()}
     return keys

@@ -1,0 +1,33 @@
+document_id: DOC_014836
+title: Data Structures/List Structures
+source_name: wikibooks_en
+url: https://en.wikibooks.org/wiki/Data_Structures%2FList_Structures
+language: en
+document_type: ders_kitabi
+publication_year: 2026
+subtopic: diziler_ve_listeler
+split: train
+char_count: 16241
+token_count: 3735
+
+===== BAŞ (ilk 1500 karakter) =====
+List Structures and Iterators
+We have now seen two different data structures that allow us to store an ordered sequence of elements. However, they have two very different interfaces. The array allows us to use get-element() and set-element() functions to access and change elements. The node chain requires us to use get-next() until we find the desired node, and then we can use get-value() and set-value() to access and modify its value. Now, what if you've written some code, and you realize that you should have been using the other sequence data structure? You have to go through all of the code you've already written and change one set of accessor functions into another. What a pain! Fortunately, there is a way to localize this change into only one place: by using the List Abstract Data Type (ADT).
+The iterator is another abstraction that encapsulates both access to a single element and incremental movement around the list. Its interface is very similar to the node interface presented in the introduction, but since it is an abstract type, different lists can implement it differently.
+There are several other aspects of the List ADT's definition that need more explanation. First, notice that the get-end() operation returns an iterator that is "one past the end" of the list. This makes its implementation a little trickier, but allows you to write loops like:
+var iter:List Iterator := list.get-begin()
+while(not iter.equal(list.get-end()))
+ # Do stuff with the iterator
+ iter.move-n
+
+===== ORTA (8120. karakterden 700 karakter) =====
+>
+    return new Vector-Iterator(array, size)
+  end method
+We'll use this method to help us implement the insertion routines. After it is called, the capacity of the array is guaranteed to be at least new-capacity. A naive implementation would simply allocate a new array with exactly new-capacity elements and copy the old array over. To see why this is inefficient, think what would happen if we started appending elements in a loop. Once we exceeded the original capacity, each new element would require us to copy the entire array. That's why this implementation at least doubles the size of the underlying array any time it needs to grow.
+  helper method ensure-capacity(new-capacity:Integer)
+If
+
+===== SON (son 500 karakter) =====
+ elements after the spot or index in the array you want to insert, and move them forward by 1, then insert your element. If the array is already full and you want to insert an element, you would have to, in a sense, 'resize the array.' A new array would have to be made one size larger than the original array to insert your element, then all the elements of the original array are copied to the new array taking into consideration the spot or index to insert your element, then insert your element.
+

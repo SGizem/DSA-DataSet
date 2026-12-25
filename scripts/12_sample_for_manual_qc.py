@@ -1,11 +1,13 @@
 """FAZ 9: Manuel kalite kontrolü için seed'li örneklem ve okuma dosyaları üretir.
 
 Çalıştırma (proje kökünden):
-    python -m scripts.12_sample_for_manual_qc [--config ...] [--only corpus|instruction] [--force]
+    python -m scripts.12_sample_for_manual_qc [--config ...] [--only corpus|instruction] [--force] [--expansion]
 
 (a) Corpus: final dokümanlardan config.manual_qc.corpus_size doküman, kaynağa göre orantılı tabakalı (her kaynaktan
     en az min_per_source) -> reports/manual_qc_corpus.csv. Her doküman için reports/manual_qc_view/<id>.txt:
     metadata, metnin başı, ortası ve sonu (header/footer kalıntısı sayfa geçişlerinde ve sonda görülür).
+    --expansion: yalnızca corpus v2.0'da eklenen kaynaklardan (config.manual_qc.expansion) aynı yöntemle örneklem
+    -> reports/manual_qc_corpus_v2.csv ve reports/manual_qc_view_v2/.
 (b) Instruction: instruction_v1.0'dan config.manual_qc.instruction_size örnek, görev türüne göre orantılı tabakalı
     (her türden en az min_per_task) -> reports/manual_qc_instruction.csv (passage metni dahil) ve okunması kolay
     reports/manual_qc_instruction_view.md.
@@ -95,9 +97,12 @@ def corpus_view(record: dict[str, Any], meta: dict[str, str]) -> str:
     return "\n".join(parts) + "\n"
 
 
-def sample_corpus(cfg: dict[str, Any], seed: int, force: bool, logger, refresh: bool = False) -> int:
+def sample_corpus(cfg: dict[str, Any], seed: int, force: bool, logger, refresh: bool = False,
+                  expansion: bool = False) -> int:
     q = cfg["manual_qc"]
-    out = PROJECT_ROOT / q["corpus_csv"]
+    # expansion: corpus v2.0'ın yeni kaynakları için ayrı örneklem; boyut ve kaynak başına alt sınır aynı.
+    files = q["expansion"] if expansion else q
+    out = PROJECT_ROOT / files["corpus_csv"]
     if already_filled(out, CORPUS_CHECKS) and not force and not refresh:
         raise SystemExit(f"{out} doldurulmaya başlanmış; üzerine yazmak için --force.")
     registry = load_registry(cfg)
@@ -105,18 +110,24 @@ def sample_corpus(cfg: dict[str, Any], seed: int, force: bool, logger, refresh: 
     records = [r for s in SPLITS for r in read_jsonl(resolve_path(cfg, "final_dir") / f"{s}.jsonl")]
     for r in records:
         r["source_name"] = meta[r["document_id"]]["source_name"]
+    if expansion:
+        records = [r for r in records if r["source_name"] in set(q["expansion"]["sources"])]
     if refresh:
         # Aynı dokümanlar, güncel metin: düzeltmelerden sonra aynı örneklem yeniden incelenir. Kontrol sütunları
         # boşaltılır (yeni metin yeniden işaretlenecek), eski işaretler round1 sütunlarında kalır.
         old = pd.read_csv(out, encoding="utf-8-sig", dtype=str, keep_default_na=False)
         missing = set(old["document_id"]) - set(meta)
-        if missing:
+        if missing and not expansion:
             raise SystemExit(f"Örneklemdeki dokümanlar artık final değil: {sorted(missing)}")
+        if missing:
+            # Corpus v2.0: 1. turdaki bulgularla elenen dokümanlar (kapsam dışı) 2. turda yok; rapor ayrıca listeler.
+            logger.info("1. turdan sonra elenen %d doküman 2. tura alınmadı: %s", len(missing),
+                        ", ".join(sorted(missing)))
         by_id = {r["document_id"]: r for r in records}
-        chosen = [by_id[d] for d in old["document_id"]]
+        chosen = [by_id[d] for d in old["document_id"] if d not in missing]
     else:
         chosen = stratified_sample(records, "source_name", q["corpus_size"], q["min_per_source"], seed, "document_id")
-    view_dir = PROJECT_ROOT / q["view_dir"]
+    view_dir = PROJECT_ROOT / files["view_dir"]
     view_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     for r in chosen:
@@ -189,13 +200,16 @@ def main() -> None:
     parser.add_argument("--refresh-corpus", action="store_true",
                         help="Corpus örneklemindeki aynı dokümanların okuma dosyalarını güncel metinle yeniden yaz; "
                              "kontrol sütunları yeni tur için boşaltılır")
+    parser.add_argument("--expansion", action="store_true",
+                        help="Corpus örneklemini yalnızca config.manual_qc.expansion.sources kaynaklarından al "
+                             "(corpus v2.0); ayrı CSV ve okuma klasörüne yazar")
     args = parser.parse_args()
     cfg = load_config(args.config)
     logger = setup_logger("12_sample_for_manual_qc", cfg)
     seed = set_seed(cfg)
     total = 0
     if args.only in (None, "corpus"):
-        total += sample_corpus(cfg, seed, args.force, logger, refresh=args.refresh_corpus)
+        total += sample_corpus(cfg, seed, args.force, logger, refresh=args.refresh_corpus, expansion=args.expansion)
     if args.only in (None, "instruction"):
         total += sample_instruction(cfg, seed, args.force, logger)
     log_summary(logger, total, total, 0, 0)

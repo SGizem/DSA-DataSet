@@ -1,0 +1,47 @@
+document_id: DOC_000901
+title: Worst case $O(n \ln n)$ in place stable sort?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/2569
+language: en
+document_type: soru_cevap
+publication_year: 2012
+subtopic: siralama_ve_arama
+split: train
+char_count: 4640
+token_count: 1097
+
+===== BAŞ (ilk 1500 karakter) =====
+Worst case $O(n \ln n)$ in place stable sort?
+
+I am having trouble finding good resources that give a worst case $O(n \ln n)$ in place stable sorting algorithm. Does anyone know of any good resources?
+
+Just a reminder, in place means it uses the array passed in and the sorting algorithm is only allowed to use constant extra space. Stable means that elements with the same key appear in the same order in the sorted array as they did in the original.
+
+For example, naive merge sort is worst case $O(n \ln n)$ and stable but uses $O(n)$ extra space. Standard quicksort can be made stable, is in place but is worst case $O(n^2)$. Heapsort is in place, worst case $O(n \ln n)$ but isn't stable. Wikipedia has a nice chart of which sorting algorithms have which drawbacks. Notice that there is no sorting algorithm that they list that has all three conditions of stability, worst case $O(n \ln n)$ and being in place.
+
+I have found a paper called "Practical in-place mergesort" by Katajainen, Pasanen and Teuhola, which claims to have a worst case $O(n \ln n)$ in place stable mergesort variant.  If I understand their results correctly, they use (bottom-up?) mergesort recursively on the first $\frac{1}{4}$ of the array and the latter $\frac{1}{2}$ of the array and use the second $\frac{1}{4}$ as scratch space to do the merge.  I'm still reading through this so any more information on whether I'm interpreting their results correctly is appreciated.
+
+I would also be very interested in a worst case
+
+===== ORTA (2320. karakterden 700 karakter) =====
+ lists, converging to O(n) comparisons in the case of an already sorted list. You can find an implementation in C, C++, and Java here: https://github.com/BonzaiThePenguin/WikiSort
+
+Also of interest is the GrailSort algorithm (also a Block sort) by Huang and Langston (1989-1992), which actually outperforms WikiSort on several types of test cases. A C++ implementation is available here: https://github.com/Mrrl/GrailSort
+
+Answer:
+You can write an in-place, stable mergesort. See this for details. In the author's own words:
+
+A beautiful in place - merge algorithm. Test it on inverted arrays to understand how rotations work. Fastest known in place stable sort. No risk of exploding a stack. Cost: a
+
+===== SON (son 500 karakter) =====
+e. But if we have temp memory
+  equal to min(A, B), it's easy.
+
+Source: bugs.python.org, author: Tim Peters
+
+So it seems as if Timsort still has advantages over an stable, in-place, $\mathcal{O}(n \log n)$ worst-case time complexity merge sort.
+
+Also note that Timsort performs good on already-sorted arrays.
+
+So Python makes use of Timsort (which is Mergesort with some tweaks) and as I've looked up the Java implementation some years ago, it was also Mergesort (I think they now also use Timsort).
+

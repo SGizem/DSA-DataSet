@@ -1,0 +1,696 @@
+source_name,language,title,url,category,decision,reason
+wikipedia_en_ek,en,(1+ε)-approximate nearest neighbor search,https://en.wikipedia.org/wiki/(1+ε)-approximate_nearest_neighbor_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,"(a, b)-decomposition","https://en.wikipedia.org/wiki/(a,_b)-decomposition",Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,"(a,b)-tree","https://en.wikipedia.org/wiki/(a,b)-tree",Search trees,al,kapsam içi
+wikipedia_en_ek,en,AF-heap,https://en.wikipedia.org/wiki/AF-heap,Priority queues,al,kapsam içi
+wikipedia_en_ek,en,Abstract semantic graph,https://en.wikipedia.org/wiki/Abstract_semantic_graph,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Abstract syntax tree,https://en.wikipedia.org/wiki/Abstract_syntax_tree,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Active data structure,https://en.wikipedia.org/wiki/Active_data_structure,Data structures,alma,kapsam dışı: donanım ve bellek teknolojisi
+wikipedia_en_ek,en,Acyclic orientation,https://en.wikipedia.org/wiki/Acyclic_orientation,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Adaptive k-d tree,https://en.wikipedia.org/wiki/Adaptive_k-d_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Adversary model,https://en.wikipedia.org/wiki/Adversary_model,Analysis of algorithms,al,kapsam içi
+wikipedia_en_ek,en,Algebraic decision diagram,https://en.wikipedia.org/wiki/Algebraic_decision_diagram,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Alpha–beta pruning,https://en.wikipedia.org/wiki/Alpha–beta_pruning,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Amplitude amplification,https://en.wikipedia.org/wiki/Amplitude_amplification,Search algorithms,alma,kapsam dışı: donanım ve bellek teknolojisi
+wikipedia_en_ek,en,Anatree,https://en.wikipedia.org/wiki/Anatree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Ancestor node,https://en.wikipedia.org/wiki/Ancestor_node,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,And–or tree,https://en.wikipedia.org/wiki/And–or_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Anytime A*,https://en.wikipedia.org/wiki/Anytime_A*,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Anytime algorithm,https://en.wikipedia.org/wiki/Anytime_algorithm,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Aperiodic graph,https://en.wikipedia.org/wiki/Aperiodic_graph,Graph algorithms,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Apostolico–Giancarlo algorithm,https://en.wikipedia.org/wiki/Apostolico–Giancarlo_algorithm,String matching algorithms,al,kapsam içi
+wikipedia_en_ek,en,Approximate membership query filter,https://en.wikipedia.org/wiki/Approximate_membership_query_filter,Probabilistic data structures,al,kapsam içi
+wikipedia_en_ek,en,Arboricity,https://en.wikipedia.org/wiki/Arboricity,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,Aromaticity (cheminformatics),https://en.wikipedia.org/wiki/Aromaticity_(cheminformatics),Graph algorithms,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Array,https://en.wikipedia.org/wiki/Array,Arrays,al,kapsam içi
+wikipedia_en_ek,en,Array slicing,https://en.wikipedia.org/wiki/Array_slicing,Arrays,al,kapsam içi
+wikipedia_en_ek,en,Associative containers (C++),https://en.wikipedia.org/wiki/Associative_containers_(C++),Associative arrays,al,kapsam içi
+wikipedia_en_ek,en,Automatic basis function construction,https://en.wikipedia.org/wiki/Automatic_basis_function_construction,Dynamic programming,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,B*,https://en.wikipedia.org/wiki/B*,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,BANG file,https://en.wikipedia.org/wiki/BANG_file,Arrays,alma,kapsam dışı: veritabanı iç yapısı
+wikipedia_en_ek,en,BFPRT,https://en.wikipedia.org/wiki/BFPRT,Selection algorithms,al,kapsam içi
+wikipedia_en_ek,en,BK-tree,https://en.wikipedia.org/wiki/BK-tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Backjumping,https://en.wikipedia.org/wiki/Backjumping,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Backward induction,https://en.wikipedia.org/wiki/Backward_induction,Dynamic programming,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Ball tree,https://en.wikipedia.org/wiki/Ball_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Barabási–Albert model,https://en.wikipedia.org/wiki/Barabási–Albert_model,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Barnette's conjecture,https://en.wikipedia.org/wiki/Barnette's_conjecture,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Barnette–Bosák–Lederberg graph,https://en.wikipedia.org/wiki/Barnette–Bosák–Lederberg_graph,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Bayesian search theory,https://en.wikipedia.org/wiki/Bayesian_search_theory,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Beam search,https://en.wikipedia.org/wiki/Beam_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Belief propagation,https://en.wikipedia.org/wiki/Belief_propagation,Graph algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Bellman equation,https://en.wikipedia.org/wiki/Bellman_equation,Dynamic programming,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Best bin first,https://en.wikipedia.org/wiki/Best_bin_first,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Best node search,https://en.wikipedia.org/wiki/Best_node_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Bianconi–Barabási model,https://en.wikipedia.org/wiki/Bianconi–Barabási_model,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Bidimensionality,https://en.wikipedia.org/wiki/Bidimensionality,Analysis of algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Bin (computational geometry),https://en.wikipedia.org/wiki/Bin_(computational_geometry),Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Binary decision diagram,https://en.wikipedia.org/wiki/Binary_decision_diagram,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Binary moment diagram,https://en.wikipedia.org/wiki/Binary_moment_diagram,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Binary space partitioning,https://en.wikipedia.org/wiki/Binary_space_partitioning,Geometric data structures,alma,"kapsam dışı: bilgisayar grafigi (isin izleme, sahne bolumleme) (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Binary tiling,https://en.wikipedia.org/wiki/Binary_tiling,Binary trees,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Binomial options pricing model,https://en.wikipedia.org/wiki/Binomial_options_pricing_model,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Bipolar orientation,https://en.wikipedia.org/wiki/Bipolar_orientation,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Bit field,https://en.wikipedia.org/wiki/Bit_field,Bit data structures,al,kapsam içi
+wikipedia_en_ek,en,Bit plane,https://en.wikipedia.org/wiki/Bit_plane,Bit data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,BitFunnel,https://en.wikipedia.org/wiki/BitFunnel,Search algorithms,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Bitap algorithm,https://en.wikipedia.org/wiki/Bitap_algorithm,String matching algorithms,al,kapsam içi
+wikipedia_en_ek,en,Bitboard,https://en.wikipedia.org/wiki/Bitboard,Bit data structures,al,kapsam içi
+wikipedia_en_ek,en,Bitmap,https://en.wikipedia.org/wiki/Bitmap,Bit data structures,al,kapsam içi
+wikipedia_en_ek,en,Bitmap index,https://en.wikipedia.org/wiki/Bitmap_index,Bit data structures,alma,kapsam dışı: veritabanı iç yapısı
+wikipedia_en_ek,en,Bitstate hashing,https://en.wikipedia.org/wiki/Bitstate_hashing,Hash functions,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Bitwise trie with bitmap,https://en.wikipedia.org/wiki/Bitwise_trie_with_bitmap,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Block availability map,https://en.wikipedia.org/wiki/Block_availability_map,Data structures,alma,kapsam dışı: işletim sistemi ve dosya sistemi
+wikipedia_en_ek,en,Blossom algorithm,https://en.wikipedia.org/wiki/Blossom_algorithm,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Blossom tree (graph theory),https://en.wikipedia.org/wiki/Blossom_tree_(graph_theory),Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Bottleneck traveling salesman problem,https://en.wikipedia.org/wiki/Bottleneck_traveling_salesman_problem,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Boundary (graph theory),https://en.wikipedia.org/wiki/Boundary_(graph_theory),Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Bounding interval hierarchy,https://en.wikipedia.org/wiki/Bounding_interval_hierarchy,Trees (data structures),alma,"kapsam dışı: bilgisayar grafigi (isin izleme, sahne bolumleme) (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Bounding volume hierarchy,https://en.wikipedia.org/wiki/Bounding_volume_hierarchy,Geometric data structures,alma,"kapsam dışı: bilgisayar grafigi (isin izleme, sahne bolumleme) (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Bounds checking,https://en.wikipedia.org/wiki/Bounds_checking,Arrays,al,kapsam içi
+wikipedia_en_ek,en,Bramble (graph theory),https://en.wikipedia.org/wiki/Bramble_(graph_theory),Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Branching factor,https://en.wikipedia.org/wiki/Branching_factor,Analysis of algorithms,al,kapsam içi
+wikipedia_en_ek,en,Brandes' algorithm,https://en.wikipedia.org/wiki/Brandes'_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Bron–Kerbosch algorithm,https://en.wikipedia.org/wiki/Bron–Kerbosch_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Bully algorithm,https://en.wikipedia.org/wiki/Bully_algorithm,Graph algorithms,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,C-list (computer security),https://en.wikipedia.org/wiki/C-list_(computer_security),Arrays,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,C-trie,https://en.wikipedia.org/wiki/C-trie,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Calkin–Wilf tree,https://en.wikipedia.org/wiki/Calkin–Wilf_tree,Trees (data structures),alma,alan dışı: sayı kuramı ve saf matematik
+wikipedia_en_ek,en,Call graph,https://en.wikipedia.org/wiki/Call_graph,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Capacitated arc routing problem,https://en.wikipedia.org/wiki/Capacitated_arc_routing_problem,Graph algorithms,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Capacitated minimum spanning tree,https://en.wikipedia.org/wiki/Capacitated_minimum_spanning_tree,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,Cardinal tree,https://en.wikipedia.org/wiki/Cardinal_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Causal map,https://en.wikipedia.org/wiki/Causal_map,Graph data structures,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Cause–effect graph,https://en.wikipedia.org/wiki/Cause–effect_graph,Graph data structures,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Centrality,https://en.wikipedia.org/wiki/Centrality,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Certified dominating set,https://en.wikipedia.org/wiki/Certified_dominating_set,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Chaitin's algorithm,https://en.wikipedia.org/wiki/Chaitin's_algorithm,Graph algorithms,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Chemical sensor array,https://en.wikipedia.org/wiki/Chemical_sensor_array,Arrays,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Chordal completion,https://en.wikipedia.org/wiki/Chordal_completion,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Christofides algorithm,https://en.wikipedia.org/wiki/Christofides_algorithm,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Clique (graph theory),https://en.wikipedia.org/wiki/Clique_(graph_theory),Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Clique cover,https://en.wikipedia.org/wiki/Clique_cover,Graph theory objects,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Clique percolation method,https://en.wikipedia.org/wiki/Clique_percolation_method,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Closure problem,https://en.wikipedia.org/wiki/Closure_problem,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Color-coding,https://en.wikipedia.org/wiki/Color-coding,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Colour refinement algorithm,https://en.wikipedia.org/wiki/Colour_refinement_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Combinatorial map,https://en.wikipedia.org/wiki/Combinatorial_map,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Combinatorial search,https://en.wikipedia.org/wiki/Combinatorial_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Commentz-Walter algorithm,https://en.wikipedia.org/wiki/Commentz-Walter_algorithm,String matching algorithms,al,kapsam içi
+wikipedia_en_ek,en,Comparison of cryptographic hash functions,https://en.wikipedia.org/wiki/Comparison_of_cryptographic_hash_functions,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Comparison of data structures,https://en.wikipedia.org/wiki/Comparison_of_data_structures,Data structures,al,kapsam içi
+wikipedia_en_ek,en,Comparison of programming languages (array),https://en.wikipedia.org/wiki/Comparison_of_programming_languages_(array),Arrays,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Comparison of programming languages (associative array),https://en.wikipedia.org/wiki/Comparison_of_programming_languages_(associative_array),Associative arrays,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Competitive analysis (online algorithm),https://en.wikipedia.org/wiki/Competitive_analysis_(online_algorithm),Analysis of algorithms,al,kapsam içi
+wikipedia_en_ek,en,Compressed cover tree,https://en.wikipedia.org/wiki/Compressed_cover_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Compressed data structure,https://en.wikipedia.org/wiki/Compressed_data_structure,Data structures,al,kapsam içi
+wikipedia_en_ek,en,Conc-tree list,https://en.wikipedia.org/wiki/Conc-tree_list,Trees (data structures),alma,"kapsam dışı: eszamanli ve paralel veri yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Concurrent hash table,https://en.wikipedia.org/wiki/Concurrent_hash_table,Hash-based data structures,alma,"kapsam dışı: eszamanli ve paralel veri yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Content-addressable memory,https://en.wikipedia.org/wiki/Content-addressable_memory,Associative arrays,alma,kapsam dışı: donanım ve bellek teknolojisi
+wikipedia_en_ek,en,Content-addressable network,https://en.wikipedia.org/wiki/Content-addressable_network,Hash-based data structures,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Content-addressable parallel processor,https://en.wikipedia.org/wiki/Content-addressable_parallel_processor,Associative arrays,alma,kapsam dışı: donanım ve bellek teknolojisi
+wikipedia_en_ek,en,Content-addressable storage,https://en.wikipedia.org/wiki/Content-addressable_storage,Associative arrays,alma,kapsam dışı: donanım ve bellek teknolojisi
+wikipedia_en_ek,en,Contraction hierarchies,https://en.wikipedia.org/wiki/Contraction_hierarchies,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Control block,https://en.wikipedia.org/wiki/Control_block,Data structures,alma,kapsam dışı: işletim sistemi ve dosya sistemi
+wikipedia_en_ek,en,Core (graph theory),https://en.wikipedia.org/wiki/Core_(graph_theory),Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Count sketch,https://en.wikipedia.org/wiki/Count_sketch,Hash-based data structures,al,kapsam içi
+wikipedia_en_ek,en,Counting Bloom filter,https://en.wikipedia.org/wiki/Counting_Bloom_filter,Hash-based data structures,al,kapsam içi
+wikipedia_en_ek,en,Count–min sketch,https://en.wikipedia.org/wiki/Count–min_sketch,Hashing,al,kapsam içi
+wikipedia_en_ek,en,Courcelle's theorem,https://en.wikipedia.org/wiki/Courcelle's_theorem,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Cover tree,https://en.wikipedia.org/wiki/Cover_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Cryptographic hash function,https://en.wikipedia.org/wiki/Cryptographic_hash_function,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Ctrie,https://en.wikipedia.org/wiki/Ctrie,Hashing,alma,"kapsam dışı: eszamanli ve paralel veri yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Cuckoo filter,https://en.wikipedia.org/wiki/Cuckoo_filter,Hash-based data structures,al,kapsam içi
+wikipedia_en_ek,en,Curse of dimensionality,https://en.wikipedia.org/wiki/Curse_of_dimensionality,Dynamic programming,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Cuthill–McKee algorithm,https://en.wikipedia.org/wiki/Cuthill–McKee_algorithm,Graph algorithms,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Cycle (graph theory),https://en.wikipedia.org/wiki/Cycle_(graph_theory),Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Cycle double cover,https://en.wikipedia.org/wiki/Cycle_double_cover,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Cyclomatic number,https://en.wikipedia.org/wiki/Cyclomatic_number,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,D*,https://en.wikipedia.org/wiki/D*,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,DSatur,https://en.wikipedia.org/wiki/DSatur,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Degeneracy (graph theory),https://en.wikipedia.org/wiki/Degeneracy_(graph_theory),Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Degree-constrained spanning tree,https://en.wikipedia.org/wiki/Degree-constrained_spanning_tree,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,Dendrogram,https://en.wikipedia.org/wiki/Dendrogram,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Descendant tree (group theory),https://en.wikipedia.org/wiki/Descendant_tree_(group_theory),Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Deterministic acyclic finite state automaton,https://en.wikipedia.org/wiki/Deterministic_acyclic_finite_state_automaton,Graph data structures,al,kapsam içi
+wikipedia_en_ek,en,Difference bound matrix,https://en.wikipedia.org/wiki/Difference_bound_matrix,Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Difference list,https://en.wikipedia.org/wiki/Difference_list,Linked lists,al,kapsam içi
+wikipedia_en_ek,en,Difference-map algorithm,https://en.wikipedia.org/wiki/Difference-map_algorithm,Search algorithms,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Differential dynamic programming,https://en.wikipedia.org/wiki/Differential_dynamic_programming,Dynamic programming,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Dijkstra–Scholten algorithm,https://en.wikipedia.org/wiki/Dijkstra–Scholten_algorithm,Graph algorithms,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Dinic's algorithm,https://en.wikipedia.org/wiki/Dinic's_algorithm,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Directed cycle,https://en.wikipedia.org/wiki/Directed_cycle,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Dirhash,https://en.wikipedia.org/wiki/Dirhash,Hashing,alma,kapsam dışı: işletim sistemi ve dosya sistemi
+wikipedia_en_ek,en,Disparity filter algorithm of weighted network,https://en.wikipedia.org/wiki/Disparity_filter_algorithm_of_weighted_network,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Distance oracle,https://en.wikipedia.org/wiki/Distance_oracle,Graph data structures,al,kapsam içi
+wikipedia_en_ek,en,Distributed hash table,https://en.wikipedia.org/wiki/Distributed_hash_table,Hashing,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Distributed minimum spanning tree,https://en.wikipedia.org/wiki/Distributed_minimum_spanning_tree,Spanning tree,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Distributed tree search,https://en.wikipedia.org/wiki/Distributed_tree_search,Search algorithms,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Dominating set,https://en.wikipedia.org/wiki/Dominating_set,Graph theory objects,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Dope vector,https://en.wikipedia.org/wiki/Dope_vector,Arrays,al,kapsam içi
+wikipedia_en_ek,en,Double pushout graph rewriting,https://en.wikipedia.org/wiki/Double_pushout_graph_rewriting,Graph algorithms,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Doubly connected edge list,https://en.wikipedia.org/wiki/Doubly_connected_edge_list,Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Doubly linked face list,https://en.wikipedia.org/wiki/Doubly_linked_face_list,Linked lists,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Doubly logarithmic tree,https://en.wikipedia.org/wiki/Doubly_logarithmic_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Dovetailing (computer science),https://en.wikipedia.org/wiki/Dovetailing_(computer_science),Analysis of algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Dulmage–Mendelsohn decomposition,https://en.wikipedia.org/wiki/Dulmage–Mendelsohn_decomposition,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Dynamic discrete choice,https://en.wikipedia.org/wiki/Dynamic_discrete_choice,Dynamic programming,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Dynamic link matching,https://en.wikipedia.org/wiki/Dynamic_link_matching,Graph algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Dynamic time warping,https://en.wikipedia.org/wiki/Dynamic_time_warping,Dynamic programming,al,kapsam içi
+wikipedia_en_ek,en,Dynamization,https://en.wikipedia.org/wiki/Dynamization,Data structures,al,kapsam içi
+wikipedia_en_ek,en,E-graph,https://en.wikipedia.org/wiki/E-graph,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Ear decomposition,https://en.wikipedia.org/wiki/Ear_decomposition,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Earley parser,https://en.wikipedia.org/wiki/Earley_parser,Dynamic programming,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Edge cycle cover,https://en.wikipedia.org/wiki/Edge_cycle_cover,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Edge-graceful labeling,https://en.wikipedia.org/wiki/Edge-graceful_labeling,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Edmonds' algorithm,https://en.wikipedia.org/wiki/Edmonds'_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Edmonds–Karp algorithm,https://en.wikipedia.org/wiki/Edmonds–Karp_algorithm,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Efficient dominating set,https://en.wikipedia.org/wiki/Efficient_dominating_set,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Elevator algorithm,https://en.wikipedia.org/wiki/Elevator_algorithm,Sorting algorithms,alma,kapsam dışı: işletim sistemi ve dosya sistemi
+wikipedia_en_ek,en,Embedded zerotrees of wavelet transforms,https://en.wikipedia.org/wiki/Embedded_zerotrees_of_wavelet_transforms,Trees (data structures),alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Empirical algorithmics,https://en.wikipedia.org/wiki/Empirical_algorithmics,Analysis of algorithms,al,kapsam içi
+wikipedia_en_ek,en,End (graph theory),https://en.wikipedia.org/wiki/End_(graph_theory),Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Enfilade (Xanadu),https://en.wikipedia.org/wiki/Enfilade_(Xanadu),Trees (data structures),alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Entropy compression,https://en.wikipedia.org/wiki/Entropy_compression,Analysis of algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Eternal dominating set,https://en.wikipedia.org/wiki/Eternal_dominating_set,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Euclidean minimum spanning tree,https://en.wikipedia.org/wiki/Euclidean_minimum_spanning_tree,Spanning tree,alma,"kapsam dışı: hesaplamali geometri (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Expectiminimax,https://en.wikipedia.org/wiki/Expectiminimax,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,External memory graph traversal,https://en.wikipedia.org/wiki/External_memory_graph_traversal,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Extremal Ensemble Learning,https://en.wikipedia.org/wiki/Extremal_Ensemble_Learning,Graph algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,FKT algorithm,https://en.wikipedia.org/wiki/FKT_algorithm,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,FM-index,https://en.wikipedia.org/wiki/FM-index,String data structures,al,kapsam içi
+wikipedia_en_ek,en,Feature hashing,https://en.wikipedia.org/wiki/Feature_hashing,Hashing,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Feedback arc set,https://en.wikipedia.org/wiki/Feedback_arc_set,Graph theory objects,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Fieldtree,https://en.wikipedia.org/wiki/Fieldtree,Trees (data structures),alma,"kapsam dışı: veritabani ve uzamsal indeks yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Figurative system of human knowledge,https://en.wikipedia.org/wiki/Figurative_system_of_human_knowledge,Trees (data structures),alma,alan dışı: sayı kuramı ve saf matematik
+wikipedia_en_ek,en,Fine grained complexity,https://en.wikipedia.org/wiki/Fine_grained_complexity,Analysis of algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Finger search tree,https://en.wikipedia.org/wiki/Finger_search_tree,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Flexible array member,https://en.wikipedia.org/wiki/Flexible_array_member,Arrays,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Force-directed graph drawing,https://en.wikipedia.org/wiki/Force-directed_graph_drawing,Graph algorithms,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Ford–Fulkerson algorithm,https://en.wikipedia.org/wiki/Ford–Fulkerson_algorithm,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Forward–backward algorithm,https://en.wikipedia.org/wiki/Forward–backward_algorithm,Dynamic programming,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Fractal tree index,https://en.wikipedia.org/wiki/Fractal_tree_index,Trees (data structures),alma,"kapsam dışı: veritabani ve uzamsal indeks yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Fractional cascading,https://en.wikipedia.org/wiki/Fractional_cascading,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Free-space bitmap,https://en.wikipedia.org/wiki/Free-space_bitmap,Bit data structures,alma,kapsam dışı: işletim sistemi ve dosya sistemi
+wikipedia_en_ek,en,Friendly-index set,https://en.wikipedia.org/wiki/Friendly-index_set,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Fringe search,https://en.wikipedia.org/wiki/Fringe_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Fuzzy hashing,https://en.wikipedia.org/wiki/Fuzzy_hashing,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,GADDAG,https://en.wikipedia.org/wiki/GADDAG,Graph data structures,al,kapsam içi
+wikipedia_en_ek,en,GYO algorithm,https://en.wikipedia.org/wiki/GYO_algorithm,Graph algorithms,alma,kapsam dışı: veritabanı iç yapısı
+wikipedia_en_ek,en,Galactic algorithm,https://en.wikipedia.org/wiki/Galactic_algorithm,Analysis of algorithms,al,kapsam içi
+wikipedia_en_ek,en,Gallai–Edmonds decomposition,https://en.wikipedia.org/wiki/Gallai–Edmonds_decomposition,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Generalized suffix array,https://en.wikipedia.org/wiki/Generalized_suffix_array,Arrays,al,kapsam içi
+wikipedia_en_ek,en,Generalized suffix tree,https://en.wikipedia.org/wiki/Generalized_suffix_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Genetic algorithm,https://en.wikipedia.org/wiki/Genetic_algorithm,Search algorithms,alma,kapsam dışı: metasezgisel optimizasyon
+wikipedia_en_ek,en,Geodesic grid,https://en.wikipedia.org/wiki/Geodesic_grid,Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Geometric hashing,https://en.wikipedia.org/wiki/Geometric_hashing,Search algorithms,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Geometry of binary search trees,https://en.wikipedia.org/wiki/Geometry_of_binary_search_trees,Binary trees,al,kapsam içi
+wikipedia_en_ek,en,Gestalt pattern matching,https://en.wikipedia.org/wiki/Gestalt_pattern_matching,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,GiST,https://en.wikipedia.org/wiki/GiST,Trees (data structures),alma,kapsam dışı: veritabanı iç yapısı
+wikipedia_en_ek,en,Girvan–Newman algorithm,https://en.wikipedia.org/wiki/Girvan–Newman_algorithm,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Global dominating set,https://en.wikipedia.org/wiki/Global_dominating_set,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Gnutella,https://en.wikipedia.org/wiki/Gnutella,Hash-based data structures,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Goal node (computer science),https://en.wikipedia.org/wiki/Goal_node_(computer_science),Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,God's algorithm,https://en.wikipedia.org/wiki/God's_algorithm,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Golden-section search,https://en.wikipedia.org/wiki/Golden-section_search,Search algorithms,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Gomory–Hu tree,https://en.wikipedia.org/wiki/Gomory–Hu_tree,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Good spanning tree,https://en.wikipedia.org/wiki/Good_spanning_tree,Spanning tree,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Graceful labeling,https://en.wikipedia.org/wiki/Graceful_labeling,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Graph Coarsening Algorithm,https://en.wikipedia.org/wiki/Graph_Coarsening_Algorithm,Graph algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Graph bandwidth,https://en.wikipedia.org/wiki/Graph_bandwidth,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Graph center,https://en.wikipedia.org/wiki/Graph_center,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Graph edit distance,https://en.wikipedia.org/wiki/Graph_edit_distance,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Graph embedding,https://en.wikipedia.org/wiki/Graph_embedding,Graph algorithms,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Graph factorization,https://en.wikipedia.org/wiki/Graph_factorization,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Graph isomorphism,https://en.wikipedia.org/wiki/Graph_isomorphism,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Graph isomorphism problem,https://en.wikipedia.org/wiki/Graph_isomorphism_problem,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Graph kernel,https://en.wikipedia.org/wiki/Graph_kernel,Graph algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Graph minor,https://en.wikipedia.org/wiki/Graph_minor,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Graph neural network,https://en.wikipedia.org/wiki/Graph_neural_network,Graph algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Graph reduction,https://en.wikipedia.org/wiki/Graph_reduction,Graph algorithms,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Graph-structured stack,https://en.wikipedia.org/wiki/Graph-structured_stack,Graph data structures,al,kapsam içi
+wikipedia_en_ek,en,GraphQL,https://en.wikipedia.org/wiki/GraphQL,Graph data structures,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Graphic matroid,https://en.wikipedia.org/wiki/Graphic_matroid,Spanning tree,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Graphical time warping,https://en.wikipedia.org/wiki/Graphical_time_warping,Dynamic programming,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Graphplan,https://en.wikipedia.org/wiki/Graphplan,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Greedoid,https://en.wikipedia.org/wiki/Greedoid,Greedy algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Greedy algorithm for Egyptian fractions,https://en.wikipedia.org/wiki/Greedy_algorithm_for_Egyptian_fractions,Greedy algorithms,al,kapsam içi
+wikipedia_en_ek,en,Greedy randomized adaptive search procedure,https://en.wikipedia.org/wiki/Greedy_randomized_adaptive_search_procedure,Greedy algorithms,alma,kapsam dışı: metasezgisel optimizasyon
+wikipedia_en_ek,en,Grid bracing,https://en.wikipedia.org/wiki/Grid_bracing,Spanning tree,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Grid file,https://en.wikipedia.org/wiki/Grid_file,Arrays,alma,kapsam dışı: veritabanı iç yapısı
+wikipedia_en_ek,en,Grinberg's theorem,https://en.wikipedia.org/wiki/Grinberg's_theorem,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Group centrality,https://en.wikipedia.org/wiki/Group_centrality,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Grover's algorithm,https://en.wikipedia.org/wiki/Grover's_algorithm,Search algorithms,alma,kapsam dışı: donanım ve bellek teknolojisi
+wikipedia_en_ek,en,Grünbaum–Nash-Williams conjecture,https://en.wikipedia.org/wiki/Grünbaum–Nash-Williams_conjecture,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,H tree,https://en.wikipedia.org/wiki/H_tree,Trees (data structures),alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,HAT-trie,https://en.wikipedia.org/wiki/HAT-trie,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,HCS clustering algorithm,https://en.wikipedia.org/wiki/HCS_clustering_algorithm,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,HMAC,https://en.wikipedia.org/wiki/HMAC,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Half-exponential function,https://en.wikipedia.org/wiki/Half-exponential_function,Analysis of algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Hall violator,https://en.wikipedia.org/wiki/Hall_violator,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Hall-type theorems for hypergraphs,https://en.wikipedia.org/wiki/Hall-type_theorems_for_hypergraphs,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Hamiltonian completion,https://en.wikipedia.org/wiki/Hamiltonian_completion,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Hamiltonian cycle polynomial,https://en.wikipedia.org/wiki/Hamiltonian_cycle_polynomial,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Hamiltonian decomposition,https://en.wikipedia.org/wiki/Hamiltonian_decomposition,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Hamiltonian path,https://en.wikipedia.org/wiki/Hamiltonian_path,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Hamiltonian path problem,https://en.wikipedia.org/wiki/Hamiltonian_path_problem,Hamiltonian paths and cycles,al,kapsam içi
+wikipedia_en_ek,en,Hamilton–Jacobi–Bellman equation,https://en.wikipedia.org/wiki/Hamilton–Jacobi–Bellman_equation,Dynamic programming,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Hash calendar,https://en.wikipedia.org/wiki/Hash_calendar,Trees (data structures),alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Hash consing,https://en.wikipedia.org/wiki/Hash_consing,Hashing,al,kapsam içi
+wikipedia_en_ek,en,Hash filter,https://en.wikipedia.org/wiki/Hash_filter,Hash functions,al,kapsam içi
+wikipedia_en_ek,en,Hash join,https://en.wikipedia.org/wiki/Hash_join,Hashing,alma,kapsam dışı: veritabanı iç yapısı
+wikipedia_en_ek,en,Hash list,https://en.wikipedia.org/wiki/Hash_list,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Hash tree (persistent data structure),https://en.wikipedia.org/wiki/Hash_tree_(persistent_data_structure),Hashing,al,kapsam içi
+wikipedia_en_ek,en,Havel–Hakimi algorithm,https://en.wikipedia.org/wiki/Havel–Hakimi_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Haven (graph theory),https://en.wikipedia.org/wiki/Haven_(graph_theory),Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Herschel graph,https://en.wikipedia.org/wiki/Herschel_graph,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Hierarchical closeness,https://en.wikipedia.org/wiki/Hierarchical_closeness,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Hierarchical clustering of networks,https://en.wikipedia.org/wiki/Hierarchical_clustering_of_networks,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Hierarchical navigable small world,https://en.wikipedia.org/wiki/Hierarchical_navigable_small_world,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Hierarchical triangular mesh,https://en.wikipedia.org/wiki/Hierarchical_triangular_mesh,Trees (data structures),alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Highway dimension,https://en.wikipedia.org/wiki/Highway_dimension,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Hilbert R-tree,https://en.wikipedia.org/wiki/Hilbert_R-tree,R-tree,alma,"kapsam dışı: veritabani ve uzamsal indeks yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Hill climbing,https://en.wikipedia.org/wiki/Hill_climbing,Search algorithms,alma,"kapsam dışı: sayisal optimizasyon ve yerel arama (metasezgisel) (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Hollerith constant,https://en.wikipedia.org/wiki/Hollerith_constant,String data structures,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Hopcroft–Karp algorithm,https://en.wikipedia.org/wiki/Hopcroft–Karp_algorithm,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Hub labels,https://en.wikipedia.org/wiki/Hub_labels,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Hydra game,https://en.wikipedia.org/wiki/Hydra_game,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,HyperLogLog,https://en.wikipedia.org/wiki/HyperLogLog,Probabilistic data structures,al,kapsam içi
+wikipedia_en_ek,en,Hyperbolic tree,https://en.wikipedia.org/wiki/Hyperbolic_tree,Trees (data structures),alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Hypohamiltonian graph,https://en.wikipedia.org/wiki/Hypohamiltonian_graph,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Iacono's working set structure,https://en.wikipedia.org/wiki/Iacono's_working_set_structure,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Icosian game,https://en.wikipedia.org/wiki/Icosian_game,Hamiltonian paths and cycles,alma,alan dışı: oyun ve bulmaca ayrıntısı
+wikipedia_en_ek,en,Identicon,https://en.wikipedia.org/wiki/Identicon,Hash functions,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Immutable object,https://en.wikipedia.org/wiki/Immutable_object,Functional data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Implicit graph,https://en.wikipedia.org/wiki/Implicit_graph,Graph data structures,al,kapsam içi
+wikipedia_en_ek,en,Implicit k-d tree,https://en.wikipedia.org/wiki/Implicit_k-d_tree,Trees (data structures),alma,"kapsam dışı: bilgisayar grafigi (isin izleme, sahne bolumleme) (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Incidence (graph),https://en.wikipedia.org/wiki/Incidence_(graph),Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Incremental heuristic search,https://en.wikipedia.org/wiki/Incremental_heuristic_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Independence complex,https://en.wikipedia.org/wiki/Independence_complex,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Independence dominating set,https://en.wikipedia.org/wiki/Independence_dominating_set,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Independent dominating set,https://en.wikipedia.org/wiki/Independent_dominating_set,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Independent set (graph theory),https://en.wikipedia.org/wiki/Independent_set_(graph_theory),Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Index mapping,https://en.wikipedia.org/wiki/Index_mapping,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Induced matching,https://en.wikipedia.org/wiki/Induced_matching,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Induced path,https://en.wikipedia.org/wiki/Induced_path,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Induced subgraph,https://en.wikipedia.org/wiki/Induced_subgraph,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Infinite-tree automaton,https://en.wikipedia.org/wiki/Infinite-tree_automaton,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Initial attractiveness,https://en.wikipedia.org/wiki/Initial_attractiveness,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Instruction path length,https://en.wikipedia.org/wiki/Instruction_path_length,Analysis of algorithms,alma,"kapsam dışı: bilgisayar donanimi ve performans olcumu (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,InterPlanetary File System,https://en.wikipedia.org/wiki/InterPlanetary_File_System,Hash-based data structures,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Interleave lower bound,https://en.wikipedia.org/wiki/Interleave_lower_bound,Binary trees,al,kapsam içi
+wikipedia_en_ek,en,Internal node,https://en.wikipedia.org/wiki/Internal_node,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Interval union-split-find,https://en.wikipedia.org/wiki/Interval_union-split-find,Data structures,al,kapsam içi
+wikipedia_en_ek,en,Inverted index,https://en.wikipedia.org/wiki/Inverted_index,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Irregular matrix,https://en.wikipedia.org/wiki/Irregular_matrix,Arrays,al,kapsam içi
+wikipedia_en_ek,en,Iterative compression,https://en.wikipedia.org/wiki/Iterative_compression,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Journal of Graph Algorithms and Applications,https://en.wikipedia.org/wiki/Journal_of_Graph_Algorithms_and_Applications,Graph algorithms,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+wikipedia_en_ek,en,Judy array,https://en.wikipedia.org/wiki/Judy_array,Associative arrays,al,kapsam içi
+wikipedia_en_ek,en,Jump point search,https://en.wikipedia.org/wiki/Jump_point_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Junction tree algorithm,https://en.wikipedia.org/wiki/Junction_tree_algorithm,Graph algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,K-D heap,https://en.wikipedia.org/wiki/K-D_heap,Heaps (data structures),al,kapsam içi
+wikipedia_en_ek,en,K-D-B-tree,https://en.wikipedia.org/wiki/K-D-B-tree,Trees (data structures),alma,"kapsam dışı: veritabani ve uzamsal indeks yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,K-minimum spanning tree,https://en.wikipedia.org/wiki/K-minimum_spanning_tree,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,K-nearest neighbors algorithm,https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,KHOPCA clustering algorithm,https://en.wikipedia.org/wiki/KHOPCA_clustering_algorithm,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Kademlia,https://en.wikipedia.org/wiki/Kademlia,Hashing,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Kaprekar's routine,https://en.wikipedia.org/wiki/Kaprekar's_routine,Sorting algorithms,alma,alan dışı: oyun ve bulmaca ayrıntısı
+wikipedia_en_ek,en,Kernelization,https://en.wikipedia.org/wiki/Kernelization,Analysis of algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Key-independent optimality,https://en.wikipedia.org/wiki/Key-independent_optimality,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Key–value database,https://en.wikipedia.org/wiki/Key–value_database,Associative arrays,alma,kapsam dışı: veritabanı iç yapısı
+wikipedia_en_ek,en,Kinetic closest pair,https://en.wikipedia.org/wiki/Kinetic_closest_pair,Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Kinetic diameter (data),https://en.wikipedia.org/wiki/Kinetic_diameter_(data),Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Kinetic minimum box,https://en.wikipedia.org/wiki/Kinetic_minimum_box,Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Kinetic width,https://en.wikipedia.org/wiki/Kinetic_width,Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Kirchhoff's theorem,https://en.wikipedia.org/wiki/Kirchhoff's_theorem,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,Klee–Minty cube,https://en.wikipedia.org/wiki/Klee–Minty_cube,Analysis of algorithms,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Kleitman–Wang algorithms,https://en.wikipedia.org/wiki/Kleitman–Wang_algorithms,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Knowledge graph embedding,https://en.wikipedia.org/wiki/Knowledge_graph_embedding,Graph algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Knuth's Simpath algorithm,https://en.wikipedia.org/wiki/Knuth's_Simpath_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Koorde,https://en.wikipedia.org/wiki/Koorde,Hashing,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Korn–Kreer–Lenssen model,https://en.wikipedia.org/wiki/Korn–Kreer–Lenssen_model,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,LCF notation,https://en.wikipedia.org/wiki/LCF_notation,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Late move reductions,https://en.wikipedia.org/wiki/Late_move_reductions,Search algorithms,alma,alan dışı: oyun ve bulmaca ayrıntısı
+wikipedia_en_ek,en,Lattice model (finance),https://en.wikipedia.org/wiki/Lattice_model_(finance),Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Leaf node,https://en.wikipedia.org/wiki/Leaf_node,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Left rotation,https://en.wikipedia.org/wiki/Left_rotation,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Level structure,https://en.wikipedia.org/wiki/Level_structure,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Levenshtein automaton,https://en.wikipedia.org/wiki/Levenshtein_automaton,String matching algorithms,al,kapsam içi
+wikipedia_en_ek,en,Lifelong Planning A*,https://en.wikipedia.org/wiki/Lifelong_Planning_A*,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Lightmap,https://en.wikipedia.org/wiki/Lightmap,Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Linear octree,https://en.wikipedia.org/wiki/Linear_octree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Linear-quadratic regulator rapidly exploring random tree,https://en.wikipedia.org/wiki/Linear-quadratic_regulator_rapidly_exploring_random_tree,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Link prediction,https://en.wikipedia.org/wiki/Link_prediction,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,List update problem,https://en.wikipedia.org/wiki/List_update_problem,Analysis of algorithms,al,kapsam içi
+wikipedia_en_ek,en,List-labeling problem,https://en.wikipedia.org/wiki/List-labeling_problem,Amortized data structures,al,kapsam içi
+wikipedia_en_ek,en,Locality-preserving hashing,https://en.wikipedia.org/wiki/Locality-preserving_hashing,Hash functions,al,kapsam içi
+wikipedia_en_ek,en,Locality-sensitive hashing,https://en.wikipedia.org/wiki/Locality-sensitive_hashing,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Look-ahead (backtracking),https://en.wikipedia.org/wiki/Look-ahead_(backtracking),Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Loop (graph theory),https://en.wikipedia.org/wiki/Loop_(graph_theory),Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Lovász conjecture,https://en.wikipedia.org/wiki/Lovász_conjecture,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,M-tree,https://en.wikipedia.org/wiki/M-tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,METIS,https://en.wikipedia.org/wiki/METIS,Graph algorithms,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,MTD(f),https://en.wikipedia.org/wiki/MTD(f),Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,MaMF,https://en.wikipedia.org/wiki/MaMF,Search algorithms,alma,alan dışı: bilgi erişimi ve metin sıralama
+wikipedia_en_ek,en,Map (graph theory),https://en.wikipedia.org/wiki/Map_(graph_theory),Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Markov chain tree theorem,https://en.wikipedia.org/wiki/Markov_chain_tree_theorem,Spanning tree,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Markov decision process,https://en.wikipedia.org/wiki/Markov_decision_process,Dynamic programming,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Matrix representation,https://en.wikipedia.org/wiki/Matrix_representation,Arrays,al,kapsam içi
+wikipedia_en_ek,en,MaxCliqueDyn algorithm,https://en.wikipedia.org/wiki/MaxCliqueDyn_algorithm,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Maximal independent set,https://en.wikipedia.org/wiki/Maximal_independent_set,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Maximum clade credibility tree,https://en.wikipedia.org/wiki/Maximum_clade_credibility_tree,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Maximum cut,https://en.wikipedia.org/wiki/Maximum_cut,Graph theory objects,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Maximum inner-product search,https://en.wikipedia.org/wiki/Maximum_inner-product_search,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Median cut,https://en.wikipedia.org/wiki/Median_cut,Sorting algorithms,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Memory-bound function,https://en.wikipedia.org/wiki/Memory-bound_function,Analysis of algorithms,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Metric tree,https://en.wikipedia.org/wiki/Metric_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Min/max kd-tree,https://en.wikipedia.org/wiki/Min/max_kd-tree,Trees (data structures),alma,"kapsam dışı: bilgisayar grafigi (isin izleme, sahne bolumleme) (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,MinHash,https://en.wikipedia.org/wiki/MinHash,Hashing,al,kapsam içi
+wikipedia_en_ek,en,Minimax,https://en.wikipedia.org/wiki/Minimax,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Minimum cut,https://en.wikipedia.org/wiki/Minimum_cut,Graph theory objects,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Minimum degree spanning tree,https://en.wikipedia.org/wiki/Minimum_degree_spanning_tree,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,Minimum mean weight cycle,https://en.wikipedia.org/wiki/Minimum_mean_weight_cycle,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Minimum routing cost spanning tree,https://en.wikipedia.org/wiki/Minimum_routing_cost_spanning_tree,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,Minimum spanning tree-based segmentation,https://en.wikipedia.org/wiki/Minimum_spanning_tree-based_segmentation,Spanning tree,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Minimum-cost spanning tree game,https://en.wikipedia.org/wiki/Minimum-cost_spanning_tree_game,Spanning tree,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Minimum-diameter spanning tree,https://en.wikipedia.org/wiki/Minimum-diameter_spanning_tree,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,Misra & Gries edge-coloring algorithm,https://en.wikipedia.org/wiki/Misra_&_Gries_edge-coloring_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Mobilegeddon,https://en.wikipedia.org/wiki/Mobilegeddon,Search algorithms,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+wikipedia_en_ek,en,Modular decomposition,https://en.wikipedia.org/wiki/Modular_decomposition,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Move generation,https://en.wikipedia.org/wiki/Move_generation,Search algorithms,alma,alan dışı: oyun ve bulmaca ayrıntısı
+wikipedia_en_ek,en,Multiple Spanning Tree Protocol,https://en.wikipedia.org/wiki/Multiple_Spanning_Tree_Protocol,Spanning tree,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Multiple edges,https://en.wikipedia.org/wiki/Multiple_edges,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Natural sort order,https://en.wikipedia.org/wiki/Natural_sort_order,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Navigation mesh,https://en.wikipedia.org/wiki/Navigation_mesh,Graph data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Nearest neighbor search,https://en.wikipedia.org/wiki/Nearest_neighbor_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Neighbourhood (graph theory),https://en.wikipedia.org/wiki/Neighbourhood_(graph_theory),Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Net (polyhedron),https://en.wikipedia.org/wiki/Net_(polyhedron),Spanning tree,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Netstring,https://en.wikipedia.org/wiki/Netstring,String data structures,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Network flow problem,https://en.wikipedia.org/wiki/Network_flow_problem,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Network simplex algorithm,https://en.wikipedia.org/wiki/Network_simplex_algorithm,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Newick format,https://en.wikipedia.org/wiki/Newick_format,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,NewsRx,https://en.wikipedia.org/wiki/NewsRx,Search algorithms,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+wikipedia_en_ek,en,Non-blocking linked list,https://en.wikipedia.org/wiki/Non-blocking_linked_list,Linked lists,alma,"kapsam dışı: eszamanli ve paralel veri yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Nonblocker,https://en.wikipedia.org/wiki/Nonblocker,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Nonblocking minimal spanning switch,https://en.wikipedia.org/wiki/Nonblocking_minimal_spanning_switch,Graph algorithms,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Null-move heuristic,https://en.wikipedia.org/wiki/Null-move_heuristic,Search algorithms,alma,alan dışı: oyun ve bulmaca ayrıntısı
+wikipedia_en_ek,en,Null-terminated string,https://en.wikipedia.org/wiki/Null-terminated_string,String data structures,al,kapsam içi
+wikipedia_en_ek,en,Oblivious RAM,https://en.wikipedia.org/wiki/Oblivious_RAM,Analysis of algorithms,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Oblivious data structure,https://en.wikipedia.org/wiki/Oblivious_data_structure,Data structures,al,kapsam içi
+wikipedia_en_ek,en,Odd cycle transversal,https://en.wikipedia.org/wiki/Odd_cycle_transversal,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Odor source localization,https://en.wikipedia.org/wiki/Odor_source_localization,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Optimal stopping,https://en.wikipedia.org/wiki/Optimal_stopping,Dynamic programming,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Ordered key–value store,https://en.wikipedia.org/wiki/Ordered_key–value_store,Associative arrays,alma,kapsam dışı: veritabanı iç yapısı
+wikipedia_en_ek,en,Ordinal tree,https://en.wikipedia.org/wiki/Ordinal_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Ore's theorem,https://en.wikipedia.org/wiki/Ore's_theorem,Hamiltonian paths and cycles,al,kapsam içi
+wikipedia_en_ek,en,Orientation (graph theory),https://en.wikipedia.org/wiki/Orientation_(graph_theory),Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Outline (list),https://en.wikipedia.org/wiki/Outline_(list),Trees (data structures),alma,alan dışı: sayı kuramı ve saf matematik
+wikipedia_en_ek,en,Output-sensitive algorithm,https://en.wikipedia.org/wiki/Output-sensitive_algorithm,Analysis of algorithms,al,kapsam içi
+wikipedia_en_ek,en,PH-tree,https://en.wikipedia.org/wiki/PH-tree,Trees (data structures),alma,"kapsam dışı: veritabani ve uzamsal indeks yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,PQ tree,https://en.wikipedia.org/wiki/PQ_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Packed storage matrix,https://en.wikipedia.org/wiki/Packed_storage_matrix,Arrays,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Packrat parser,https://en.wikipedia.org/wiki/Packrat_parser,Dynamic programming,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,PageRank,https://en.wikipedia.org/wiki/PageRank,Graph algorithms,alma,"kapsam dışı: ag bilimi (web sayfasi siralama) (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Paired dominating set,https://en.wikipedia.org/wiki/Paired_dominating_set,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Palindrome tree,https://en.wikipedia.org/wiki/Palindrome_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Pancyclic graph,https://en.wikipedia.org/wiki/Pancyclic_graph,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Parallel algorithms for minimum spanning trees,https://en.wikipedia.org/wiki/Parallel_algorithms_for_minimum_spanning_trees,Spanning tree,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Parallel all-pairs shortest path algorithm,https://en.wikipedia.org/wiki/Parallel_all-pairs_shortest_path_algorithm,Graph algorithms,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Parallel breadth-first search,https://en.wikipedia.org/wiki/Parallel_breadth-first_search,Graph algorithms,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Parallel metaheuristic,https://en.wikipedia.org/wiki/Parallel_metaheuristic,Search algorithms,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Parallel single-source shortest path algorithm,https://en.wikipedia.org/wiki/Parallel_single-source_shortest_path_algorithm,Graph algorithms,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Parse tree,https://en.wikipedia.org/wiki/Parse_tree,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Partially observable Markov decision process,https://en.wikipedia.org/wiki/Partially_observable_Markov_decision_process,Dynamic programming,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Path (graph theory),https://en.wikipedia.org/wiki/Path_(graph_theory),Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Path cover,https://en.wikipedia.org/wiki/Path_cover,Graph theory objects,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Pebble automaton,https://en.wikipedia.org/wiki/Pebble_automaton,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Perceptual hashing,https://en.wikipedia.org/wiki/Perceptual_hashing,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Peripheral cycle,https://en.wikipedia.org/wiki/Peripheral_cycle,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Persistent array,https://en.wikipedia.org/wiki/Persistent_array,Arrays,al,kapsam içi
+wikipedia_en_ek,en,Pfaffian orientation,https://en.wikipedia.org/wiki/Pfaffian_orientation,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,PhotoDNA,https://en.wikipedia.org/wiki/PhotoDNA,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Phrase search,https://en.wikipedia.org/wiki/Phrase_search,Search algorithms,alma,alan dışı: bilgi erişimi ve metin sıralama
+wikipedia_en_ek,en,Phylogenetic tree,https://en.wikipedia.org/wiki/Phylogenetic_tree,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Piece table,https://en.wikipedia.org/wiki/Piece_table,String data structures,al,kapsam içi
+wikipedia_en_ek,en,Planar cover,https://en.wikipedia.org/wiki/Planar_cover,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Point location,https://en.wikipedia.org/wiki/Point_location,Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Polychotomous key,https://en.wikipedia.org/wiki/Polychotomous_key,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Polylogarithmic function,https://en.wikipedia.org/wiki/Polylogarithmic_function,Analysis of algorithms,al,kapsam içi
+wikipedia_en_ek,en,Polynomial delay,https://en.wikipedia.org/wiki/Polynomial_delay,Analysis of algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Postings list,https://en.wikipedia.org/wiki/Postings_list,Data structures,al,kapsam içi
+wikipedia_en_ek,en,Pre-topological order,https://en.wikipedia.org/wiki/Pre-topological_order,Sorting algorithms,al,kapsam içi
+wikipedia_en_ek,en,Prefix order,https://en.wikipedia.org/wiki/Prefix_order,Trees (data structures),alma,alan dışı: sayı kuramı ve saf matematik
+wikipedia_en_ek,en,Prisma (ORM),https://en.wikipedia.org/wiki/Prisma_(ORM),Graph data structures,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Private set intersection,https://en.wikipedia.org/wiki/Private_set_intersection,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Program structure tree,https://en.wikipedia.org/wiki/Program_structure_tree,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Proof-number search,https://en.wikipedia.org/wiki/Proof-number_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Propositional directed acyclic graph,https://en.wikipedia.org/wiki/Propositional_directed_acyclic_graph,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Pseudoforest,https://en.wikipedia.org/wiki/Pseudoforest,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Push–relabel maximum flow algorithm,https://en.wikipedia.org/wiki/Push–relabel_maximum_flow_algorithm,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Puzzle friendliness,https://en.wikipedia.org/wiki/Puzzle_friendliness,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Qsort,https://en.wikipedia.org/wiki/Qsort,Sorting algorithms,al,kapsam içi
+wikipedia_en_ek,en,Quadratic knapsack problem,https://en.wikipedia.org/wiki/Quadratic_knapsack_problem,Dynamic programming,al,kapsam içi
+wikipedia_en_ek,en,Quantum sort,https://en.wikipedia.org/wiki/Quantum_sort,Sorting algorithms,alma,kapsam dışı: donanım ve bellek teknolojisi
+wikipedia_en_ek,en,Quasi-polynomial time,https://en.wikipedia.org/wiki/Quasi-polynomial_time,Analysis of algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Query expansion,https://en.wikipedia.org/wiki/Query_expansion,Search algorithms,alma,alan dışı: bilgi erişimi ve metin sıralama
+wikipedia_en_ek,en,Quotient filter,https://en.wikipedia.org/wiki/Quotient_filter,Hashing,al,kapsam içi
+wikipedia_en_ek,en,R-tree,https://en.wikipedia.org/wiki/R-tree,R-tree,alma,"kapsam dışı: veritabani ve uzamsal indeks yapisi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Radial tree,https://en.wikipedia.org/wiki/Radial_tree,Trees (data structures),alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Radix selection,https://en.wikipedia.org/wiki/Radix_selection,Selection algorithms,al,kapsam içi
+wikipedia_en_ek,en,Rainbow matching,https://en.wikipedia.org/wiki/Rainbow_matching,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Rainbow table,https://en.wikipedia.org/wiki/Rainbow_table,Search algorithms,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Raita algorithm,https://en.wikipedia.org/wiki/Raita_algorithm,String matching algorithms,al,kapsam içi
+wikipedia_en_ek,en,Random minimum spanning tree,https://en.wikipedia.org/wiki/Random_minimum_spanning_tree,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,Random tree,https://en.wikipedia.org/wiki/Random_tree,Probabilistic data structures,al,kapsam içi
+wikipedia_en_ek,en,Range (computer programming),https://en.wikipedia.org/wiki/Range_(computer_programming),Arrays,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Range query tree,https://en.wikipedia.org/wiki/Range_query_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Range reporting,https://en.wikipedia.org/wiki/Range_reporting,Geometric data structures,alma,"kapsam dışı: hesaplamali geometri (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Range searching,https://en.wikipedia.org/wiki/Range_searching,Geometric data structures,alma,"kapsam dışı: hesaplamali geometri (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Rank (computer programming),https://en.wikipedia.org/wiki/Rank_(computer_programming),Arrays,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Ranked alphabet,https://en.wikipedia.org/wiki/Ranked_alphabet,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Rapidly exploring dense trees,https://en.wikipedia.org/wiki/Rapidly_exploring_dense_trees,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Rapidly exploring random tree,https://en.wikipedia.org/wiki/Rapidly_exploring_random_tree,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Rectilinear minimum spanning tree,https://en.wikipedia.org/wiki/Rectilinear_minimum_spanning_tree,Spanning tree,alma,"kapsam dışı: hesaplamali geometri (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Recursive economics,https://en.wikipedia.org/wiki/Recursive_economics,Dynamic programming,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Recursive largest first algorithm,https://en.wikipedia.org/wiki/Recursive_largest_first_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Region (model checking),https://en.wikipedia.org/wiki/Region_(model_checking),Data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Relative gain array,https://en.wikipedia.org/wiki/Relative_gain_array,Arrays,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Relaxed k-d tree,https://en.wikipedia.org/wiki/Relaxed_k-d_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Rendezvous hashing,https://en.wikipedia.org/wiki/Rendezvous_hashing,Hashing,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Retrieval Data Structure,https://en.wikipedia.org/wiki/Retrieval_Data_Structure,Associative arrays,al,kapsam içi
+wikipedia_en_ek,en,Reverse lookup,https://en.wikipedia.org/wiki/Reverse_lookup,Arrays,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+wikipedia_en_ek,en,Reverse-search algorithm,https://en.wikipedia.org/wiki/Reverse-search_algorithm,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Right rotation,https://en.wikipedia.org/wiki/Right_rotation,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Rocchio algorithm,https://en.wikipedia.org/wiki/Rocchio_algorithm,Search algorithms,alma,alan dışı: bilgi erişimi ve metin sıralama
+wikipedia_en_ek,en,Rocha–Thatte cycle detection algorithm,https://en.wikipedia.org/wiki/Rocha–Thatte_cycle_detection_algorithm,Graph algorithms,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Rolling hash,https://en.wikipedia.org/wiki/Rolling_hash,Hash functions,al,kapsam içi
+wikipedia_en_ek,en,Roman dominating set,https://en.wikipedia.org/wiki/Roman_dominating_set,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Rose tree,https://en.wikipedia.org/wiki/Rose_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Rotation distance,https://en.wikipedia.org/wiki/Rotation_distance,Binary trees,al,kapsam içi
+wikipedia_en_ek,en,Routing table,https://en.wikipedia.org/wiki/Routing_table,Data structures,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Run of a sequence,https://en.wikipedia.org/wiki/Run_of_a_sequence,Sorting algorithms,al,kapsam içi
+wikipedia_en_ek,en,Ruzzo–Tompa algorithm,https://en.wikipedia.org/wiki/Ruzzo–Tompa_algorithm,Dynamic programming,al,kapsam içi
+wikipedia_en_ek,en,SMA*,https://en.wikipedia.org/wiki/SMA*,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,SPQR tree,https://en.wikipedia.org/wiki/SPQR_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,SSS*,https://en.wikipedia.org/wiki/SSS*,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Sachs subgraph,https://en.wikipedia.org/wiki/Sachs_subgraph,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Scene graph,https://en.wikipedia.org/wiki/Scene_graph,Graph data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Schwartzian transform,https://en.wikipedia.org/wiki/Schwartzian_transform,Sorting algorithms,al,kapsam içi
+wikipedia_en_ek,en,Sea of nodes,https://en.wikipedia.org/wiki/Sea_of_nodes,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Search game,https://en.wikipedia.org/wiki/Search_game,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Search-based software engineering,https://en.wikipedia.org/wiki/Search-based_software_engineering,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Seidel's algorithm,https://en.wikipedia.org/wiki/Seidel's_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Semantic Brand Score,https://en.wikipedia.org/wiki/Semantic_Brand_Score,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Semantic resolution tree,https://en.wikipedia.org/wiki/Semantic_resolution_tree,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Sentential decision diagram,https://en.wikipedia.org/wiki/Sentential_decision_diagram,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Set intersection oracle,https://en.wikipedia.org/wiki/Set_intersection_oracle,Data structures,al,kapsam içi
+wikipedia_en_ek,en,Sethi–Ullman algorithm,https://en.wikipedia.org/wiki/Sethi–Ullman_algorithm,Graph algorithms,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Shabal,https://en.wikipedia.org/wiki/Shabal,Hashing,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Shortness exponent,https://en.wikipedia.org/wiki/Shortness_exponent,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Siamese method,https://en.wikipedia.org/wiki/Siamese_method,Search algorithms,alma,alan dışı: oyun ve bulmaca ayrıntısı
+wikipedia_en_ek,en,Sibling node,https://en.wikipedia.org/wiki/Sibling_node,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,SimHash,https://en.wikipedia.org/wiki/SimHash,Hashing,al,kapsam içi
+wikipedia_en_ek,en,Similarity search,https://en.wikipedia.org/wiki/Similarity_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Simplex tree,https://en.wikipedia.org/wiki/Simplex_tree,Trees (data structures),alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Single-entry single-exit,https://en.wikipedia.org/wiki/Single-entry_single-exit,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Skein (graph theory),https://en.wikipedia.org/wiki/Skein_(graph_theory),Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Skew partition,https://en.wikipedia.org/wiki/Skew_partition,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Skip graph,https://en.wikipedia.org/wiki/Skip_graph,Graph data structures,alma,kapsam dışı: paralel ve dağıtık algoritmalar
+wikipedia_en_ek,en,Slop (search algorithms),https://en.wikipedia.org/wiki/Slop_(search_algorithms),Search algorithms,alma,alan dışı: bilgi erişimi ve metin sıralama
+wikipedia_en_ek,en,Smith–Waterman algorithm,https://en.wikipedia.org/wiki/Smith–Waterman_algorithm,Dynamic programming,al,kapsam içi
+wikipedia_en_ek,en,Smoothed analysis,https://en.wikipedia.org/wiki/Smoothed_analysis,Analysis of algorithms,al,kapsam içi
+wikipedia_en_ek,en,Sort (C++),https://en.wikipedia.org/wiki/Sort_(C++),Sorting algorithms,al,kapsam içi
+wikipedia_en_ek,en,Sort (Unix),https://en.wikipedia.org/wiki/Sort_(Unix),Sorting algorithms,alma,kapsam dışı: işletim sistemi ve dosya sistemi
+wikipedia_en_ek,en,Sorting,https://en.wikipedia.org/wiki/Sorting,Sorting algorithms,al,kapsam içi
+wikipedia_en_ek,en,Sorting number,https://en.wikipedia.org/wiki/Sorting_number,Comparison sorts,al,kapsam içi
+wikipedia_en_ek,en,Spaced seed,https://en.wikipedia.org/wiki/Spaced_seed,String matching algorithms,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Spanning Tree Protocol,https://en.wikipedia.org/wiki/Spanning_Tree_Protocol,Spanning tree,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Spectral layout,https://en.wikipedia.org/wiki/Spectral_layout,Graph algorithms,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Spiral hashing,https://en.wikipedia.org/wiki/Spiral_hashing,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Split (graph theory),https://en.wikipedia.org/wiki/Split_(graph_theory),Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Split (phylogenetics),https://en.wikipedia.org/wiki/Split_(phylogenetics),Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Spreading activation,https://en.wikipedia.org/wiki/Spreading_activation,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Stack search,https://en.wikipedia.org/wiki/Stack_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,State-space search,https://en.wikipedia.org/wiki/State-space_search,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Static hashing,https://en.wikipedia.org/wiki/Static_hashing,Hashing,al,kapsam içi
+wikipedia_en_ek,en,Stern–Brocot tree,https://en.wikipedia.org/wiki/Stern–Brocot_tree,Trees (data structures),alma,alan dışı: sayı kuramı ve saf matematik
+wikipedia_en_ek,en,Stochastic dynamic programming,https://en.wikipedia.org/wiki/Stochastic_dynamic_programming,Dynamic programming,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Stoer–Wagner algorithm,https://en.wikipedia.org/wiki/Stoer–Wagner_algorithm,Graph algorithms,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+wikipedia_en_ek,en,Stream (abstract data type),https://en.wikipedia.org/wiki/Stream_(abstract_data_type),Functional data structures,al,kapsam içi
+wikipedia_en_ek,en,Stride of an array,https://en.wikipedia.org/wiki/Stride_of_an_array,Arrays,al,kapsam içi
+wikipedia_en_ek,en,Strong orientation,https://en.wikipedia.org/wiki/Strong_orientation,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Subgraph isomorphism problem,https://en.wikipedia.org/wiki/Subgraph_isomorphism_problem,Graph algorithms,alma,kapsam dışı: ileri algoritma teorisi
+wikipedia_en_ek,en,Subhamiltonian graph,https://en.wikipedia.org/wiki/Subhamiltonian_graph,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Substructure search,https://en.wikipedia.org/wiki/Substructure_search,Graph algorithms,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Succinct data structure,https://en.wikipedia.org/wiki/Succinct_data_structure,Succinct data structure,al,kapsam içi
+wikipedia_en_ek,en,Sudoku solving algorithms,https://en.wikipedia.org/wiki/Sudoku_solving_algorithms,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Suffix tree clustering,https://en.wikipedia.org/wiki/Suffix_tree_clustering,Trees (data structures),alma,alan dışı: bilgi erişimi ve metin sıralama
+wikipedia_en_ek,en,Support vertex,https://en.wikipedia.org/wiki/Support_vertex,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Suurballe's algorithm,https://en.wikipedia.org/wiki/Suurballe's_algorithm,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Symmetric hash join,https://en.wikipedia.org/wiki/Symmetric_hash_join,Hashing,alma,kapsam dışı: veritabanı iç yapısı
+wikipedia_en_ek,en,T-theory,https://en.wikipedia.org/wiki/T-theory,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Tabled logic programming,https://en.wikipedia.org/wiki/Tabled_logic_programming,Dynamic programming,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Tabu search,https://en.wikipedia.org/wiki/Tabu_search,Search algorithms,alma,kapsam dışı: metasezgisel optimizasyon
+wikipedia_en_ek,en,Tait's conjecture,https://en.wikipedia.org/wiki/Tait's_conjecture,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Tensor (machine learning),https://en.wikipedia.org/wiki/Tensor_(machine_learning),Arrays,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Term graph,https://en.wikipedia.org/wiki/Term_graph,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Term indexing,https://en.wikipedia.org/wiki/Term_indexing,Data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,The Art of Computer Programming,https://en.wikipedia.org/wiki/The_Art_of_Computer_Programming,Analysis of algorithms,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+wikipedia_en_ek,en,Theta*,https://en.wikipedia.org/wiki/Theta*,Search algorithms,al,kapsam içi
+wikipedia_en_ek,en,Thought vector,https://en.wikipedia.org/wiki/Thought_vector,Search algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Toeplitz Hash Algorithm,https://en.wikipedia.org/wiki/Toeplitz_Hash_Algorithm,Hash functions,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Tor (network),https://en.wikipedia.org/wiki/Tor_(network),Hash-based data structures,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Trace tree,https://en.wikipedia.org/wiki/Trace_tree,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Transit node routing,https://en.wikipedia.org/wiki/Transit_node_routing,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Tree (automata theory),https://en.wikipedia.org/wiki/Tree_(automata_theory),Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Tree accumulation,https://en.wikipedia.org/wiki/Tree_accumulation,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Tree automaton,https://en.wikipedia.org/wiki/Tree_automaton,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Tree contraction,https://en.wikipedia.org/wiki/Tree_contraction,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Tree decomposition,https://en.wikipedia.org/wiki/Tree_decomposition,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Tree network,https://en.wikipedia.org/wiki/Tree_network,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Tree of primitive Pythagorean triples,https://en.wikipedia.org/wiki/Tree_of_primitive_Pythagorean_triples,Trees (data structures),alma,alan dışı: sayı kuramı ve saf matematik
+wikipedia_en_ek,en,Tree rearrangement,https://en.wikipedia.org/wiki/Tree_rearrangement,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Tree spanner,https://en.wikipedia.org/wiki/Tree_spanner,Spanning tree,al,kapsam içi
+wikipedia_en_ek,en,Tree structure,https://en.wikipedia.org/wiki/Tree_structure,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Tree transducer,https://en.wikipedia.org/wiki/Tree_transducer,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Tree-walking automaton,https://en.wikipedia.org/wiki/Tree-walking_automaton,Trees (data structures),alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Treemapping,https://en.wikipedia.org/wiki/Treemapping,Trees (data structures),alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Triangulated irregular network,https://en.wikipedia.org/wiki/Triangulated_irregular_network,Geometric data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Trigram search,https://en.wikipedia.org/wiki/Trigram_search,Search algorithms,alma,alan dışı: bilgi erişimi ve metin sıralama
+wikipedia_en_ek,en,Trinomial tree,https://en.wikipedia.org/wiki/Trinomial_tree,Trees (data structures),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Tutte graph,https://en.wikipedia.org/wiki/Tutte_graph,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Tutte path,https://en.wikipedia.org/wiki/Tutte_path,Graph algorithms,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Tutte's theorem on Hamiltonian cycles,https://en.wikipedia.org/wiki/Tutte's_theorem_on_Hamiltonian_cycles,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Two-way string-matching algorithm,https://en.wikipedia.org/wiki/Two-way_string-matching_algorithm,String matching algorithms,al,kapsam içi
+wikipedia_en_ek,en,Unfriendly partition,https://en.wikipedia.org/wiki/Unfriendly_partition,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Uniform spanning tree,https://en.wikipedia.org/wiki/Uniform_spanning_tree,Spanning tree,alma,"kapsam dışı: loop-erased random walk: olasilik kurami ve fizik modeli (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+wikipedia_en_ek,en,Unique sink orientation,https://en.wikipedia.org/wiki/Unique_sink_orientation,Graph theory objects,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Universal vertex,https://en.wikipedia.org/wiki/Universal_vertex,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,User Electronic Signature,https://en.wikipedia.org/wiki/User_Electronic_Signature,Bit data structures,alma,kapsam dışı: kriptografi ve güvenlik
+wikipedia_en_ek,en,Value function,https://en.wikipedia.org/wiki/Value_function,Dynamic programming,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Vantage-point tree,https://en.wikipedia.org/wiki/Vantage-point_tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Variable neighborhood search,https://en.wikipedia.org/wiki/Variable_neighborhood_search,Search algorithms,alma,kapsam dışı: metasezgisel optimizasyon
+wikipedia_en_ek,en,Variable-length array,https://en.wikipedia.org/wiki/Variable-length_array,Arrays,al,kapsam içi
+wikipedia_en_ek,en,Variation (game tree),https://en.wikipedia.org/wiki/Variation_(game_tree),Search algorithms,alma,alan dışı: oyun ve bulmaca ayrıntısı
+wikipedia_en_ek,en,Vertex (graph theory),https://en.wikipedia.org/wiki/Vertex_(graph_theory),Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Virtual Link Trunking,https://en.wikipedia.org/wiki/Virtual_Link_Trunking,Spanning tree,alma,kapsam dışı: bilgisayar ağları
+wikipedia_en_ek,en,Viscosity solution,https://en.wikipedia.org/wiki/Viscosity_solution,Dynamic programming,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+wikipedia_en_ek,en,Viterbi algorithm,https://en.wikipedia.org/wiki/Viterbi_algorithm,Dynamic programming,al,kapsam içi
+wikipedia_en_ek,en,WASP (cricket calculation tool),https://en.wikipedia.org/wiki/WASP_(cricket_calculation_tool),Dynamic programming,alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+wikipedia_en_ek,en,Walther graph,https://en.wikipedia.org/wiki/Walther_graph,Hamiltonian paths and cycles,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Wavelet Tree,https://en.wikipedia.org/wiki/Wavelet_Tree,Trees (data structures),al,kapsam içi
+wikipedia_en_ek,en,Weak component,https://en.wikipedia.org/wiki/Weak_component,Graph theory objects,al,kapsam içi
+wikipedia_en_ek,en,Weisfeiler Leman graph isomorphism test,https://en.wikipedia.org/wiki/Weisfeiler_Leman_graph_isomorphism_test,Graph algorithms,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+wikipedia_en_ek,en,Wiener connector,https://en.wikipedia.org/wiki/Wiener_connector,Graph algorithms,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+wikipedia_en_ek,en,Winged edge,https://en.wikipedia.org/wiki/Winged_edge,Data structures,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+wikipedia_en_ek,en,Wrapping (text),https://en.wikipedia.org/wiki/Wrapping_(text),Dynamic programming,al,kapsam içi
+wikipedia_en_ek,en,Xuong tree,https://en.wikipedia.org/wiki/Xuong_tree,Spanning tree,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+wikipedia_en_ek,en,Zero-suppressed decision diagram,https://en.wikipedia.org/wiki/Zero-suppressed_decision_diagram,Graph data structures,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+wikipedia_en_ek,en,Zero-weight cycle problem,https://en.wikipedia.org/wiki/Zero-weight_cycle_problem,Graph algorithms,al,kapsam içi
+wikipedia_en_ek,en,Zhu–Takaoka string matching algorithm,https://en.wikipedia.org/wiki/Zhu–Takaoka_string_matching_algorithm,String matching algorithms,al,kapsam içi
+wikipedia_en_ek,en,Zipper (data structure),https://en.wikipedia.org/wiki/Zipper_(data_structure),Functional data structures,al,kapsam içi
+wikipedia_en_ek,en,Zobrist hashing,https://en.wikipedia.org/wiki/Zobrist_hashing,Hash functions,al,kapsam içi
+vikipedi_tr_ek,tr,Akış şeması,https://tr.wikipedia.org/wiki/Akış_şeması,Algoritmalar,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+vikipedi_tr_ek,tr,Algoritmalar listesi,https://tr.wikipedia.org/wiki/Algoritmalar_listesi,Algoritmalar,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+vikipedi_tr_ek,tr,Algoritmaların tarihsel sıralaması,https://tr.wikipedia.org/wiki/Algoritmaların_tarihsel_sıralaması,Algoritmalar,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+vikipedi_tr_ek,tr,Algoritmik bilgi teorisi,https://tr.wikipedia.org/wiki/Algoritmik_bilgi_teorisi,Algoritmalar,alma,kapsam dışı: ileri algoritma teorisi
+vikipedi_tr_ek,tr,Alt küme toplamı problemi,https://tr.wikipedia.org/wiki/Alt_küme_toplamı_problemi,Dinamik programlama,al,kapsam içi
+vikipedi_tr_ek,tr,At turu,https://tr.wikipedia.org/wiki/At_turu,Çizge algoritmaları,al,kapsam içi
+vikipedi_tr_ek,tr,Ateşböceği algoritması,https://tr.wikipedia.org/wiki/Ateşböceği_algoritması,Algoritmalar,alma,kapsam dışı: metasezgisel optimizasyon
+vikipedi_tr_ek,tr,Ayrıştırma,https://tr.wikipedia.org/wiki/Ayrıştırma,Karakter dizileri üzerine algoritmalar,alma,"kapsam dışı: derleyici, programlama dili kuramı ve otomata"
+vikipedi_tr_ek,tr,Barabási-Albert modeli,https://tr.wikipedia.org/wiki/Barabási-Albert_modeli,Çizge algoritmaları,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+vikipedi_tr_ek,tr,Bağlantı analizi,https://tr.wikipedia.org/wiki/Bağlantı_analizi,Arama algoritmaları,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+vikipedi_tr_ek,tr,Bağımsız küme problemi,https://tr.wikipedia.org/wiki/Bağımsız_küme_problemi,Çizge teorisi,al,kapsam içi
+vikipedi_tr_ek,tr,Benzetilmiş tavlama,https://tr.wikipedia.org/wiki/Benzetilmiş_tavlama,Optimizasyon algoritmaları,alma,kapsam dışı: metasezgisel optimizasyon
+vikipedi_tr_ek,tr,Boxicity,https://tr.wikipedia.org/wiki/Boxicity,Çizge değişmezleri,alma,kapsam dışı: ileri algoritma teorisi
+vikipedi_tr_ek,tr,Bölme algoritması,https://tr.wikipedia.org/wiki/Bölme_algoritması,Algoritmalar,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+vikipedi_tr_ek,tr,DRAKON,https://tr.wikipedia.org/wiki/DRAKON,Algoritmalar,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+vikipedi_tr_ek,tr,Delaunay üçgenleme,https://tr.wikipedia.org/wiki/Delaunay_üçgenleme,Geometrik algoritmalar,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+vikipedi_tr_ek,tr,Dendrogram,https://tr.wikipedia.org/wiki/Dendrogram,Ağaçlar (veri yapısı),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+vikipedi_tr_ek,tr,Derece dağılımı,https://tr.wikipedia.org/wiki/Derece_dağılımı,Çizge teorisi,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+vikipedi_tr_ek,tr,Desen Arama (Optimizasyonu),https://tr.wikipedia.org/wiki/Desen_Arama_(Optimizasyonu),Optimizasyon algoritmaları,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+vikipedi_tr_ek,tr,Deve kuşu algoritması,https://tr.wikipedia.org/wiki/Deve_kuşu_algoritması,Algoritmalar,alma,kapsam dışı: metasezgisel optimizasyon
+vikipedi_tr_ek,tr,Dirac (codec),https://tr.wikipedia.org/wiki/Dirac_(codec),Kayıpsız veri sıkıştırma algoritmaları,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+vikipedi_tr_ek,tr,Dize (bilgisayar bilimi),https://tr.wikipedia.org/wiki/Dize_(bilgisayar_bilimi),Karakter dizileri üzerine algoritmalar,al,kapsam içi
+vikipedi_tr_ek,tr,Döngüsel artıklık denetimi,https://tr.wikipedia.org/wiki/Döngüsel_artıklık_denetimi,Karma işlevleri,alma,kapsam dışı: bilgisayar ağları
+vikipedi_tr_ek,tr,Düğüm (matematik),https://tr.wikipedia.org/wiki/Düğüm_(matematik),Çizge teorisi,al,kapsam içi
+vikipedi_tr_ek,tr,En küçük sınırlayıcı dikdörtgen,https://tr.wikipedia.org/wiki/En_küçük_sınırlayıcı_dikdörtgen,Geometrik algoritmalar,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+vikipedi_tr_ek,tr,Eğri uydurma,https://tr.wikipedia.org/wiki/Eğri_uydurma,Geometrik algoritmalar,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+vikipedi_tr_ek,tr,Fibonacci dizisi,https://tr.wikipedia.org/wiki/Fibonacci_dizisi,Özyineleme,al,kapsam içi
+vikipedi_tr_ek,tr,Fibonacci kelimesi,https://tr.wikipedia.org/wiki/Fibonacci_kelimesi,Fibonacci dizisi,alma,alan dışı: sayı kuramı ve saf matematik
+vikipedi_tr_ek,tr,Filogenetik ağacı,https://tr.wikipedia.org/wiki/Filogenetik_ağacı,Ağaçlar (veri yapısı),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+vikipedi_tr_ek,tr,Geometrik medyan,https://tr.wikipedia.org/wiki/Geometrik_medyan,Geometrik algoritmalar,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+vikipedi_tr_ek,tr,Gezgin satıcı problemi,https://tr.wikipedia.org/wiki/Gezgin_satıcı_problemi,Çizge teorisi,al,kapsam içi
+vikipedi_tr_ek,tr,Graf (matematik),https://tr.wikipedia.org/wiki/Graf_(matematik),Çizge teorisi,al,kapsam içi
+vikipedi_tr_ek,tr,Gökkuşağı tablosu,https://tr.wikipedia.org/wiki/Gökkuşağı_tablosu,Hash tabanlı veri yapıları,alma,kapsam dışı: kriptografi ve güvenlik
+vikipedi_tr_ek,tr,Gönderi listesi,https://tr.wikipedia.org/wiki/Gönderi_listesi,Veri yapıları,al,kapsam içi
+vikipedi_tr_ek,tr,Hilbert eğrisi,https://tr.wikipedia.org/wiki/Hilbert_eğrisi,Geometrik algoritmalar,alma,alan dışı: sayı kuramı ve saf matematik
+vikipedi_tr_ek,tr,Hough dönüşümü,https://tr.wikipedia.org/wiki/Hough_dönüşümü,Algoritmalar,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+vikipedi_tr_ek,tr,HuffYUV,https://tr.wikipedia.org/wiki/HuffYUV,Kayıpsız veri sıkıştırma algoritmaları,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+vikipedi_tr_ek,tr,Jeodezi ızgarası,https://tr.wikipedia.org/wiki/Jeodezi_ızgarası,Geometrik veri yapıları,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+vikipedi_tr_ek,tr,John Henry Holland,https://tr.wikipedia.org/wiki/John_Henry_Holland,Optimizasyon algoritmaları,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+vikipedi_tr_ek,tr,Karınca kolonisi optimizasyon algoritması,https://tr.wikipedia.org/wiki/Karınca_kolonisi_optimizasyon_algoritması,Optimizasyon algoritmaları,alma,kapsam dışı: metasezgisel optimizasyon
+vikipedi_tr_ek,tr,Kayıp kare bulmacası,https://tr.wikipedia.org/wiki/Kayıp_kare_bulmacası,Fibonacci dizisi,alma,alan dışı: oyun ve bulmaca ayrıntısı
+vikipedi_tr_ek,tr,Kenar kapsama problemi,https://tr.wikipedia.org/wiki/Kenar_kapsama_problemi,Çizge kuramında hesaplama problemleri,alma,kapsam dışı: akış ve eşleştirme (vizede de kapsam dışı)
+vikipedi_tr_ek,tr,Konuşma ağacı,https://tr.wikipedia.org/wiki/Konuşma_ağacı,Ağaçlar (veri yapısı),alma,alan dışı: oyun ve bulmaca ayrıntısı
+vikipedi_tr_ek,tr,Koru,https://tr.wikipedia.org/wiki/Koru,Ağaçlar (veri yapısı),alma,"alan dışı: başka bilim dalı (biyoloji, kimya, finans, ekonomi, mühendislik)"
+vikipedi_tr_ek,tr,Kriptografik algoritmalar,https://tr.wikipedia.org/wiki/Kriptografik_algoritmalar,Algoritmalar,alma,kapsam dışı: kriptografi ve güvenlik
+vikipedi_tr_ek,tr,Königsberg'in Yedi Köprüsü,https://tr.wikipedia.org/wiki/Königsberg'in_Yedi_Köprüsü,Çizge teorisi,al,kapsam içi
+vikipedi_tr_ek,tr,Kümelenme katsayısı,https://tr.wikipedia.org/wiki/Kümelenme_katsayısı,Çizge teorisi,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+vikipedi_tr_ek,tr,Las Vegas algoritması,https://tr.wikipedia.org/wiki/Las_Vegas_algoritması,Algoritmalar,al,kapsam içi
+vikipedi_tr_ek,tr,Leonardo Fibonacci,https://tr.wikipedia.org/wiki/Leonardo_Fibonacci,Fibonacci dizisi,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+vikipedi_tr_ek,tr,Merkle ağacı,https://tr.wikipedia.org/wiki/Merkle_ağacı,Ağaçlar (veri yapısı),alma,kapsam dışı: kriptografi ve güvenlik
+vikipedi_tr_ek,tr,Metinden video oluşturma modeli,https://tr.wikipedia.org/wiki/Metinden_video_oluşturma_modeli,Algoritmalar,alma,"kapsam dışı: makine öğrenmesi, yapay zekâ planlama ve robotik"
+vikipedi_tr_ek,tr,Mobilegeddon,https://tr.wikipedia.org/wiki/Mobilegeddon,Arama algoritmaları,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+vikipedi_tr_ek,tr,Sayfa çıkarma algoritması,https://tr.wikipedia.org/wiki/Sayfa_çıkarma_algoritması,Algoritmalar,alma,kapsam dışı: işletim sistemi ve dosya sistemi
+vikipedi_tr_ek,tr,Sayısal algoritmalar,https://tr.wikipedia.org/wiki/Sayısal_algoritmalar,Algoritmalar,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+vikipedi_tr_ek,tr,Sekiz vezir bulmacası,https://tr.wikipedia.org/wiki/Sekiz_vezir_bulmacası,Algoritmalar,al,kapsam içi
+vikipedi_tr_ek,tr,Sezgisel algoritma,https://tr.wikipedia.org/wiki/Sezgisel_algoritma,Arama algoritmaları,alma,"kapsam dışı: cogunlugu metasezgisel optimizasyon algoritmalari listesi (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+vikipedi_tr_ek,tr,Sezgisel analiz,https://tr.wikipedia.org/wiki/Sezgisel_analiz,Algoritmalar,alma,alan dışı: sayı kuramı ve saf matematik
+vikipedi_tr_ek,tr,Simpleks algoritması,https://tr.wikipedia.org/wiki/Simpleks_algoritması,Birleşimsel algoritmalar,alma,kapsam dışı: sayısal yöntemler ve sürekli optimizasyon
+vikipedi_tr_ek,tr,Sonsuz döngü (bilgisayar),https://tr.wikipedia.org/wiki/Sonsuz_döngü_(bilgisayar),Özyineleme,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+vikipedi_tr_ek,tr,Sorgu optimizasyonu,https://tr.wikipedia.org/wiki/Sorgu_optimizasyonu,Veri yapıları,alma,kapsam dışı: veritabanı iç yapısı
+vikipedi_tr_ek,tr,Sort (Unix),https://tr.wikipedia.org/wiki/Sort_(Unix),Sıralama algoritmaları,alma,kapsam dışı: işletim sistemi ve dosya sistemi
+vikipedi_tr_ek,tr,Soundex,https://tr.wikipedia.org/wiki/Soundex,Karakter dizileri üzerine algoritmalar,alma,alan dışı: bilgi erişimi ve metin sıralama
+vikipedi_tr_ek,tr,Standart Şablon Kütüphanesi,https://tr.wikipedia.org/wiki/Standart_Şablon_Kütüphanesi,Algoritmalar,al,kapsam içi
+vikipedi_tr_ek,tr,Sylvester'ın dizisi,https://tr.wikipedia.org/wiki/Sylvester'ın_dizisi,Özyineleme,alma,alan dışı: sayı kuramı ve saf matematik
+vikipedi_tr_ek,tr,Sınırlayıcı hacim,https://tr.wikipedia.org/wiki/Sınırlayıcı_hacim,Geometrik algoritmalar,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+vikipedi_tr_ek,tr,Sıralama (bilgi erişim),https://tr.wikipedia.org/wiki/Sıralama_(bilgi_erişim),Sıralama algoritmaları,alma,alan dışı: bilgi erişimi ve metin sıralama
+vikipedi_tr_ek,tr,Tanrının algoritması,https://tr.wikipedia.org/wiki/Tanrının_algoritması,Arama algoritmaları,al,kapsam içi
+vikipedi_tr_ek,tr,"Tavuk mu yumurtadan çıkar, yumurta mı tavuktan?","https://tr.wikipedia.org/wiki/Tavuk_mu_yumurtadan_çıkar,_yumurta_mı_tavuktan?",Özyineleme,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+vikipedi_tr_ek,tr,Tepe Tırmanma Algoritması,https://tr.wikipedia.org/wiki/Tepe_Tırmanma_Algoritması,Arama algoritmaları,alma,"kapsam dışı: sayisal optimizasyon ve yerel arama (metasezgisel) (manuel kontrolde, 25.12.2026; ham veri duruyor, FAZ 4 eler)"
+vikipedi_tr_ek,tr,Ters indeks,https://tr.wikipedia.org/wiki/Ters_indeks,Arama algoritmaları,al,kapsam içi
+vikipedi_tr_ek,tr,Uzamsal veritabanı,https://tr.wikipedia.org/wiki/Uzamsal_veritabanı,Geometrik algoritmalar,alma,kapsam dışı: veritabanı iç yapısı
+vikipedi_tr_ek,tr,VP9,https://tr.wikipedia.org/wiki/VP9,Kayıpsız veri sıkıştırma algoritmaları,alma,"alan dışı: programlama dili ayrıntısı, ürün ve yazılım"
+vikipedi_tr_ek,tr,Veri sözlüğü,https://tr.wikipedia.org/wiki/Veri_sözlüğü,Veri yapıları,alma,kapsam dışı: veritabanı iç yapısı
+vikipedi_tr_ek,tr,Veri yapıları listesi,https://tr.wikipedia.org/wiki/Veri_yapıları_listesi,Veri yapıları,alma,"alan dışı: liste, tarih, biyografi ya da yayın"
+vikipedi_tr_ek,tr,Watts-Strogatz modeli,https://tr.wikipedia.org/wiki/Watts-Strogatz_modeli,Çizge teorisi,alma,alan dışı: ağ bilimi ve sosyal ağ analizi
+vikipedi_tr_ek,tr,Yol bulma problemi,https://tr.wikipedia.org/wiki/Yol_bulma_problemi,Çizge teorisi,al,kapsam içi
+vikipedi_tr_ek,tr,Yönlü çizge,https://tr.wikipedia.org/wiki/Yönlü_çizge,Çizge teorisi,al,kapsam içi
+vikipedi_tr_ek,tr,Yığın (veri yapısı),https://tr.wikipedia.org/wiki/Yığın_(veri_yapısı),Veri yapıları,al,kapsam içi
+vikipedi_tr_ek,tr,Yığıt,https://tr.wikipedia.org/wiki/Yığıt,Veri yapıları,al,kapsam içi
+vikipedi_tr_ek,tr,Çarpan çizgesi,https://tr.wikipedia.org/wiki/Çarpan_çizgesi,Çizge teorisi,alma,"kapsam dışı: ileri graf kuramı (araştırma düzeyi nesneler, varsayımlar, özel graflar)"
+vikipedi_tr_ek,tr,Çizgi grafiği,https://tr.wikipedia.org/wiki/Çizgi_grafiği,Çizge teorisi,al,kapsam içi
+vikipedi_tr_ek,tr,Üçgenlenmiş düzensiz ağ,https://tr.wikipedia.org/wiki/Üçgenlenmiş_düzensiz_ağ,Geometrik veri yapıları,alma,"kapsam dışı: hesaplamalı geometri, bilgisayar grafiği ve görüntü işleme"
+vikipedi_tr_ek,tr,İki parçalı graf,https://tr.wikipedia.org/wiki/İki_parçalı_graf,Çizge teorisi,al,kapsam içi
+vikipedi_tr_ek,tr,İki parçalı yarım,https://tr.wikipedia.org/wiki/İki_parçalı_yarım,Çizge teorisi,al,kapsam içi

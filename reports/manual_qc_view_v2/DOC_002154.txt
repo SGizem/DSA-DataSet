@@ -1,0 +1,32 @@
+document_id: DOC_002154
+title: What does a wedge in a graph look like?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/21469
+language: en
+document_type: soru_cevap
+publication_year: 2014
+subtopic: graflar
+split: validation
+char_count: 639
+token_count: 164
+
+===== BAŞ (ilk 1500 karakter) =====
+What does a wedge in a graph look like?
+
+I am reading Decompositions of Triangle-Dense Graphs by Gupta et al.
+
+On page 2, in Definition 1 what is a wedge in a graph?
+
+I know what triangle is but I don't know what wedge is and google isn't helping!
+
+Answer:
+They say it in the paper.
+
+Let a wedge be a two-hop path in an
+  undirected graph.
+
+So it is a path with 2 edges, like 2/3 of a triangle.
+
+Answer:
+Right before the definition the authors define a wedge to be a two-hop path in an undirected graph. After the definition, they note that every triangle of a graph contains 3 wedges. In other words, with a wedge they mean a path $P_3$.
+

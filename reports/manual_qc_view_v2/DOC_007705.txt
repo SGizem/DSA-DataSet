@@ -1,0 +1,84 @@
+document_id: DOC_007705
+title: Algorithm to organize a tournament where the team componentes change each round
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/98765
+language: en
+document_type: soru_cevap
+publication_year: 2018
+subtopic: algoritma_paradigmalari
+split: train
+char_count: 2661
+token_count: 632
+
+===== BAŞ (ilk 1500 karakter) =====
+Algorithm to organize a tournament where the team componentes change each round
+
+So, I was tasked with creating an app that generates the schedule of a doubles tennis tournament (i.e., teams of two) in a way that, by the end of it, everyone would have played against the rest of the players. The trick is every team should change in each round so that not only everyone played against everyone but the teams are not repeated.
+
+I've tried implementing it using greedy search with backtracking, but it just takes too long to find a valid solution, so what I'm asking for is sugerences of an algorithm more efficient that I can use to solve this problem. This are the especifics of the problem:
+
+- There is a multiple of 4 number 'n' of players.
+
+- There is at least n/4 fields to play, so that in each round all players have a match.
+
+- No player can play twice with the same partner, so in each round the teams must change.
+
+- No player can play twice against the same opponent. At the end of the tournament, each player must have played against the rest.
+
+The algorithm must search the ideal combination of matchs so it meets the requeriments above.
+
+Any ideas? Thank you in advance.
+
+EDIT 2: It's not possible for 4 players.
+
+ROUND 1
+
+- Player 1 & Player 2 vs Player 3 & Player 4
+
+So far so good.
+
+ROUND 2
+
+- Player 1 & Player 3 vs Player 2 & Player 4
+
+Player 1 already played against Player 4, not a valid solution. The other possibility:
+
+ROUND 2'
+
+- Player 1 & Player 4 vs Player 2 & Player 3
+
+Pl
+
+===== ORTA (1330. karakterden 700 karakter) =====
+vs Player 2 & Player 4
+
+Player 1 already played against Player 4, not a valid solution. The other possibility:
+
+ROUND 2'
+
+- Player 1 & Player 4 vs Player 2 & Player 3
+
+Player 1 already played against Player 3, not a valid solution either.
+
+EDIT: It is double tennis, sorry for the misunderstanding.
+Each player must have played against the rest, but it's not mandatory that each player ended up playing with the rest.
+Question edited for clarity.
+
+Answer:
+Sorry, but there is no solution. (Assuming that all games are 2 vs 2.)
+
+How many matches does each player play?
+
+- They play with each other player exactly once, one such player per match, for a total of $n-1$ matches.
+
+- They play against each
+
+===== SON (son 500 karakter) =====
+nd thus $n=1$. But you said $n$ is even. And besides, a single-player tournament would not be interesting.
+
+[EDIT]
+
+The question was now changed to omit the requirement that every other player is a partner at least once. However, it is still not possible.
+
+How many rounds should there be? For every player there are $n-1$ potential opponents. In every round there are $2$ opponents without repetition. Hence the number of rounds is $\frac{n-1}2$. This is not an integer number, because $n$ is even.
+

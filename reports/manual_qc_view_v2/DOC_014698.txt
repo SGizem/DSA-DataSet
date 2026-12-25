@@ -1,0 +1,87 @@
+document_id: DOC_014698
+title: disjoint_set_union.rs
+source_name: thealgorithms_rust
+url: https://github.com/TheAlgorithms/Rust/blob/976f1cdcdab3fab85301c38b28c28e6c5c503e9a/src/graph/disjoint_set_union.rs
+language: code
+document_type: kod
+publication_year: 
+subtopic: graflar
+split: train
+char_count: 5235
+token_count: 1418
+
+===== BAŞ (ilk 1500 karakter) =====
+//! This module implements the Disjoint Set Union (DSU), also known as Union-Find,
+//! which is an efficient data structure for keeping track of a set of elements
+//! partitioned into disjoint (non-overlapping) subsets.
+
+/// Represents a node in the Disjoint Set Union (DSU) structure  which
+/// keep track of the parent-child relationships in the disjoint sets.
+pub struct DSUNode {
+    /// The index of the node's parent, or itself if it's the root.
+    parent: usize,
+    /// The size of the set rooted at this node, used for union by size.
+    size: usize,
+}
+
+/// Disjoint Set Union (Union-Find) data structure, particularly useful for
+/// managing dynamic connectivity problems such as determining
+/// if two elements are in the same subset or merging two subsets.
+pub struct DisjointSetUnion {
+    /// List of DSU nodes where each element's parent and size are tracked.
+    nodes: Vec<DSUNode>,
+}
+
+impl DisjointSetUnion {
+    /// Initializes `n + 1` disjoint sets, each element is its own parent.
+    ///
+    /// # Parameters
+    ///
+    /// - `n`: The number of elements to manage (`0` to `n` inclusive).
+    ///
+    /// # Returns
+    ///
+    /// A new instance of `DisjointSetUnion` with `n + 1` independent sets.
+    pub fn new(num_elements: usize) -> DisjointSetUnion {
+        let mut nodes = Vec::with_capacity(num_elements + 1);
+        for idx in 0..=num_elements {
+            nodes.push(DSUNode {
+                parent: idx,
+                size: 1,
+            });
+        }
+
+      
+
+===== ORTA (2617. karakterden 700 karakter) =====
+he root of the merged set, or `usize::MAX` if both elements are already in the same set.
+    pub fn merge(&mut self, first_elem: usize, sec_elem: usize) -> usize {
+        let mut first_root = self.find_set(first_elem);
+        let mut sec_root = self.find_set(sec_elem);
+
+        if first_root == sec_root {
+            // Already in the same set, no merge required
+            return usize::MAX;
+        }
+
+        // Union by size: attach the smaller tree under the larger tree
+        if self.nodes[first_root].size < self.nodes[sec_root].size {
+            std::mem::swap(&mut first_root, &mut sec_root);
+        }
+
+        self.nodes[sec_root].parent = first_root;
+        self.nodes[first_root
+
+===== SON (son 500 karakter) =====
+     assert_eq!(dsu.find_set(10), dsu.find_set(1));
+        assert_eq!(dsu.find_set(10), dsu.find_set(2));
+        assert_eq!(dsu.find_set(10), dsu.find_set(3));
+        assert_eq!(dsu.find_set(10), dsu.find_set(4));
+        assert_eq!(dsu.find_set(10), dsu.find_set(5));
+        assert_eq!(dsu.find_set(10), dsu.find_set(6));
+        assert_eq!(dsu.find_set(10), dsu.find_set(7));
+        assert_eq!(dsu.find_set(10), dsu.find_set(8));
+        assert_eq!(dsu.find_set(10), dsu.find_set(9));
+    }
+}
+

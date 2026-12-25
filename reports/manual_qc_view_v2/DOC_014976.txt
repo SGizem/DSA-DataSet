@@ -1,0 +1,46 @@
+document_id: DOC_014976
+title: Lifelong Planning A*
+source_name: wikipedia_en_ek
+url: https://en.wikipedia.org/wiki/Lifelong_Planning_A*
+language: en
+document_type: ansiklopedi
+publication_year: 2026
+subtopic: yigin_ve_kuyruk
+split: train
+char_count: 8494
+token_count: 1951
+
+===== BAŞ (ilk 1500 karakter) =====
+LPA* or Lifelong Planning A* is an incremental heuristic search algorithm based on A*. It was first described by Sven Koenig and Maxim Likhachev in 2001.
+Description
+LPA* is an incremental version of A*, which can adapt to changes in the graph without recalculating the entire graph, by updating the g-values (distance from start) from the previous search during the current search to correct them when necessary. Like A*, LPA* uses a heuristic, which is a lower boundary for the cost of the path from a given node to the goal. A heuristic is admissible if it is guaranteed to be non-negative (zero being admissible) and never greater than the cost of the cheapest path to the goal.
+Predecessors and successors
+With the exception of the start and goal node, each node n has predecessors and successors:
+- Any node from which an edge leads towards n is a predecessor of n.
+- Any node to which an edge leads from n is a successor of n.
+In the following description, these two terms refer only to the immediate predecessors and successors, not to predecessors of predecessors or successors of successors.
+Start distance estimates
+LPA* maintains two estimates of the start distance g*(n) for each node:
+- g(n), the previously calculated g-value (start distance) as in A*
+- rhs(n), a lookahead value based on the g-values of the node's predecessors (the minimum of all g(n' ) + d(n' , n), where n' is a predecessor of n and d(x, y) is the cost of the edge connecting x and y)
+For the start node, the follo
+
+===== ORTA (4247. karakterden 700 karakter) =====
+e removed from the queue.
+- Nodes which have become locally inconsistent are added to the queue.
+- Nodes which remain locally inconsistent have their keys updated.
+After that, node expansion resumes until the end condition has been reached.
+Finding the shortest path
+Once node expansion has finished (i.e. the exit conditions are met), the shortest path is evaluated. If the cost for the goal equals infinity, there is no finite-cost path from start to goal. Otherwise, the shortest path can be determined by moving backwards:
+- Start at the goal.
+- Move to the predecessor n' of the current node n for which g(n' ) + d(n' , n) is lowest (if the lowest score is shared by multiple nodes, each is a va
+
+===== SON (son 500 karakter) =====
+ are also true:
+- The order in which locally overconsistent nodes are expanded is identical to A*.
+- Of all locally overconsistent nodes, only those whose cost does not exceed that of the goal need to be expanded, as is the case in A*.
+LPA* additionally has the following properties:
+- When edge costs change, LPA* outperforms A* (assuming the latter is run from scratch) as only a fraction of nodes need to be expanded again.
+Variants
+- D* Lite, a reimplementation of the D* algorithm based on LPA*
+

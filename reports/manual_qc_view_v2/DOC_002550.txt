@@ -1,0 +1,61 @@
+document_id: DOC_002550
+title: Search in a partial ordering defined by tuples of numbers
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/28257
+language: en
+document_type: soru_cevap
+publication_year: 2014
+subtopic: graflar
+split: train
+char_count: 4729
+token_count: 1156
+
+===== BAŞ (ilk 1500 karakter) =====
+Search in a partial ordering defined by tuples of numbers
+
+This is a graph theory and partial ordering problem. Consider a set of triples {(di,ai,ci)}i=1...N, which specify edges between two nodes A and B, d denotes a departure time, a an arrival time and c a cost. Technically there can be multiple incomparable costs, for example in $ and % chance that your goods arrive safely.
+
+An example of such a situation could be these 5 edges:
+
+(I did not draw the time axis on scale)
+
+There are five edges, I, II, III, IV and V. The costs are denoted at the edges, they are either 100, 10 or 1. Edge V is drawn red to easily discriminate it from the other edges, since it crosses through them. However, aside from that it is not different.
+
+Given such edges, a few things are important:
+
+- An edge is only interesting if it departs after we arrive at A, for example in the image we can arrive at (a), then edge I is not an option anymore. The same goes for edges II and V if we arrive at (b), etc.
+
+- Given an arrival and its set of interesting edges, and edge ei is dominated if there exists an edge ej with ej< ei. This is the case iff aj ≤ ai ^ cj ≤ ci ^ (aj < ai v cj < ci). In layman terms, cost and arrival need to be at least as small, but one must be strictly smaller. This is a partial ordering, some edges are incomparable.
+
+- Given a arrival in A, I want to find all relevant, undominated (or Pareto) edges.
+
+We can enumerate all the edges:
+
+- I: (0 , 1, 100)
+
+- II: (0.5, 2, 10)
+
+- III: (2 , 3,
+
+===== ORTA (2364. karakterden 700 karakter) =====
+marker := map from edge to bool # marks whether edge has been traversed
+for all edges: marker(edge) := false # none have been traversed
+
+traverse(root, arrival):
+    if(marker(root)) return []  #already been at this node
+    marker(root) := true;
+    if(departure(root) > arrival) return [root]; # return singleton list, all children will be dominated by this edge.
+
+    # this node is irrelevant, but possible some children are relevant.
+    l = [];
+    for each child of root:
+        append traverse(child, arrival) to l
+    return l
+
+Traverse returns a list of undominated, relevant edges. However, Is this an efficient way to tackle this problem? Is there a better solution to this problem? Is t
+
+===== SON (son 500 karakter) =====
+e dag. The key difference is that a node can have more parents, hence I mark which nodes are already visited, preventing one from visiting them twice via different parents.
+
+I find this solution more satisfying then @d-w's, since he did not address the problem of multiple costs, like stated in the OP: "Technically there can be multiple incomparable costs, for example in $ and % chance that your goods arrive safely.", nor did he comment on it. If you have only one cost, his solution is adequate.
+

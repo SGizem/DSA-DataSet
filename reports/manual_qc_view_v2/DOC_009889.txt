@@ -1,0 +1,54 @@
+document_id: DOC_009889
+title: What's the most time efficient way to find the number of nodes reachable from each root and no other root?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/124466
+language: en
+document_type: soru_cevap
+publication_year: 2020
+subtopic: graflar
+split: train
+char_count: 2874
+token_count: 664
+
+===== BAŞ (ilk 1500 karakter) =====
+What's the most time efficient way to find the number of nodes reachable from each root and no other root?
+
+Suppose there are n nodes.
+
+These nodes are connected by m unique directed edges. Sets of these edges may form cycles.
+
+Each node has an associated quantity.
+
+r of these nodes are selected as root nodes.
+
+A node a can be said to reach node b if
+
+- a is b or
+
+- there exists a directed path from a to b.
+
+The goal: For each root node, find the sum of the quantities of all nodes which it can reach and no other root can reach.
+
+This includes the root itself. For example, if root 2 can reach root 1, then root 1's associated quantity will be counted to neither root 1 nor root 2's sum. On the other hand, if no root other than root 1 can reach root 1, then root 1's associated quantity will be counted toward root 1's sum.
+
+I'm trying to puzzle out how to do this with the minimum number of calculations, but I think I need to brush up on my graph theory. This problem is quite a lot easier on a tree, but I've found dealing with cycles makes things much more complicated. I'm having a tough time finding a solution which doesn't incessantly re-traverse the graph.
+
+Answer:
+This can be solved in linear time:
+
+Initially, treat all vertices as unmarked.
+
+In phase 1, do a DFS from the first root $r_1$, and mark all reachable vertices as reachable from $r_1$.
+
+Next, in phase 2, do a DFS from the second root $r_2$. Mark all reachable vertices as reachable from $r_2$, except that if you ever e
+
+===== ORTA (1437. karakterden 700 karakter) =====
+ble vertices as reachable from $r_2$, except that if you ever encounter a vertex that was previously marked as reachable by $r_1$, delete that vertex and all vertices reachable from it and don't continue the DFS from that vertex.
+
+Repeat, with one phase per root. At each stage, if you ever encounter a vertex that was previously marked as reachable from some other root, then you delete that vertex from the graph and all vertices reachable from it and don't continue the traversal from there.
+
+At the end, do a linear scan over all vertices that have not yet been deleted. Each vertex will either be unmarked or will be marked as reachable from a single root. You can easily count the number that a
+
+===== SON (son 500 karakter) =====
+ing time: each vertex is visited during at most two phases: once when it is initially marked as reachable, and possibly a second phase where it is reachable from some other root (but there won't be a third or later phase, because if it is visited in two different phases, it will be deleted). Thus, the total running time for all the phases is at most twice the cost of a DFS, i.e., $O(|V|+|E|)$. The running time for the final scan is $O(|V|)$. Consequently, the total running time is $O(|V|+|E|)$.
+

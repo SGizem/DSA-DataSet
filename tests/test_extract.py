@@ -102,3 +102,86 @@ def test_superscript_is_written_with_a_caret():
     assert extract.mark_superscript("n−1 ") == "^{n−1} "     # çok karakterli üs süslü parantezle, boşluk dışarıda
     assert extract.mark_superscript("′") == "′"              # asal işareti üs değildir
     assert extract.mark_superscript("  ") == "  "
+
+
+def test_se_html_to_text_keeps_code_and_lists():
+    html = ("<p>Use <code>heapq</code>:</p><pre><code>for i in range(3):\n    push(i)\n</code></pre>"
+            "<ul><li>first</li><li>second</li></ul><p><img src='x.png'/>Done</p>")
+    text = extract.se_html_to_text(html)
+    assert "for i in range(3):\n    push(i)" in text
+    assert "- first" in text and "- second" in text
+    assert "Use heapq:" in text and "Done" in text and "x.png" not in text
+
+
+def test_se_thread_text_has_title_question_and_answers():
+    thread = {"title": "T", "body": "<p>Q</p>", "answers": [{"body": "<p>A1</p>"}, {"body": "<p>A2</p>"}]}
+    assert extract.se_thread_text(thread) == "T\n\nQ\n\nAnswer:\nA1\n\nAnswer:\nA2\n"
+
+
+def test_extract_stackexchange_thread_from_raw_json(tmp_path):
+    import json
+    path = tmp_path / "1.json"
+    path.write_text(json.dumps({"id": 1, "title": " T ", "body": "<p>Q</p>", "date": "2015-03-01T10:00:00",
+                                "answers": [{"body": "<p>A</p>"}]}), encoding="utf-8")
+    result = extract.extract_document(path, "stackexchange", "", "pymupdf")
+    assert result["text"] == "T\n\nQ\n\nAnswer:\nA\n"
+    assert result["title"] == "T" and result["year"] == "2015"
+
+
+def test_mkdocs_display_math_and_headerlinks(tmp_path):
+    html = ("<html><head><title>Dijkstra</title></head><body><article><h1>Dijkstra Algorithm"
+            "<a class=\"headerlink\" href=\"#x\">¶</a></h1>"
+            "<p>" + "The algorithm keeps an array of distances for every vertex of the graph. " * 4 + "</p>"
+            "<p>If the length of the current edge equals <span class=\"arithmatex\">$len$</span>, the code is:</p>"
+            "<div class=\"arithmatex\">$$d[to] = \\min(d[to], d[v] + len)$$</div>"
+            "<p>" + "After all such edges are considered, the current iteration ends and a new one starts. " * 4 + "</p>"
+            "</article></body></html>")
+    path = tmp_path / "dijkstra.html"
+    path.write_text(html, encoding="utf-8")
+    doc = extract.extract_document(path, "html", "", "")
+    assert "$$d[to] = \\min(d[to], d[v] + len)$$" in doc["text"]
+    assert "¶" not in doc["text"] and "display_math=1" in doc["detail"] and "headerlinks=1" in doc["detail"]
+
+
+def test_sphinx_display_math_is_kept(tmp_path):
+    html = ("<html><head><title>Logarithms</title></head><body><article><h1>Logarithms</h1>"
+            "<p>" + "Logarithms are used frequently by programmers to analyse algorithms. " * 4 + "</p>"
+            "<p>A useful identity to know is:</p>"
+            "<div class=\"math notranslate nohighlight\">\n\\[2^{\\log n} = n\\]</div>"
+            "<p>" + "To give some intuition for why this is true, take the log of both sides. " * 4 + "</p>"
+            "</article></body></html>")
+    path = tmp_path / "log.html"
+    path.write_text(html, encoding="utf-8")
+    doc = extract.extract_document(path, "html", "", "")
+    assert "\\[2^{\\log n} = n\\]" in doc["text"] and "display_math=1" in doc["detail"]
+
+
+
+def test_html_title_uses_tab_title_when_extractor_returns_site_name():
+    soup = BeautifulSoup("<html><head><title>7.11. Binary Search Trees — CS3 Data Structures &amp; Algorithms</title>"
+                         "</head><body><h1>CS3 Data Structures &amp; Algorithms</h1></body></html>", "html.parser")
+    assert extract.html_title(soup, "CS3 Data Structures & Algorithms") == "7.11. Binary Search Trees"
+    wiki = BeautifulSoup("<html><head><title>Quicksort - Wikipedia</title></head><body><h1>Quicksort</h1></body></html>",
+                         "html.parser")
+    assert extract.html_title(wiki, "Quicksort - Wikipedia") == "Quicksort"
+
+
+def test_native_mathml_becomes_tex():
+    html = ('<p>Merge sort runs in <math class="mwe-math-element mwe-math-element-inline"><mrow><mi>O</mi><mo>(</mo>'
+            '<mi>n</mi><mi>log</mi><mo>&#x2061;</mo><mi>n</mi><mo>)</mo></mrow></math> time.</p>'
+            '<dl><dd><math class="mwe-math-element mwe-math-element-inline"><mrow><mi>T</mi><mo>(</mo><mi>n</mi>'
+            '<mo>)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>)</mo><mo>+</mo>'
+            '<msup><mi>n</mi><mn>2</mn></msup></mrow></math></dd></dl>')
+    soup = BeautifulSoup(html, "html.parser")
+    assert extract.replace_wiki_math(soup) == 2
+    text = soup.get_text()
+    assert "$O(n\\log n)$" in text
+    assert "$$T(n)=2T(\\frac{n}{2})+n^2$$" in text
+
+
+def test_wikibook_chapter_navigation_is_removed():
+    soup = BeautifulSoup('<div class="mw-parser-output"><p><a href="/wiki/Algorithms">Top</a>,\nChapters:\n'
+                         '<a>1</a>,\n<a class="mw-selflink selflink">2</a>,\n<i><a>A</a></i>\nPlease edit</p>'
+                         '<p>Top, the first element of the stack, is returned.</p></div>', "html.parser")
+    assert extract.remove_wikibook_navigation(soup) == 1
+    assert soup.get_text(" ", strip=True) == "Top, the first element of the stack, is returned."

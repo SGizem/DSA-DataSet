@@ -1,0 +1,44 @@
+document_id: DOC_004252
+title: Generating integer vectors sorted by total weight
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/54501
+language: en
+document_type: soru_cevap
+publication_year: 2016
+subtopic: diziler_ve_listeler
+split: validation
+char_count: 1718
+token_count: 483
+
+===== BAŞ (ilk 1500 karakter) =====
+Generating integer vectors sorted by total weight
+
+I am trying to implement an algorithm that finds the key of the RC4 cipher from the inner permutation. For each key byte I have several options, each with different weight. Is there any way, to test first the possibilities with highest weight, than with second highest, and so on?
+
+Basically what I need is to generate vectors like this (for 3 byte key):
+
+[0,0,0]
+[1,0,0]
+[0,1,0]
+[0,0,1]
+[1,1,0]
+[1,0,1]
+[0,1,1]
+[1,1,1]
+[2,1,1]
+...
+
+So it is sorted by sum.
+
+(I have the bytes stored in a table sorted by weight, highest weight on the top.)
+
+A similar problem is solved here: application of Dijkstra's algorithm, but I don't know how to apply it to my problem.
+
+The paper only mentions that they do it in iterative depth manner.
+
+Is there any algorithm which solves this problem?
+
+Answer:
+I'm assuming the following version of the problem. We are considering all vectors in the set $[N_1] \times \cdots \times [N_d]$ (of which there are $N_1\cdots N_d$). We are given weights $w_{i,1} \leq \cdots \leq w_{i,N_i}$ for each of the $d$ sets (if you prefer, you can index the elements starting from 0 instead of starting from 1). Our goal is to enumerate $[N_1] \times \cdots \times [N_d]$ in non-decreasing order of weight, where the weight of $(x_1,\ldots,x_d)$ is $w_{1,x_1} + \cdots + w_{d,x_d}$.
+
+One possible approach uses a heap. The heap is initialized with $(1,\ldots,1)$. At each step, we extract the element $(x_1,\ldots,x_d)$, output it, and 

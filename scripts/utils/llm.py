@@ -154,7 +154,8 @@ class LLMClient:
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    # splitlines() metin içindeki U+2028/U+0085 gibi karakterlerde de böler; JSONL yalnızca "\n" ile ayrılır.
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
 
 
 def append_jsonl(path: Path, records: list[dict[str, Any]]) -> None:

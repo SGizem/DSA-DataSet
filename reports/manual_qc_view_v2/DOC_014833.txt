@@ -1,0 +1,38 @@
+document_id: DOC_014833
+title: Data Structures/Graphs
+source_name: wikibooks_en
+url: https://en.wikibooks.org/wiki/Data_Structures%2FGraphs
+language: en
+document_type: ders_kitabi
+publication_year: 2026
+subtopic: graflar
+split: train
+char_count: 8239
+token_count: 1858
+
+===== BAŞ (ilk 1500 karakter) =====
+Graphs
+A graph is a structure consisting of a set of vertices ${v_1,v_2,…,v_n}$ and a set of edges ${e_1,e_2,…,e_m}$. An edge is a pair of vertices ${v_i,v_j}i,j∈{1..n}$. The two vertices are called the edge endpoints. Graphs are ubiquitous in computer science. They are used to model real-world systems such as the Internet (each node represents a router and each edge represents a connection between routers); airline connections (each node is an airport and each edge is a flight); or a city road network (each node represents an intersection and each edge represents a block). The wireframe drawings in computer graphics are another example of graphs.
+A graph may be either undirected or directed. Intuitively, an undirected edge models a "two-way" or "duplex" connection between its endpoints, while a directed edge is a one-way connection, and is typically drawn as an arrow. A directed edge is often called an arc. Mathematically, an undirected edge is an unordered pair of vertices, and an arc is an ordered pair. For example, a road network might be modeled as a directed graph, with one-way streets indicated by an arrow between endpoints in the appropriate direction, and two-way streets shown by a pair of parallel directed edges going both directions between the endpoints. You might ask, why not use a single undirected edge for a two-way street. There's no theoretical problem with this, but from a practical programming standpoint, it's generally simpler and less error-prone to stick
+
+===== ORTA (4119. karakterden 700 karakter) =====
+e graph is called weighted. An example of a weighted graph would be the distance between the capitals of a set of countries.
+Directed and undirected graphs may both be weighted. The operations on a weighted graph are the same with addition of a weight parameter during edge creation:
+Graph Representations
+Adjacency Matrix Representation
+An adjacency matrix is one of the two common ways to represent a graph. The adjacency matrix shows which nodes are adjacent to one another. Two nodes are adjacent if there is an edge connecting them. In the case of a directed graph, if node $j$ is adjacent to node $i$, there is an edge from $i$ to $j$. In other words, if $j$ is adjacent to $i$, you can get fro
+
+===== SON (son 500 karakter) =====
+tch
+for (adjacent in node.adjacentnodes()) {
+ GraphNode ret = depth_first_search(adjacent, criteria, visited);
+ if (ret != null) {
+  return ret;
+ }
+}
+// Give up - not in this part of the graph
+return null;
+}
+Breadth-First Search
+Breadth first search visits the nodes neighbours and then the unvisited neighbours of the neighbours, etc. If it starts on vertex a it will go to all vertices that have an edge from a. If some points are not reachable it will have to start another BFS from a new vertex.
+

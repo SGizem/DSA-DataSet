@@ -1,0 +1,56 @@
+document_id: DOC_004825
+title: Fastest static associative map
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/63920
+language: en
+document_type: soru_cevap
+publication_year: 2016
+subtopic: hash_tablolari
+split: train
+char_count: 3628
+token_count: 766
+
+===== BAŞ (ilk 1500 karakter) =====
+Fastest static associative map
+
+Let's say that I wanted to build a key to value associative map where the only requirement was that lookup times were fast.
+
+Once built, the associative map would not allow inserts, deletes, or modifications, so is a static data structure.
+
+What would the best algorithm be for making and using such a thing?
+
+I'm interested to know if there is a provable "best solution", or if it's provably NP-Hard or similar.
+
+Here are some ideas of my own:
+
+Minimally Perfect Hash
+
+My best idea would be to use minimal perfect hashing. I would find a hashing algorithm that hashes the $N$ known inputs to $[0,N)$, that resulting value being able to be looked up in an array.
+
+I would want to find the computationally cheapest (average time) hashing algorithm for my data set.
+
+However, finding a minimally perfect hash function is a challenging problem already without wanting the computationally cheapest one.
+
+Feature Based Indexing
+
+Another thought I have would be to look at my input and find bits which are differing between items. For instance, file paths may have a lot of the same characters in them, especially if they are absolute paths to the same deep folder.
+
+I could find where the bits are that matter and make a tree of objects out of them.
+
+The challenge here I think is that I would ideally want a balanced tree, and it might be hard to test all the permutations of bits that actually matter, to make the tree as balanced as possible.
+
+I think Ideally, my hope i
+
+===== ORTA (1814. karakterden 700 karakter) =====
+he smallest decision tree that assigns each of the $N$ keys a different index in $[0,N)$ using only those features. This is effectively a way of building a perfect hash, where the hash function is expressed as a decision tree applied to the feature vector constructed from the input.
+
+Building the smallest decision tree is NP-hard in general, but there are heuristic algorithms that do a reasonable job.  You might look at the ID3 algorithm, for instance; in many settings it does a pretty good job of building a small (though not necessarily minimal) decision tree.  You can compare that to other ways of building perfect hash functions and see which is computationally more efficient for your part
+
+===== SON (son 500 karakter) =====
+, and has duplicate values in it, you can make multiple keys point at the same value to deduplicate the data.
+
+This is the fastest pragmatic solution, but doesn't answer the question about what sort of data structures might be helpful, for the cases where you can't preprocess the data and keys in this way.
+
+More info on this and similar techniques, including performance timings and source code, is available here:
+http://blog.demofox.org/2016/10/03/is-code-faster-than-data-examining-hash-tables/
+

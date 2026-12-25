@@ -1,0 +1,70 @@
+document_id: DOC_009997
+title: What is the running time of generating all $k$ combinations of $n$ items $\binom{n}{k}$?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/125423
+language: en
+document_type: soru_cevap
+publication_year: 2020
+subtopic: karmasiklik_analizi
+split: train
+char_count: 4205
+token_count: 1145
+
+===== BAŞ (ilk 1500 karakter) =====
+What is the running time of generating all $k$ combinations of $n$ items $\binom{n}{k}$?
+
+I was solving the following problem, just for reference (441 - Lotto). It basically requires the generation all $k$-combinations of $n$ items
+
+void backtrack(std::vector<int>& a,
+               int index,
+               std::vector<bool>& sel,
+               int selections) {
+    if (selections == 6) { // k is always 6 for 441 - lotto
+        //print combination
+        return;
+    }
+    if (index >= a.size()) { return; } // no more elements to choose from
+    // two choices
+    // (1) select a[index]
+    sel[index] = true;
+    backtrack(a, index+1, sel, selections+1);
+
+    // (2) don't select a[index]
+    sel[index] = false;
+    backtrack(a, index+1, sel, selections);
+
+}
+
+I wanted to analyze my own code. I know at the top level (level = 0), I'm making one call. At the next level (level=1) of recursion, I have two calls to backtrack. At the following level, I have $2^2$ calls. The last level would have $2^n$ subproblems. For each call, we make $O(1)$ work of selecting or not selecting the element. So the total time would be $1+2+2^2+2^3+...+2^n = 2^{n+1} - 1 = O(2^{n})$
+
+I was thinking since we're generating $\binom{n}{k}$ combinations that there might be a better algorithm with a better running time since $\binom{n}{k}=O(n^2)$ or maybe my algorithm is wasteful and there is a better way? or my analysis in fact is not correct? Which one is it?
+
+Answer:
+Obviously your code will be lower bo
+
+===== ORTA (2102. karakterden 700 karakter) =====
+k) then it would be easy enough to show that this runs in $O(2^n)$ if you just sum up the levels. However our tree ends early for a lot of branches and when $k$ is small and $n$ is large this would be much less than $O(2^n)$.
+
+Let's say your code doesn't consider invalid possibilities. This should make analysis easier so that there are only $n \choose k$ leaf nodes. We would prune these branches (in red):
+
+This would be easy enough to do with a if ((a.size() - index) <= (k - selections)) return; check.
+
+Now if this is the case then we know there are only $n \choose k$ leaf nodes in our recursion tree. We also know that the longest path from root to leaf would be $n$ so we can easily upper bo
+
+===== SON (son 500 karakter) =====
+ld have exactly $f(i)$ nodes where:
+
+$$f(i) = \binom{i - 1}{k-1}$$
+
+From this we can determine the time complexity of leaf nodes at depth $i$ as $t(i)$:
+
+$$t(i) = i \cdot f(i)$$
+
+We then sum these up from depth $i = k \ldots n$ for the overall time complexity:
+
+$$\begin{align}
+T(n) & = \sum_{i = k}^{n} i \binom{i-1}{i-k} \\
+\end{align}$$
+
+It ended up getting pretty messy so I'm not going to work it out completely, but in short this will still be $O(n \binom{n}{k})$ and $\Omega(k \binom{n}{k})$.
+

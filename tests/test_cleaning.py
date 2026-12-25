@@ -2,7 +2,8 @@
 from collections import Counter
 
 from scripts.utils.text_utils import (clean_text, is_code_like, r1_unicode, r2_control, r3_r4_pages,
-                                      r6_hyphenation, r8_trailing_sections, r9_join_short_runs)
+                                      r6_hyphenation, r8_trailing_sections, r9_join_short_runs, r10_email,
+                                      r11_local_paths)
 
 CFG = {"clean": {"repeated_line_min_pages": 5, "page_edge_lines": 2, "boilerplate_lines": ["Home", "Görünüm"],
                  "reference_section_domains": ["wikipedia.org"],
@@ -104,7 +105,7 @@ def test_control_characters_and_unmapped_glyphs_are_removed():
     assert r2_control("a\x00b\r\nc\rd�\te\ff") == "ab\nc\nd\te\ff"
 
 
-def test_code_documents_only_get_r2():
+def test_code_documents_only_get_r2_r10_and_r11():
     code = "x  =  1   \r\n\r\n\r\n\r\n\r\ny = 2\n"
     assert clean(code, "code") == "x  =  1   \n\n\n\n\ny = 2\n"
 
@@ -130,3 +131,36 @@ def test_short_line_runs_are_joined_only_in_pdf_text():
     assert "S O R T" in clean(page, "pdf")
     ascii_tree = "Ağaç:\n1\n/\n2\n\\\n3"
     assert clean(ascii_tree, "html") == ascii_tree + "\n"  # HTML'de ASCII çizim bozulmaz
+
+
+# --- R10: e-posta maskeleme ---------------------------------------------------------
+def test_email_addresses_are_masked_in_prose_and_code():
+    assert clean("email me at ad.soyad@uni-ornek.edu and I will send it\n") == \
+        "email me at [email] and I will send it\n"
+    code = " * @author [kullanici42](mailto:kullanici42@posta-ornek.com)\n * @author yazar@cs.ornek-uni.edu\n"
+    assert clean(code, "code") == " * @author [kullanici42](mailto:[email])\n * @author [email]\n"
+
+
+def test_reserved_example_domains_are_kept():
+    text = '("simple@example.com", True), ("x@sub.example.org", True), ("a@b.test", True), ("y@test.com", True)'
+    assert r10_email(text) == '("simple@example.com", True), ("x@sub.example.org", True), ("a@b.test", True), ' \
+                              '("[email]", True)'
+
+
+def test_non_email_at_signs_are_untouched():
+    text = "@Override\nresult = a @ b.T\nx = A@B.T\n@author Ada Lovelace\nO(n) @ 3 GHz\n"
+    assert r10_email(text) == text
+
+
+# --- R11: yerel dosya yollarındaki kullanıcı adı ----------------------------------------
+def test_user_names_in_local_paths_are_masked():
+    assert r11_local_paths("see file:///C:/Users/X123/OneDrive%20-%20Firma/kitap.pdf) for it") == \
+        "see [local-path]) for it"
+    assert r11_local_paths(r"C:\Users\ayse\Desktop\a.txt ve C:\\Users\\b7\\x") == \
+        r"C:\Users\[user]\Desktop\a.txt ve C:\\Users\\[user]\\x"
+    assert r11_local_paths("cd /home/mehmet/proje; ls /Users/zeynep/x") == "cd /home/[user]/proje; ls /Users/[user]/x"
+
+
+def test_url_paths_that_look_like_home_dirs_are_untouched():
+    text = "https://example.com/home/index ve http://x.org/Users/bob, /usr/home/x, ~/home/a"
+    assert r11_local_paths(text) == text

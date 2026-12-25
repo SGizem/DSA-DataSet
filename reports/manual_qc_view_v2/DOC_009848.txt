@@ -1,0 +1,58 @@
+document_id: DOC_009848
+title: Finding the longest path of sum $0$ in a weighted tree
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/124114
+language: en
+document_type: soru_cevap
+publication_year: 2020
+subtopic: agaclar
+split: train
+char_count: 3719
+token_count: 1144
+
+===== BAŞ (ilk 1500 karakter) =====
+Finding the longest path of sum $0$ in a weighted tree
+
+How to find the longest path with the sum $0$ in a weighted tree (where each edge is labeled with an integer weight)?
+
+In other words, I want to find a path so that the sum (sum of numbers on edges) is equal to zero, and the amount of edges along which I went is the maximum.
+
+Answer:
+If the (simple) path needs to go from the root to a descendant:
+
+Perform BFS or a preorder DFS visit of your tree and, for each vertex $v$, record:
+
+- the length $\ell(v)$ of the unique path from the root of the tree to $v$; and
+
+- the depth $d(v)$ of $v$ in $t$.
+
+This can be done in constant time per vertex since, if $v$ is the root $\ell(v)=d(v)=0$, otherwise $\ell(v) = \ell(u) + w(u,v)$ and $d(v) = d(u) + 1$, where $u$ is the parent of $v$.
+
+Return the vertex $v$ for which $\ell(v)=0$ and $h(v)$ is maximized. The total time spent is linear.
+
+If the (simple) path needs to go from an ancestor to a descendant:
+
+Perform a preorder DFS visit and maintain a dictionary $D$ that stores the ancestors $u$ of the current vertex $v$. The key of a vertex $u$ in $D$ is the length $\ell(u)$.
+
+When an edge $(u,v)$ is traversed moving away from the root, add $\ell(u)$ to $D$. When an edge $(u,v)$ is traversed (moving towards the root) remove $\ell(u)$ from $D$. In case of ties in $D$ break them in favor of the lowest vertex.
+
+When a vertex $v$ is visited, we want to search $D$ for an ancestor $u$ of $v$ with key $\ell(u) = \ell(v)$, meaning that the path 
+
+===== ORTA (1859. karakterden 700 karakter) =====
+rtex $v$, maintain a dictionary $D_v$ that stores all descendants $z$ of $v$. The key of $z$ is the distance from $v$ to $z$. Break ties in favor of vertices $z$ with larger $d(z)$. In addition to the standard operations, you can also assume that $D$ is able to increase all its keys by a constant amount in $O(1)$ time.
+
+When $v$ is visited and $v$ is a leaf, $D_v$ contains only $v$ itself with key $0$. Otherwise, let $u_1, \dots, u_k$ be $v$'s children and assume w.l.o.g. that  $u_1$ maximizes $|D_{u_1}|$. Construct $D_v$ as follows:
+
+- Initially $D_v = D_{u_1}$.  Notice that $D_{u_1}$ will not be used anymore. This operation amounts to renaming $D_{u_1}$ to $D_v$.
+
+- Increase all the keys i
+
+===== SON (son 500 karakter) =====
+ $D_v$ is $\ell_z + w(v,u)$.
+
+Return the best candidate path seen during the visit.
+
+To bound the time complexity notice that, apart from a $O(n \log n)$ term needed to add the vertices $v$ into $D_v$, it is dominated by the complexity needed to move vertices $z$. When a vertex $v$ is moved from $D_u$ to $D_v$, the size of $D_v$ will be at least twice the size of $D_u$. This means that each vertex can be moved at most $O(\log n)$ times.
+
+The overall time complexity is therefore $O(n \log^2 n)$.
+

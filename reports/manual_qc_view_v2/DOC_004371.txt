@@ -1,0 +1,49 @@
+document_id: DOC_004371
+title: A* graph search time-complexity
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/56176
+language: en
+document_type: soru_cevap
+publication_year: 2016
+subtopic: graflar
+split: train
+char_count: 4056
+token_count: 948
+
+===== BAŞ (ilk 1500 karakter) =====
+A* graph search time-complexity
+
+Some confusion about time-complexity and A*.
+
+According to
+A* Wiki the time-complexity is exponential in the depth of the solution (shortest path):
+
+The time complexity of A* depends on the heuristic. In the worst case of an unbounded search space, the number of nodes expanded is exponential in the depth of the solution (the shortest path) d: $O(b^d)$, where $b$ is the branching factor (the average number of successors per state).
+
+The comment to this accepted answer points out that it makes more sense to give the complexity in termes of the size of the graph and therefore it should be $O((|V| + |E|) \cdot log |V|)$
+
+Obviously, if the heuristic assigns a value of 0 to every node, A* becomes Dijkstra's algorithm and any uniform cost heuristic will essentially disable the heuristic.
+
+If we assume the heuristic to be $O(1)$ (and consistent), it would make sense that the worst case is essentially degrading A* to Dijkstra's algorithm which has complexity
+
+$O(|E|+|V|\log|V|)$
+
+with a min-priority queue implementation (Fibonacci heap).
+
+Am I wrong?
+
+Any book etc I have been looking at always gives the complexity in terms of the depth of the solution
+
+Answer:
+These are basically two different perspectives or two different ways of viewing the running time. Both are valid (neither is incorrect), but $O(b^d)$ is arguably more useful in the settings that typically arise in AI.
+
+In the algorithms community and CS theory community, folks there tend to like 
+
+===== ORTA (2028. karakterden 700 karakter) =====
+at arise there, the graph is often infinite or very large. Typically we try hard to avoid examining all of the graph -- that's often one of the major goals of the algorithms. Thus, counting complexity in terms of $|V|$ and $|E|$ doesn't make sense: $|V|$ may be infinite, and in any case, we don't plan on examining all of the graph, so all that matters is the number of vertices we actually visit, not the number that may exist elsewhere but that we don't care about.
+
+So, for the situations that often arise in the AI community, it's often more meaningful to measure the running time in terms of the branching factor of the tree ($b$) and the depth of the goal node ($d$). Typically, once we find t
+
+===== SON (son 500 karakter) =====
+, as concrete sets of vertices and edges. In implicit search spaces, states can be represented as vertices and transitions as edges, however, in many cases the practical set of states may not have finite bounds and therefore the number of edges and vertices cannot always be defined with finite cardinalities (either practically or theoretically). Thus for many applications it makes more sense to define performance in terms of the branching factor $b$, as opposed to vertex and edge cardinalities.
+

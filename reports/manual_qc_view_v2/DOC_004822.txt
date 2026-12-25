@@ -1,0 +1,24 @@
+document_id: DOC_004822
+title: Why does the cumulative order in which nodes are first visited with Iterative deepening is effectively breadth-first
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/63899
+language: en
+document_type: soru_cevap
+publication_year: 2016
+subtopic: siralama_ve_arama
+split: test
+char_count: 846
+token_count: 162
+
+===== BAŞ (ilk 1500 karakter) =====
+Why does the cumulative order in which nodes are first visited with Iterative deepening is effectively breadth-first
+
+I have had comparative algorithm exercise to do about algorithm propoerties such as completeness, time complexity, memory complexity... I discovered Iterative deepening depth-first search algorithm.
+
+On Wikipedia, it is said that it visits the nodes in the search tree in the same order as depth-first search, but the cumulative order in which nodes are first visited is effectively breadth-first.
+
+I know what breadth-first algorithm is but I don't understand that last sentence... What does it actually means?
+
+Answer:
+What this statement means is that if you list the order in which vertices are "discovered" (first visited) in iterative deepening DFS, then it will be the same order in which vertices are discovered in BFS.
+

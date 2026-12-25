@@ -1,0 +1,27 @@
+When does Quicksort go from O(n log n) to O(n^2)?
+
+Quicksort is O(n log n) average case, and O(n^2) worst case. The worst case occurs if one side of the pivot contains all of the elements and the other side contains none. However, I think the worst case would also occur if there is only one element on one side of the pivot each time and the rest on the other side. Is there a point, i.e. a factor of how unbalanced one side is compared to the other, where Quicksort goes from O(n^2) to O(n log n)?
+
+Answer:
+However, I think the worst case would also occur if there is only one element on one side of the pivot each time and the rest on the other side.
+
+Yes, however..
+
+Is there a point, i.e. a factor of how unbalanced one side is compared to the other
+
+When expressed as a factor, the point where it becomes quadratic is "only when completely unbalanced". Even if the partitions are 0.1% vs 99.9%, quicksort is still in $O(n \log n)$-land. What changes is how big $n$ needs to be before the scaling starts to look noticeably less than quadratic, but that point will come for some sufficiently large $n$, so in terms of big O nothing changes. Such cases can still be considered pathological in practice.
+
+Recall the Akra-Bazzi method. Given some recursive definition of $T(x)$ of this form (with some restrictions that I won't repeat here):
+
+$$T(x) = g(x) + \sum_{i=1}^{k} a_iT(b_i x + h_i(x)) $$
+
+So $g(x) = x$, $k = 2$, $a_i = 1$, and $b_1$ and $b_2$ represent the "split" between the two sides of the partition. Let's ignore $h_i$ this time.
+
+The Akra–Bazzi method ask us to find a $p$ such that
+$\sum_{i=1}^{k} a_ib_i^p = 1 $, and since the b's add up to 1, $p = 1$.
+
+Aside from $p$, the solution given by Akra-Bazzi does not depend on the specific values that the b's have. They're not in the formula:
+
+$$T(x) \in \Theta(x^p (1 + \int_1^x \frac{g(u)}{u^{p+1}}du)) $$
+
+The solution here is always $T(x) \in \Theta(x \log x)$, unless one of the b's is 0 and the other is 1. Staring at this formula it is not obvious why it would break, but Akra-Bazzi requires the b's to be strictly between 0 and 1, excluding those endpoints.

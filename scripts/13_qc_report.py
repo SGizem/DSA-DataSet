@@ -2,6 +2,11 @@
 
 Çalıştırma (proje kökünden):
     python -m scripts.13_qc_report --reviewer-name "<ad>" [--config ...] [--allow-partial] [--no-rebuild]
+    python -m scripts.13_qc_report --expansion
+
+--expansion: corpus v2.0'ın yeni kaynaklarındaki örneklemin raporu (manual_qc.expansion): iki tur yan yana,
+1. turdan sonra elenen dokümanlar ayrı tabloda -> manual_qc.expansion.quality_report. Instruction setine ve
+reports/quality_report.md'ye dokunmaz.
 
 1. reports/manual_qc_corpus.csv ve reports/manual_qc_instruction.csv okunur. Kontrol sütunları 1 ya da 0 olmalı;
    boş satır varsa script durur (--allow-partial ile yalnızca dolu satırlar sayılır).
@@ -144,14 +149,84 @@ def apply_instruction_review(cfg: dict[str, Any], df: pd.DataFrame, reviewer: st
     return len(reviews) - rejected, rejected
 
 
+def expansion_report(cfg: dict[str, Any], allow_partial: bool, logger) -> None:
+    """Corpus v2.0 yeni kaynak örnekleminin iki turlu raporu. 2. tur 1. turun hâlâ final olan dokümanlarıdır."""
+    from scripts.utils.registry import load_registry
+    e, checks = cfg["manual_qc"]["expansion"], qc.CORPUS_CHECKS
+    round1 = load_filled(PROJECT_ROOT / e["corpus_round1_csv"], checks, allow_partial)
+    round2 = load_filled(PROJECT_ROOT / e["corpus_csv"], checks, allow_partial)
+    if not set(round2["document_id"]) <= set(round1["document_id"]):
+        raise SystemExit("2. turda 1. turda olmayan doküman var; turlar karşılaştırılamaz.")
+    registry = load_registry(cfg).set_index("document_id")
+    dropped = round1[~round1["document_id"].isin(round2["document_id"])]
+    not_excluded = [d for d in dropped["document_id"] if registry.loc[d, "status"] != "excluded"]
+    if not_excluded:
+        raise SystemExit(f"2. turda olmayan ama elenmemiş dokümanlar: {not_excluded}")
+    kept1 = round1[round1["document_id"].isin(round2["document_id"])]
+    wrong = dropped[dropped["in_domain"] == 0]
+    false_pos = sorted(dropped.loc[dropped["in_domain"] == 1, "document_id"])
+    q = cfg["project"]["random_seed"]
+    lines = ["# Kalite kontrol raporu: corpus v2.0 yeni kaynakları", "",
+             f"`python -m scripts.13_qc_report --expansion` üretir. Tarih: {datetime.now().strftime('%d.%m.%Y')}. "
+             f"Örneklemi `scripts/12_sample_for_manual_qc.py --expansion` seed {q} ile çekti: yalnızca corpus "
+             "v2.0'da eklenen kaynakların dokümanları, kaynağa göre orantılı tabakalı, kaynak başına en az "
+             f"{cfg['manual_qc']['min_per_source']}. Vize kaynaklarının dokümanları v1.0'da iki turda incelendi "
+             "(`reports/quality_report.md`); metinleri değişmedi. Her kontrol 1 (başarılı) ya da 0 (başarısız).", "",
+             "Kontrol tanımları: readable (metin okunabiliyor), in_domain (veri yapıları ve algoritmalar alanında, "
+             "`DATASET_CARD.md` \"Kapsam\" kurallarına göre), extraction_ok (metin eksiksiz ve doğru sırada "
+             "çıkarılmış), header_footer_clean (başlık/altbilgi, menü, gezinme kalıntısı yok), no_broken_chars (bozuk "
+             "karakter yok), metadata_ok (başlık, kaynak, dil, yıl, alt konu doğru).", "",
+             "## İki kontrol turu", "",
+             f"1. turda {len(round1)} doküman kontrol edildi. Bulunan hatalar pipeline'da düzeltildi (`experiments.md`, "
+             f"25.12.2026); kapsam dışı içerik için eklenen kurallar corpus'un tamamına uygulandı. Bu kurallarla "
+             f"örneklemden {len(dropped)} doküman elendi: {len(wrong)} tanesi 1. turda kapsam dışı işaretlenmişti"
+             + (f", {len(dropped) - len(wrong)} tanesi ({', '.join(false_pos)}) 1. turda kapsam içiydi (kuralın yanlış "
+                "pozitifi)" if false_pos else "")
+             + f". Kalan {len(round2)} doküman 2. turda güncel metinleriyle yeniden kontrol edildi.", ""]
+    rows = []
+    for c in checks + ["hepsi"]:
+        def count(df):
+            return int(df[checks].all(axis=1).sum()) if c == "hepsi" else int(df[c].sum())
+        name = "**hepsi başarılı**" if c == "hepsi" else c
+        rows.append([name, f"{count(round1)}/{len(round1)} ({pct(count(round1), len(round1))})",
+                     f"{count(kept1)}/{len(kept1)} ({pct(count(kept1), len(kept1))})",
+                     f"{count(round2)}/{len(round2)} ({pct(count(round2), len(round2))})"])
+    lines += table(["Kontrol", "1. tur (hepsi)", "1. tur (2. turdakiler)", "2. tur"], rows)
+    lines += ["### 1. turun bulguları", ""]
+    lines += table(["Doküman", "Kaynak", "Başarısız kontroller", "Not"], failures(round1, "document_id", checks, "source_name"))
+    lines += ["### 1. turdan sonra elenen dokümanlar", ""]
+    lines += table(["Doküman", "Kaynak", "Başlık", "Eleme gerekçesi"],
+                   [[d, registry.loc[d, "source_name"], registry.loc[d, "title"], registry.loc[d, "exclusion_detail"]]
+                    for d in dropped["document_id"]])
+    lines += ["## 2. tur", "", "### Kontrol bazında başarı", ""] + table(["Kontrol", "Başarılı", "Oran"],
+                                                                         check_rows(round2, checks))
+    lines += ["### Kaynak bazında", ""] + table(["Kaynak", "İncelenen", "Hepsi başarılı", "Başarısız kontroller"],
+                                                 group_rows(round2, "source_name", checks))
+    bad = failures(round2, "document_id", checks, "source_name")
+    lines += ["### Hatalı dokümanlar", ""]
+    lines += table(["Doküman", "Kaynak", "Başarısız kontroller", "Not"], bad) if bad else ["Hatalı doküman yok.", ""]
+    out = PROJECT_ROOT / e["quality_report"]
+    out.write_text("\n".join(lines), encoding="utf-8")
+    logger.info("Kalite raporu (v2.0): %s | 1. tur %d doküman, hepsi başarılı %s | 2. tur %d doküman, %s | elenen %d",
+                qc.rel(out), len(round1), pct(int(round1[checks].all(axis=1).sum()), len(round1)), len(round2),
+                pct(int(round2[checks].all(axis=1).sum()), len(round2)), len(dropped))
+    log_summary(logger, len(round1), len(round2), 0, len(dropped))
+
+
 def main() -> None:
     parser = add_common_args(argparse.ArgumentParser(description=__doc__.splitlines()[0]))
-    parser.add_argument("--reviewer-name", required=True, help="Manuel kontrolü yapan kişi (verified_by'a yazılır)")
+    parser.add_argument("--reviewer-name", help="Manuel kontrolü yapan kişi (verified_by'a yazılır)")
+    parser.add_argument("--expansion", action="store_true", help="Corpus v2.0 yeni kaynak örnekleminin raporu")
     parser.add_argument("--allow-partial", action="store_true", help="Doldurulmamış satırları sayma")
     parser.add_argument("--no-rebuild", action="store_true", help="11 ve 08'i yeniden çalıştırma")
     args = parser.parse_args()
     cfg = load_config(args.config)
     logger = setup_logger("13_qc_report", cfg)
+    if args.expansion:
+        expansion_report(cfg, args.allow_partial, logger)
+        return
+    if not args.reviewer_name:
+        parser.error("--reviewer-name gerekli (instruction onayları verified_by alanına yazılır)")
     q = cfg["manual_qc"]
     corpus = load_filled(PROJECT_ROOT / q["corpus_csv"], qc.CORPUS_CHECKS, args.allow_partial)
     round1_path = PROJECT_ROOT / q["corpus_round1_csv"] if q.get("corpus_round1_csv") else None

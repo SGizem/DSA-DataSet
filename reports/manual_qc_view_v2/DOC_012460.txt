@@ -1,0 +1,22 @@
+document_id: DOC_012460
+title: i am solving a question related to bfs traversal and there i got this doubt so can anyone plz solves this doubt?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/154489
+language: en
+document_type: soru_cevap
+publication_year: 2022
+subtopic: graflar
+split: train
+char_count: 650
+token_count: 154
+
+===== BAŞ (ilk 1500 karakter) =====
+i am solving a question related to bfs traversal and there i got this doubt so can anyone plz solves this doubt?
+
+if a BFS is applied on a graph is it necessary that the resultant BFS tree contains all the edges that are in the original graph ?
+
+Answer:
+No, you can check how the BFS algorithm works: if an edge $(u,v)$ is examined and $v$ has already been discovered, then $(u,v)$ won't be in the BFS tree.
+
+Besides, as the name suggests, a BFS tree is a tree (and hence acyclic). This means that a BFS on a graph that is cyclic cannot possibly contain all graph edges. Try running a BFS by hand on a triangle graph (i.e., a cycle on $3$ vertices).
+

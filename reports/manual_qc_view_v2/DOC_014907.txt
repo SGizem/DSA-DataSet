@@ -1,0 +1,21 @@
+document_id: DOC_014907
+title: Difference list
+source_name: wikipedia_en_ek
+url: https://en.wikipedia.org/wiki/Difference_list
+language: en
+document_type: ansiklopedi
+publication_year: 2024
+subtopic: diziler_ve_listeler
+split: validation
+char_count: 1707
+token_count: 312
+
+===== BAŞ (ilk 1500 karakter) =====
+In computer science, the term difference list refers to a data structure representing a list with an efficient O(1) concatenation operation and conversion to a linked list in time proportional to its length. Difference lists can be implemented using first-class functions or using unification. Whether a difference list is more efficient than other list representations depends on usage patterns. If an algorithm builds a list by concatenating smaller lists, which are themselves built by concatenating still smaller lists, then the usage of difference lists can improve performance by effectively "flattening" the list building computations.
+Implementation using functions
+A difference list f is a single-argument function append L, which when given a linked list X as argument, returns a linked list containing L prepended to X. Concatenation of difference lists is implemented as function composition. The contents may be retrieved using f [].
+This implementation is typically used in functional programming languages such as Haskell, although it could be used in imperative languages as well.
+As functions, difference lists are a Cayley representation of lists as monoids, or more specifically their transformation monoid induced by left multiplication.
+Examples of use are in the ShowS type in the Prelude of Haskell, and in Donald Bruce Stewart's difference list library for Haskell.
+Implementation using unification
+Another implementation in the logic programming language Prolog uses unificat

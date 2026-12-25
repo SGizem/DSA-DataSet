@@ -1,0 +1,48 @@
+document_id: DOC_007631
+title: Aren’t most constraining variable and least constraining value the exact opposite?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/98075
+language: en
+document_type: soru_cevap
+publication_year: 2018
+subtopic: algoritma_paradigmalari
+split: train
+char_count: 4401
+token_count: 911
+
+===== BAŞ (ilk 1500 karakter) =====
+Aren’t most constraining variable and least constraining value the exact opposite?
+
+So aren’t MCV and LCV the exact opposite?MCV tries to choose the variable with the most constraints on
+remaining variables but LCV is opposite: it tries to rule out as least values for other variables as possible
+
+Answer:
+Yes, these two heuristics sound like inconsistent. Most Constrained Variable (MCV) (also called MRV for Minimum Remaining Values) tries to reduce the size of the next branch to search while Least Constraining Values tries to enlarge the size of the next branch to search.
+
+However, if you take a close look, they both serve the same goal, which is, given a Constraint Satisfaction Problem (CSP), to find a solution as fast as possible and, if there is no solution, declare that fact as fast as possible, too.
+
+These two heuristics are applied in different stages of the search. MCV is about choosing which variable to assign value to and then, given a variable, LCV is about choosing which value to assign.
+
+Here is a quote from a lecture note on Constraint Satisfaction
+Problems by Max Welling, slighted edited.
+
+In all stages of the searching for one solution, we want to enter the most promising branch, but we also want to detect inevitable failure sooner.
+
+MCV: the variable that is most likely to cause failure in a branch is assigned first. The variable must be assigned at some point, so if it is doomed to fail, we’d better found out soon.
+
+LCV: tries to avoid failure by assigning val
+
+===== ORTA (2200. karakterden 700 karakter) =====
+g a party as an example. The variables are who should attend, when to hold it, where to hold it and how much to spend (why and what is another question). The object is to determine if you can set up a party plan that is inviting enough.
+
+Suppose you are almost running out of money. Then the first thing to check is to set a tight limit on spending. You do not want to plan all the other parts in great beautiful detail only to find there is not enough money to support them later. Then within the limit you want to adopt a budget as high as possible so that there is more room to make the party attractive enough to people. Note that you are applying the principle of MCV and then LCV.
+
+Consider ano
+
+===== SON (son 500 karakter) =====
+ning values first
+
+Although far from rigorous, this example of party planning might aid your conceptual understanding of MCV and LCV working together. (You can also view the example as an application of principles of artificial intelligence to guide our decision making process in real life.)
+
+For more related material, you can check chapter 6, "Constraint Satisfaction Problems" in the leading AI book Artificial Intelligence: A Modern Approach (3rd Edition) by by Stuart Russell and Peter Norvig.
+

@@ -1,0 +1,32 @@
+document_id: DOC_003535
+title: The running time of the knapsack problem is $O(n\cdot \min(B,V))$ and is not polynomial, why?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/44249
+language: en
+document_type: soru_cevap
+publication_year: 2015
+subtopic: ozyineleme_ve_dp
+split: train
+char_count: 1776
+token_count: 475
+
+===== BAŞ (ilk 1500 karakter) =====
+The running time of the knapsack problem is $O(n\cdot \min(B,V))$ and is not polynomial, why?
+
+My question is why the dynamic programming of the knapsack problem does run in polynomial time? The question is answered here Why is the O(nW) algorithm for the Knapsack problem not a polynomial one?
+
+I understand the argument of the answer above. Also the answer is given in this book ''The Desing of Approximation Algorithms'' that I am reading. In [pp. 67, §2], the authors said:
+
+Algorithm 3.1 takes $O(n\cdot \min(B, V))$ time. This is not a
+  polynomial-time algorithm, since we assume that all input numbers are
+  encoded in binary; thus, the size of the input number  $B$ is
+  essentially $\lg B$, and so the running time $O(n\cdot B)$ is
+  exponential in the size of the input number $B$, not polynomial.
+  $\cdots$
+
+I understand that $O(n\cdot B)$ is exponential in the size of the input number $B$, but also, in my point of view (which is wrong), $O(n\cdot B)$ is exponetial in the size of the input number $n$, i.e., the size of the input $n$ is $\lg n$. Why not? (If I were to represent $n$ in binary I would take $\lg n$ size, no?)
+
+Answer:
+$n$ is not part of the input, $n$ denotes the number of objects in the input.
+
+The input consists of the capacity of the knapsack, a list of objects, each with a value and weight. If there are $n$ objects in the instance then the size of the instance is at least $n$ since each object needs to be represented (with at least one bit). Therefore $n$ is

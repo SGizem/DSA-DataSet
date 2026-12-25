@@ -1,0 +1,61 @@
+document_id: DOC_003790
+title: How to solve an arrangement problem at the Archive Nationale of France using graph theory?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/48511
+language: en
+document_type: soru_cevap
+publication_year: 2015
+subtopic: graflar
+split: train
+char_count: 7967
+token_count: 2249
+
+===== BAŞ (ilk 1500 karakter) =====
+How to solve an arrangement problem at the Archive Nationale of France using graph theory?
+
+Good evening! I'm actually doing an internship at the Archives Nationales of France and I encountered a situation I wanted to solve using graphs...
+
+I. The dusty situation
+
+We want to optimize the arrangement of books of my library according to their height in order to minimize their archive cost. The height and thickness of the books are known. We already arranged the books in ascending order of height $H_1,H_2,\dots,H_n$ (I don't know if it was the best thing but... that's the way we did it). Knowing each book's thickness, we can determine for each $H_i$ class the necessary thickness for their arrangement, call it $L_i$ (for example, the books that are $H_i = 23\,\mathrm{cm}$ tall might have total thickness $L_i = 300\,\mathrm{cm}$).
+
+The library can custom manufacture shelves, indicating the wished length and height (no problem with depth). A shelf of height $H_i$ and length $x_i$ costs $F_i+C_ix_i$, where $F_i$ is a fixed cost and and $C_i$ is the cost of the shelf per length unit.
+
+Note that a shelf of height $H_i$ can be used to store books of height $H_j$
+with $j\leq i$. We want to minimize the cost.
+
+My tutor suggested I model this problem as a path-finding problem.
+The model might involve $n+1$ vertices indexed form $0$ to $n$. My mentor suggested I work out the existing conditions, each edge signification and how to work out the valuation $v(i,j)$ associated to the edge $(i,j
+
+===== ORTA (3983. karakterden 700 karakter) =====
+
+
+Yet, I don't know where to put $F_4+C_4x_4$.
+
+3.How to compute
+
+I think that we have to start with the higher shelves as far as we can then store the smaller books...
+
+Do
+
+We take $L_n$ cm of with the $H_{i=n}$ height in a shelve of their height + $z$ cm of an $H_{i=n-1}$ height until it becomes more expensive than taking the $H_{i=n-1}$ shelve.
+then $i=i-1$
+
+While $i\neq0$
+
+Finally, I don't know how to make $x$ varying...
+
+That is to say how to choose to put $x_i$ documents in $4$ or $3$ for instance.
+
+Answer:
+I see you as asking, "I want to solve this with Dijkstra's algorithm but I can't set up a good graph to run on," therefore I will present you with such a graph.
+
+A digraph where ver
+
+===== SON (son 500 karakter) =====
+se, ask :). As I said, this can be turned into a DAG problem. Knowing the relation above, it's easy to realize what the edge $(a,b)$ stands for and define its cost.
+
+Last but not least, like I said above,as books are large, you cannot use the algorithm for each and every book. I think that representing its height by the sum of its thickness should do the trick. (I think it's already like that from your statement)
+
+(I'm guessing number of different heights is much much less than number of books)
+

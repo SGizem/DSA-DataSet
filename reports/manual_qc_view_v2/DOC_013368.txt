@@ -1,0 +1,100 @@
+document_id: DOC_013368
+title: bidirectional_dijkstra.cpp
+source_name: thealgorithms_cpp
+url: https://github.com/TheAlgorithms/C-Plus-Plus/blob/b58abebbdbbdcd632280bd56fca862b0721a0788/graph/bidirectional_dijkstra.cpp
+language: code
+document_type: kod
+publication_year: 
+subtopic: graflar
+split: train
+char_count: 11179
+token_count: 3220
+
+===== BAŞ (ilk 1500 karakter) =====
+/**
+ * @file
+ * @brief [Bidirectional Dijkstra Shortest Path Algorithm]
+ * (https://www.coursera.org/learn/algorithms-on-graphs/lecture/7ml18/bidirectional-dijkstra)
+ *
+ * @author [Marinovksy](http://github.com/Marinovsky)
+ *
+ * @details
+ * This is basically the same Dijkstra Algorithm but faster because it goes from
+ * the source to the target and from target to the source and stops when
+ * finding a vertex visited already by the direct search or the reverse one.
+ * Here some simulations of it:
+ * https://www.youtube.com/watch?v=DINCL5cd_w0&t=24s
+ */
+
+#include <cassert>   /// for assert
+#include <cstdint>
+#include <iostream>  /// for io operations
+#include <limits>    /// for variable INF
+#include <queue>     /// for the priority_queue of distances
+#include <utility>   /// for make_pair function
+#include <vector>    /// for store the graph, the distances, and the path
+
+constexpr int64_t INF = std::numeric_limits<int64_t>::max();
+
+/**
+ * @namespace graph
+ * @brief Graph Algorithms
+ */
+namespace graph {
+/**
+ * @namespace bidirectional_dijkstra
+ * @brief Functions for [Bidirectional Dijkstra Shortest Path]
+ * (https://www.coursera.org/learn/algorithms-on-graphs/lecture/7ml18/bidirectional-dijkstra)
+ * algorithm
+ */
+namespace bidirectional_dijkstra {
+/**
+ * @brief Function that add edge between two nodes or vertices of graph
+ *
+ * @param adj1 adjacency list for the direct search
+ * @param adj2 adjacency list for the reverse search
+ * @param u any node or vertex of graph
+ * @para
+
+===== ORTA (5589. karakterden 700 karakter) =====
+_Path_Distance(workset, dist);
+        }
+        visited[currentNode] = true;
+        /// reversed search
+
+        // If pq[1].size() is equal to zero then the node/ vertex is not
+        // reachable from t
+        if (pq[1].size() == 0) {
+            break;
+        }
+        /// second element of pair denotes the node / vertex
+        currentNode = pq[1].top().second;
+
+        /// first element of pair denotes the distance
+        currentDist = pq[1].top().first;
+
+        pq[1].pop();
+
+        /// for all the reachable vertex from the currently exploring vertex
+        /// we will try to minimize the distance
+        for (std::pair<int, int> edge : (*adj2)[currentNode]) {
+            /// m
+
+===== SON (son 500 karakter) =====
+a space"
+        << std::endl;
+    std::cout << "Example: If the source node is 5 and the target node is 6 "
+                 "enter: 5 6 and press enter"
+              << std::endl;
+    std::cin >> s >> t;
+    int dist =
+        graph::bidirectional_dijkstra::Bidijkstra(&adj1, &adj2, s - 1, t - 1);
+    if (dist == -1) {
+        std::cout << "Target not reachable from source" << std::endl;
+    } else {
+        std::cout << "Shortest Path Distance : " << dist << std::endl;
+    }
+
+    return 0;
+}
+

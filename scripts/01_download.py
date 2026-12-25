@@ -6,8 +6,14 @@
 - pdf + `pages` sütunu: PDF bir kez iner, her sayfa aralığı ayrı doküman olarak kaydedilir.
   Ham dosya bölünmez; aralığı FAZ 2 okur.
 - git: depo geçici klasöre klonlanır, `include_glob`'a uyan dosyalardan en fazla `max_files`
-  tanesi seed'li seçilip kopyalanır. Seçim ve commit `_git_source.json` içinde saklanır ki
-  sonraki çalıştırmalar aynı dosyaları görsün.
+  tanesi seed'li seçilip kopyalanır; config.code_exclude'daki kapsam dışı dosyalar seçilmez. Seçim ve
+  commit `_git_source.json` içinde saklanır ki sonraki çalıştırmalar aynı dosyaları görsün.
+- stackexchange: Stack Exchange veri arşivi (archive.org, 7z) bir kez iner ve olduğu gibi saklanır.
+  config.stackexchange'teki etiket ve puan eşiklerine uyan her soru, seçilen cevaplarıyla birlikte ayrı bir
+  doküman olur: arşivdeki gönderilerin alanları (HTML gövde dahil) değiştirilmeden bir JSON dosyasına ayrılır,
+  metne FAZ 2 çevirir (git kaynağında dosya seçmek gibi). Seçilen soru kimlikleri `_stackexchange_source.json`
+  içinde saklanır ki sonraki çalıştırmalar aynı başlıkları görsün. Lisans gönderi tarihinden yazılır
+  (2018-05-02 öncesi CC BY-SA 3.0, sonrası 4.0); kayıtlı başlıklarda da her çalıştırmada denetlenir.
 - Registry'de zaten olan doküman yeniden indirilmez.
 - document_id: her çalıştırmanın sonunda (kaynak adı, dosya yolu, sayfa) sırasına göre verilir;
   böylece aynı manifest, indirmeler hangi sırayla başarılı olursa olsun aynı numaraları üretir.
@@ -26,6 +32,7 @@ import subprocess
 import tempfile
 import time
 from datetime import datetime
+from fnmatch import fnmatch
 from pathlib import Path
 from typing import Any
 from urllib import robotparser
@@ -42,6 +49,10 @@ from scripts.utils.registry import format_document_id, load_registry, save_regis
 LOG_COLUMNS = ["document_id", "url", "http_status", "bytes", "sha256", "timestamp", "error"]
 URL_TYPES = {"pdf": ".pdf", "html": ".html", "txt": ".txt"}  # manifest type -> dosya uzantısı
 GIT_MARKER = "_git_source.json"
+SE_MARKER = "_stackexchange_source.json"
+# Stack Exchange gönderilerinin lisansı gönderi tarihine bağlı: 2018-05-02'den önce yazılanlar CC BY-SA 3.0,
+# sonrakiler CC BY-SA 4.0 (stackoverflow.com/help/licensing). Bir başlıkta iki dönemden gönderi varsa ikisi de yazılır.
+SE_LICENSE_CHANGE = "2018-05-02"
 
 
 class RetryableError(Exception):
@@ -88,6 +99,9 @@ def validate(manifest: list[dict[str, str]], sources: dict[str, dict[str, str]])
         elif row["type"] == "git":
             if not row["include_glob"] or not row["max_files"].isdigit():
                 errors.append(f"{where}: git için include_glob ve sayısal max_files zorunlu")
+        elif row["type"] == "stackexchange":
+            if not row["url_or_title"].endswith(".7z"):
+                errors.append(f"{where}: stackexchange için url_or_title arşivin .7z adresi olmalı")
         elif row["type"] not in URL_TYPES:
             errors.append(f"{where}: bilinmeyen type '{row['type']}'")
         pages = row.get("pages", "")
@@ -169,14 +183,27 @@ class Recorder:
     def has(self, path: Path, pages: str = "") -> bool:
         return (rel(path), pages) in self.known
 
-    def add(self, row: dict[str, str], source_type: str, url: str, path: Path, pages: str = "") -> str:
-        """Yeni dokümana sıradaki document_id'yi verir, registry'yi atomik olarak kaydeder."""
+    def set_license(self, path: Path, license_name: str) -> bool:
+        """Kayıtlı dokümanın lisansını günceller (registry'yi kaydetmez). Döner: değişti mi."""
+        mask = self.registry["original_path"] == rel(path)
+        if (self.registry.loc[mask, "license"] == license_name).all():
+            return False
+        self.registry.loc[mask, "license"] = license_name
+        return True
+
+    def save(self) -> None:
+        save_registry(self.registry, self.cfg)
+
+    def add(self, row: dict[str, str], source_type: str, url: str, path: Path, pages: str = "",
+            license_name: str | None = None) -> str:
+        """Yeni dokümana sıradaki document_id'yi verir, registry'yi atomik olarak kaydeder. license_name verilmezse
+        kaynağın lisansı (sources.csv) yazılır."""
         document_id = format_document_id(self.next_number)
         self.next_number += 1
         source = self.sources[row["source_name"]]
         new = {
             "document_id": document_id, "source_name": row["source_name"], "source_type": source_type,
-            "url": url, "license": source["license"], "external_api_ok": source["external_api_ok"],
+            "url": url, "license": license_name or source["license"], "external_api_ok": source["external_api_ok"],
             "original_path": rel(path), "language": row["language"], "document_type": row["document_type"],
             "publication_year": row["publication_year"], "status": "downloaded", "pages": pages,
         }
@@ -292,17 +319,19 @@ def clone(url: str, dest: Path, commit: str | None = None) -> str:
     return git("rev-parse", "HEAD", cwd=dest)
 
 
-def select_files(repo: Path, rows: list[dict[str, str]], seed: int) -> dict[str, list[str]]:
+def select_files(repo: Path, rows: list[dict[str, str]], seed: int,
+                 exclude: list[str] | None = None) -> dict[str, list[str]]:
     """Her include_glob için en fazla max_files dosyayı seed'li rastgele seçer.
 
     Alfabetik ilk N yerine rastgele: seçim dosya adının baş harfine göre yanlı olmasın.
-    __init__.py atlanır: paket işaretidir, içerik taşımaz.
+    __init__.py atlanır: paket işaretidir, içerik taşımaz. exclude: kapsam dışı dosya desenleri (config.code_exclude).
     """
     selected: dict[str, list[str]] = {}
     taken: set[str] = set()
     for row in rows:
         files = sorted(p.relative_to(repo).as_posix() for p in repo.glob(row["include_glob"])
                        if p.is_file() and p.name != "__init__.py")
+        files = [f for f in files if not any(fnmatch(f, pattern) for pattern in exclude or [])]
         files = [f for f in files if f not in taken]
         chosen = sorted(random.Random(seed).sample(files, min(int(row["max_files"]), len(files))))
         selected[row["include_glob"]] = chosen
@@ -311,8 +340,10 @@ def select_files(repo: Path, rows: list[dict[str, str]], seed: int) -> dict[str,
 
 
 def download_git_source(url: str, rows: list[dict[str, str]], raw_dir: Path, seed: int,
-                        recorder: Recorder, budget: list[int | None]) -> tuple[int, int]:
+                        recorder: Recorder, budget: list[int | None],
+                        exclude: list[str] | None = None) -> tuple[int, int]:
     """Bir deponun seçilen dosyalarını kopyalar. Döner: (başarılı, başarısız). budget[0]: kalan --limit."""
+    exclude = exclude or []
     source_dir = raw_dir / rows[0]["source_name"]
     marker = source_dir / GIT_MARKER
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
@@ -323,11 +354,16 @@ def download_git_source(url: str, rows: list[dict[str, str]], raw_dir: Path, see
             else:
                 commit = clone(url, repo)
                 cloned = True
-                meta = {"url": url, "commit": commit, "seed": seed, "selected": select_files(repo, rows, seed)}
+                meta = {"url": url, "commit": commit, "seed": seed, "selected": select_files(repo, rows, seed, exclude)}
+                if exclude:
+                    meta["exclude"] = exclude
                 source_dir.mkdir(parents=True, exist_ok=True)
                 for license_file in repo.glob("LICENSE*"):
                     shutil.copy2(license_file, source_dir / license_file.name)
                 marker.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+            if meta.get("exclude", []) != exclude:
+                raise SystemExit(f"{rows[0]['source_name']}: config.code_exclude {rel(marker)} içindeki dışlama "
+                                 "listesinden farklı. Seçimi yenilemek için o dosyayı kaldırın.")
             if set(meta["selected"]) != {r["include_glob"] for r in rows}:
                 raise SystemExit(f"{rows[0]['source_name']}: manifest'teki include_glob'lar {rel(marker)} "
                                  "ile uyuşmuyor. Seçimi yenilemek için o dosyayı kaldırın.")
@@ -355,6 +391,114 @@ def download_git_source(url: str, rows: list[dict[str, str]], raw_dir: Path, see
         except subprocess.CalledProcessError as exc:
             recorder.log("", url, "git", error=f"git hatası: {exc.stderr.strip()[:300]}")
             return 0, 1
+
+
+def se_license(thread: dict[str, Any]) -> str:
+    """Başlıktaki sorunun ve alınan cevapların oluşturulma tarihlerine göre lisans."""
+    dates = [thread["date"]] + [a["date"] for a in thread["answers"]]
+    names = {"CC BY-SA 3.0" if d[:10] < SE_LICENSE_CHANGE else "CC BY-SA 4.0" for d in dates}
+    return " + ".join(sorted(names))
+
+
+def se_tags(value: str) -> set[str]:
+    """Tags alanı: eski arşivlerde "<a><b>", yenilerde "|a|b|"."""
+    return {t for t in re.split(r"[<>|]+", value or "") if t}
+
+
+def select_se_threads(posts_xml: Path, se_cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    """Etiketi alanla ilgili, puanı eşiği geçen ve eşiği geçen en az bir cevabı olan soruları seçer.
+    Kapsam dışı bir etiket (exclude_tags) taşıyan soru, alan etiketi olsa da alınmaz. Soranın kabul ettiği cevap
+    accepted_answer_min_score'u geçiyorsa, puanı min_answer_score'un altında olsa da alınır.
+    Cevaplar: kabul edilen önce, sonra puana göre; en çok max_answers tane. Döner: soru kimliğine göre sıralı."""
+    from xml.etree.ElementTree import iterparse
+    tags, excluded = set(se_cfg["tags"]), set(se_cfg.get("exclude_tags", []))
+    min_answer = se_cfg["min_answer_score"]
+    min_accepted = se_cfg.get("accepted_answer_min_score", min_answer)
+    questions, answers = {}, {}
+    for _, el in iterparse(posts_xml):
+        if el.tag != "row":
+            continue
+        a = el.attrib
+        if a.get("PostTypeId") == "1" and int(a.get("Score", 0)) >= se_cfg["min_question_score"] \
+                and se_tags(a.get("Tags", "")) & tags and not se_tags(a.get("Tags", "")) & excluded:
+            questions[a["Id"]] = {"id": int(a["Id"]), "title": a.get("Title", ""), "body": a.get("Body", ""),
+                                  "accepted": a.get("AcceptedAnswerId", ""), "date": a.get("CreationDate", ""),
+                                  "score": int(a.get("Score", 0)), "tags": a.get("Tags", "")}
+        elif a.get("PostTypeId") == "2" and int(a.get("Score", 0)) >= min(min_answer, min_accepted):
+            answers.setdefault(a.get("ParentId"), []).append(
+                {"id": a["Id"], "score": int(a.get("Score", 0)), "body": a.get("Body", ""),
+                 "date": a.get("CreationDate", "")})
+        el.clear()
+    threads = []
+    for qid, q in questions.items():
+        found = [x for x in answers.get(qid, [])
+                 if x["score"] >= min_answer or (x["id"] == q["accepted"] and x["score"] >= min_accepted)]
+        found = sorted(found, key=lambda x: (x["id"] != q["accepted"], -x["score"], int(x["id"])))
+        if found:
+            threads.append({**q, "answers": found[: se_cfg["max_answers"]]})
+    return sorted(threads, key=lambda q: q["id"])
+
+
+def download_stackexchange_source(row: dict[str, str], raw_dir: Path, downloader: "Downloader",
+                                  recorder: "Recorder", cfg: dict[str, Any], budget: list[int | None]) -> tuple[int, int]:
+    """Arşivi indirir, Posts.xml'den başlıkları seçer ve her birini doküman olarak kaydeder. Döner: (ok, failed)."""
+    import py7zr
+    url, se_cfg = row["url_or_title"], cfg["stackexchange"]
+    dest = raw_dir / row["source_name"]
+    archive, marker = dest / safe_name(url, ".7z"), dest / SE_MARKER
+    dest.mkdir(parents=True, exist_ok=True)
+    if not archive.exists():
+        verdict = downloader.robots_verdict(url)
+        if verdict != "allowed":
+            recorder.log("", url, "", error=verdict)
+            return 0, 1
+        try:
+            response = downloader.get(url)
+        except (requests.RequestException, RetryableError) as exc:
+            recorder.log("", url, "", error=f"{type(exc).__name__}: {exc}")
+            return 0, 1
+        if response.status_code != 200:
+            recorder.log("", url, response.status_code, error=f"HTTP {response.status_code}")
+            return 0, 1
+        archive.write_bytes(response.content)
+    with tempfile.TemporaryDirectory() as tmp:
+        with py7zr.SevenZipFile(archive) as z:
+            z.extract(path=tmp, targets=["Posts.xml"])
+        threads = select_se_threads(Path(tmp) / "Posts.xml", se_cfg)
+    if marker.exists():
+        saved = json.loads(marker.read_text(encoding="utf-8"))
+        if saved["settings"] != se_cfg:
+            # Seçim kayıtlı ayarlarla yapıldı; config değiştiyse eski seçimle sessizce devam etmek yanlış olur.
+            raise SystemExit(f"{row['source_name']}: config.stackexchange ayarları {marker} içindeki ayarlardan "
+                             "farklı. Yeni seçim için threads/ klasörünü, işaret dosyasını ve bu kaynağın "
+                             "registry satırlarını kaldırıp yeniden çalıştırın.")
+        chosen = set(saved["question_ids"])
+        threads = [t for t in threads if t["id"] in chosen]
+    else:
+        marker.write_text(json.dumps({"archive": url, "sha256": sha256_file(archive), "settings": se_cfg,
+                                      "question_ids": [t["id"] for t in threads]}, ensure_ascii=False, indent=1),
+                          encoding="utf-8")
+    ok, relicensed = 0, 0
+    for thread in threads:
+        path = dest / "threads" / f"{thread['id']}.json"
+        if recorder.has(path):
+            relicensed += recorder.set_license(path, se_license(thread))
+            continue
+        if budget[0] is not None and budget[0] <= 0:
+            break
+        path.parent.mkdir(parents=True, exist_ok=True)
+        question_url = f"{se_cfg['site_url'].rstrip('/')}/questions/{thread['id']}"
+        path.write_text(json.dumps({**thread, "url": question_url}, ensure_ascii=False, indent=1),
+                        encoding="utf-8", newline="\n")
+        document_id = recorder.add({**row, "publication_year": thread["date"][:4]}, "stackexchange", question_url,
+                                   path, license_name=se_license(thread))
+        recorder.log(document_id, question_url, "local", path)
+        ok += 1
+        if budget[0] is not None:
+            budget[0] -= 1
+    if relicensed:
+        recorder.save()  # kayıtlı başlıkların lisansı gönderi tarihine göre düzeltildi
+    return ok, 0
 
 
 def main() -> None:
@@ -395,9 +539,15 @@ def main() -> None:
                 break  # --limit doldu: depoyu boşuna klonlama
             git_ok, git_failed = download_git_source(
                 url, [r for r in rows if r["type"] == "git" and r["url_or_title"] == url],
-                raw_dir, seed, recorder, budget)
+                raw_dir, seed, recorder, budget,
+                exclude=[pattern for pattern, _ in cfg.get("code_exclude", {}).get(source_name, [])])
             ok, failed = ok + git_ok, failed + git_failed
             logger.info("git | %s | %d dosya kaydedildi%s", url, git_ok, " | HATA" if git_failed else "")
+        for row in [r for r in rows if r["type"] == "stackexchange"]:
+            se_ok, se_failed = download_stackexchange_source(row, raw_dir, downloader, recorder, cfg, budget)
+            ok, failed = ok + se_ok, failed + se_failed
+            logger.info("stackexchange | %s | %d başlık kaydedildi%s", row["url_or_title"], se_ok,
+                        " | HATA" if se_failed else "")
 
     if not recorder.renumber():
         logger.info("Numaralar yeniden verilmedi: sonraki fazlar mevcut document_id'leri kullanıyor")

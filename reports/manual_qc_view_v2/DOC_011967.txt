@@ -1,0 +1,31 @@
+document_id: DOC_011967
+title: Why Prefer Two Stacks to an Array for Undo/Redo?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/148576
+language: en
+document_type: soru_cevap
+publication_year: 2022
+subtopic: yigin_ve_kuyruk
+split: train
+char_count: 1554
+token_count: 331
+
+===== BAŞ (ilk 1500 karakter) =====
+Why Prefer Two Stacks to an Array for Undo/Redo?
+
+It seems to be a popular opinion that "the right way" to implement undo/redo is "using a stack." (particularly in the context of an algorithms and data structures interview.)
+
+Here's a GeeksForGeeks article as one reference on this view.
+
+A common variation on this problem is "suppose we want to be able to do many undo or redo operations in a row." (I would argue this feature could be implied in the original question, but it seems that is not the popular view.)
+
+I asked a group about how to solve this and the overwhelming answer from those with a traditional CS background was "use two stacks."
+
+My question here is: Is there any benefit two using two stacks over using an array with a pointer?
+
+It seems to me two stacks is isomorphic to an array with two pointers, but we really only need one pointer so that would be a more efficient approach.
+
+Answer:
+A stack can be, and usually is, implemented using an array and a top-of-stack pointer. It isn't an alternative to an array, but just another (more abstract) way of talking about the array and the specific access pattern needed for this task.
+
+The reason for using two stacks is probably that the undo and redo information for the same change may have different sizes. The most memory-efficient approach is to store only the one that you need, and store it directly on the stack (in the array) rather than allocating a heap object for each change. That means you may end up pushing more or

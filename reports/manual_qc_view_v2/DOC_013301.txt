@@ -1,0 +1,67 @@
+document_id: DOC_013301
+title: test_stack_students.cpp
+source_name: thealgorithms_cpp
+url: https://github.com/TheAlgorithms/C-Plus-Plus/blob/b58abebbdbbdcd632280bd56fca862b0721a0788/data_structures/test_stack_students.cpp
+language: code
+document_type: kod
+publication_year: 
+subtopic: yigin_ve_kuyruk
+split: train
+char_count: 1369
+token_count: 341
+
+===== BAŞ (ilk 1500 karakter) =====
+/*
+ * This program reads a data file consisting of students' GPAs
+ * followed by their names. The program then prints the highest
+ * GPA and the names of the students with the highest GPA.
+ * It uses stack to store the names of the students
+ * Run:
+ *     make all
+ *     ./main student.txt
+ ************************************************************
+ * */
+#include <cassert>
+#include <cmath>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <string>
+
+#include "./stack.hpp"
+
+int main(int argc, char* argv[]) {
+    double GPA = NAN;
+    double highestGPA = NAN;
+    std::string name;
+
+    assert(argc == 2);
+    std::ifstream infile;
+    stack<std::string> stk;
+
+    infile.open(argv[1]);
+    std::cout << std::fixed << std::showpoint;
+    std::cout << std::setprecision(2);
+    infile >> GPA >> name;
+    highestGPA = GPA;
+
+    while (infile) {
+        if (GPA > highestGPA) {
+            stk.clear();
+            stk.push(name);
+            highestGPA = GPA;
+        } else if (GPA == highestGPA) {
+            stk.push(name);
+        }
+        infile >> GPA >> name;
+    }
+    std::cout << "Highest GPA: " << highestGPA << std::endl;
+    std::cout << "Students the highest GPA are: " << std::endl;
+    while (!stk.isEmptyStack()) {
+        std::cout << stk.top() << std::endl;
+        stk.pop();
+    }
+    std::cout << std::endl;
+    return 0;
+}
+

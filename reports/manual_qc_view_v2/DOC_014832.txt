@@ -1,0 +1,30 @@
+document_id: DOC_014832
+title: Data Structures/Asymptotic Notation
+source_name: wikibooks_en
+url: https://en.wikibooks.org/wiki/Data_Structures%2FAsymptotic_Notation
+language: en
+document_type: ders_kitabi
+publication_year: 2025
+subtopic: karmasiklik_analizi
+split: validation
+char_count: 10066
+token_count: 2685
+
+===== BAŞ (ilk 1500 karakter) =====
+Asymptotic Notation
+Introduction
+There is no single data structure that offers optimal performance in every case. In order to choose the best structure for a particular task, we need to be able to judge how long a particular solution will take to run. Or, more accurately, you need to be able to judge how long two solutions will take to run, and choose the better of the two. We don't need to know how many minutes and seconds they will take, but we do need some way to compare algorithms against one another.
+Asymptotic complexity is a way of expressing the main component of the cost of an algorithm, using idealized (not comparable) units of computational work. Consider, for example, the algorithm for sorting a deck of cards, which proceeds by repeatedly searching through the deck for the lowest card. The asymptotic complexity of this algorithm is the square of the number of cards in the deck. This quadratic behavior is the main term in the complexity formula, it says, e.g., if you double the size of the deck, then the work is roughly quadrupled.
+The exact formula for the cost is more complex, and it contains more details than we need to understand the essential complexity of the algorithm. With our deck of cards, in the worst case, the deck would start out reverse-sorted, so our scans would have to go all the way to the end. The first scan would involve scanning $52$ cards, the next would take $51$, etc. So the cost formula is $52+51+⋯+2$. Generally, letting $N$ be the number of
+
+===== ORTA (5033. karakterden 700 karakter) =====
+an take a few shortcuts. For example, we can remove all constants from the runtime; eventually, at some value of $n$, they become irrelevant. This makes $f(n)=2n$. Also, for convenience of comparison, we remove constant multipliers; in this case, the $2$. This makes $f(n)=n$. It could also be said that $f(n)$ runs in $O(n)$ time; that lets us put a tighter (closer) upper bound onto the estimate.
+Practical Examples
+$O(n)$: printing a list of $n$ items to the screen, looking at each item once.
+$O(\log _2n)$: taking a list of $n$ items, cutting it in half repeatedly until there's only one item left.
+$O(n^2)$: taking a list of $n$ items, and comparing every item to every other item.
+Big-Omega No
+
+===== SON (son 500 karakter) =====
+me for find-min-plus-max? There are two for loops, that each iterate $n$ times, so the running time is clearly $O(2n)$. Because $2$ is a constant, we throw it away and write the running time as $O(n)$. Why can you do this? If you recall the definition of Big-O notation, the function whose bound you're testing can be multiplied by some constant. If $f(x)=2x$, we can see that if $g(x)=x$, then the Big-O condition holds. Thus $O(2n)=O(n)$. This rule is general for the various asymptotic notations.
+

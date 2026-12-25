@@ -1,0 +1,29 @@
+document_id: DOC_005548
+title: Where I can find example how prove red black tree?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/72560
+language: en
+document_type: soru_cevap
+publication_year: 2017
+subtopic: agaclar
+split: validation
+char_count: 729
+token_count: 158
+
+===== BAŞ (ilk 1500 karakter) =====
+Where I can find example how prove red black tree?
+
+I need prove that any red-black tree with at least two elements obtained through the insertion algorithm has at least one red node.
+For this, I need use Induction.
+
+I don't understand how apply induction. (((
+
+Answer:
+Here is the obvious thing to try:
+
+- Prove that if you apply the insertion algorithm twice on an empty tree, then the resulting red-black tree has a red node (this also follows from the invariants of red-black trees).
+
+- Prove that if a red-black tree has a red node and you insert an element using the insertion algorithm, then the result red-black tree has a red node.
+
+I don't know if this scheme works, but it's the most immediate way to apply induction.
+

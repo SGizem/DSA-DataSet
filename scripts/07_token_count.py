@@ -45,7 +45,8 @@ def count_tokens(tokenizer, text: str) -> int:
 
 def update_jsonl(path, counts: dict[str, int]) -> int:
     """JSONL kayıtlarının token_count alanını günceller (alan sırası ve diğer alanlar aynen kalır). Atomik."""
-    lines = path.read_text(encoding="utf-8").splitlines()
+    # splitlines() metin içindeki U+2028/U+0085 gibi karakterlerde de böler; JSONL yalnızca "\n" ile ayrılır.
+    lines = [line for line in path.read_text(encoding="utf-8").split("\n") if line]
     updated = 0
     out = []
     for line in lines:
@@ -71,7 +72,9 @@ def main() -> None:
     final_dir = resolve_path(cfg, "final_dir")
     texts = {}
     for split in SPLITS:
-        for line in (final_dir / f"{split}.jsonl").read_text(encoding="utf-8").splitlines():
+        for line in (final_dir / f"{split}.jsonl").read_text(encoding="utf-8").split("\n"):
+            if not line:
+                continue
             record = json.loads(line)
             texts[record["document_id"]] = record["text"]
     pending = registry.index[registry["status"] == "final"].tolist()

@@ -1,0 +1,49 @@
+document_id: DOC_009282
+title: Removing recursion from a function with multiple params
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/117170
+language: en
+document_type: soru_cevap
+publication_year: 2019
+subtopic: ozyineleme_ve_dp
+split: train
+char_count: 1497
+token_count: 447
+
+===== BAŞ (ilk 1500 karakter) =====
+Removing recursion from a function with multiple params
+
+I am given the following function as a brain teaser:
+
+def t(x, y, z):
+    if x <= z:
+        return y
+    else:
+        return t(t(x  - 1 , y  , z ) , t(y  - 1 , z  , x ) , t (z  - 1 , x  , y ))
+
+the task is to remove the recursion in the else-branch. the only allowed expressions are of type arithmetic (+,-,*,/,%), logical (&&,||,!),
+relational (<,<=,==,>=,>,!=) and if-else.
+
+My first approach was to order the input in lexicographical order and trying to deduce a relationship which seemed to look like like this initially:
+
+else:
+    if y > x
+        return x
+    else:
+        return z
+
+but that does not work, a counterexample is t(20, 7, 18)=8. So the underlying relationship seems to be a bit more complex. I have also tried to formally infer the solution by differentiating the cases for the '>'-relation between the variables but I did not get far with that either.
+
+Answer:
+Here is an equivalent way to calculate $t(x,y,z)$.
+
+We distinguish between three cases:
+
+- $x \leq z$: the answer is $y$.
+
+- $x = z + 1$: the answer is $z$ if $y \leq x$, and $x$ otherwise.
+
+- $x-z \geq 2$: the answer is $z$ (if $x-z$ is odd) or $\min(y+1,z)$ (if $x-z$ is even) if $y \leq x+1$, and $x$ (if $y-x$ is even) or $z+1$ (if $y-x$ is odd) otherwise.
+
+You should be able to prove this characterization by induction. The second case is identical to the third case, except that the condition $y \leq x$ is replaced by the condition $y \leq x+1$.
+

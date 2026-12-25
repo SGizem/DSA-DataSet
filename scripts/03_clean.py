@@ -2,7 +2,7 @@
 
 Çalıştırma (proje kökünden): python -m scripts.03_clean [--config ...] [--limit N] [--redo]
 
-- Kurallar ve gerekçeleri scripts/utils/text_utils.py içinde (RULES); kod dokümanlarına yalnızca R2.
+- Kurallar ve gerekçeleri scripts/utils/text_utils.py içinde (RULES); kod dokümanlarına yalnızca R2, R10 ve R11.
 - reports/cleaning_report.csv: doküman başına kural kural silinen karakter.
 - reports/cleaning_rules.md: kural, ne yapar, neden, etkilenen doküman, silinen karakter (rapor CSV'sinden).
 - reports/cleaning_examples/: seed'li 20 doküman için <id>_before.txt ve <id>_after.txt.
@@ -61,7 +61,7 @@ def write_rules_report(report: pd.DataFrame, registry: pd.DataFrame, cfg: dict[s
     current = report[report["document_id"].isin(registry.loc[registry["status"] == "cleaned", "document_id"])]
     lines = ["# Temizleme kuralları", "",
              "`scripts/03_clean.py` tarafından üretilir; elle düzenlemeyin. Kuralların kodu ve gerekçesi:",
-             "`scripts/utils/text_utils.py`. Kod dokümanlarına yalnızca R2 uygulanır.", "",
+             "`scripts/utils/text_utils.py`. Kod dokümanlarına yalnızca R2, R10 ve R11 uygulanır.", "",
              f"Temizlenen doküman: {len(current)}. Toplam karakter: {tr_number(current['chars_before'].sum())} -> "
              f"{tr_number(current['chars_after'].sum())}.",
              "", "| Kural | Ne yapar | Neden | Etkilenen doküman | Silinen karakter |", "| --- | --- | --- | --- | --- |"]
@@ -149,7 +149,9 @@ def main() -> None:
 
     save_registry(registry, cfg)
     report_df = pd.DataFrame.from_dict(report, orient="index").rename_axis("document_id").reset_index()
-    if len(report_df):
+    # Bu çalıştırmada temizlenen doküman yoksa raporlar yeniden yazılmaz: rapor yalnızca "cleaned" durumundaki
+    # dokümanlardan üretiliyor; sonraki fazlara geçmiş bir corpus'ta boş rapor ve boş örnek klasörü çıkardı.
+    if len(report_df) and ok:
         report_df = report_df.sort_values("document_id")[REPORT_COLUMNS]
         _atomic_write_csv(report_df, report_path)
         report_df["rules_changed"] = report_df["rules_changed"].fillna("").astype(str)

@@ -1,0 +1,23 @@
+document_id: DOC_009639
+title: Solving a modified Travelling Salesman Problem(TSP)
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/121337
+language: en
+document_type: soru_cevap
+publication_year: 2020
+subtopic: graflar
+split: train
+char_count: 1605
+token_count: 362
+
+===== BAŞ (ilk 1500 karakter) =====
+Solving a modified Travelling Salesman Problem(TSP)
+
+I am trying to solve a modified version of the TSP. In my version, multiple visits to a city are allowed, as long as the path is the shortest, and also, only subset of the cities are compulsory to visit, as in, you can go through other cities to visit all the subset cities if path is shorter, but if not, the other cities can be ignored. For simplicity, starting city is fixed. Also, all cities are not connected to others directly. I know approx. solutions for the traditional TSP, but, I have trouble solving this one. A naive approach can be to find all possible combinations of the subset cities and check which has the shortest total path length, but that solution will have a n^2 complexity for trying each combination, plus the complexity for finding shortest path for each two cities. So, what should I use to solve this problem?
+
+Answer:
+As mentioned in the comments, you can compute APSP (All-Pairs Shortest Paths) at first and build the matrix $$D:=\left(d_{ij}\right)_{i,j\in[n]}$$, where $d_{ij}$ is the length of a shortest path from the vertex $i$ to the vertex $j$. By solving the usual travelling sales man on the graph $G'$ where $D$ is the adjacency matrix, you get a solution for your version of the problem. Try to see why this works as an exercise.
+
+Your case is actually mentioned in the Wikipedia page under metrics.
+
+Note that $D$ defines a metric and metric TSP admits a polynomial time 1.5-approximation. The same Wikip

@@ -1,0 +1,33 @@
+document_id: DOC_014807
+title: Königsberg'in Yedi Köprüsü
+source_name: vikipedi_tr_ek
+url: https://tr.wikipedia.org/wiki/Königsberg'in_Yedi_Köprüsü
+language: tr
+document_type: ansiklopedi
+publication_year: 2026
+subtopic: graflar
+split: train
+char_count: 6362
+token_count: 2157
+
+===== BAŞ (ilk 1500 karakter) =====
+Königsberg'in yedi köprüsü; graf teorisinin temelini oluşturan ve XVIII. yüzyılda Königsberg köprülerinden ilhamlanılarak ortaya atılan ünlü bir matematik problemidir.
+Problemin kökeni
+Königsberg kentinde Eski Pregel ve Yeni Pregel nehirleri birleşerek Pregel (Pregolya) nehrini oluşturmaktadır. Bu nehirler, şehri dört bölüme ayırmaktadır ve nehir üzerinde bu bölgeleri birleştiren yedi köprü bulunmaktadır. Merak edilen ise şudur: Bütün köprülerden bir ve yalnız bir defa geçmek koşulu ile bir yürüyüş yapılabilir mi?
+Bu soru, 1736'da İsviçreli matematikçi Leonhard Euler tarafından cevaplandırılmıştır.
+Euler'in çözümü
+Aşağıdaki şekilde kara parçaları harflerle, köprüler ise sayılarla işaretlenmiştir. Önce çözümü biraz daha kolaylaştırmak ve şekli gereksiz bileşenlerden arındırmak amacıyla kara parçalarının noktalar, köprülerin ise bu noktaları birleştiren çizgiler olarak gösterildiği ikinci bir şekil yani graf (çizge) çizilir. Graflar graf elemanı, noktalar düğüm, düğüme bağlı olan elemanların sayısı ise düğüm derecesi olarak adlandırılmak üzere soru, grafın herhangi bir düğümünden başlayarak yedi elemanının her birini bir ve yalnız bir kere kullanarak dolaşma problemine dönüşmüş olur.
+1736'da Euler'in incelemeleri böyle bir gezintinin mümkün olmadığını kanıtlamış ve bu tür dolaşmayı mümkün kılacak grafların şu özelliklere sahip olmaları gerektiğini göstermiştir: Birleşik bir grafın bütün elemanlarını bir ve yalnız bir defa kullanarak dolaşmak için o grafın tek dereceli düğümleri
+
+===== ORTA (3181. karakterden 700 karakter) =====
+ sekizinci köprüyü nereye inşa etmelidir?
+Mavi Prens'in sekizinci köprüyü inşa etmesi Kırmızı Prens'i çok kızdırır. Handa tamamlayabileceği bir yürüyüşü olanaklı ve Mavi Prens'in yürüyüşünü imkânsız hale getirecek dokuzuncu köprüyü inşa etmek ister. Kırmızı Prens dokuzuncu köprüyü nereye inşa etmelidir?
+Piskopos ise bu köprü kurma yarışını endişeyle izlemektedir. Bu durum hem şehrin görüntüsünü bozmaktadır hem de han da sonlanan yürüyüşler sarhoşluğu artırmaktadır. Tüm gezintilerin başladığı yerde bitmesi için onuncu bir köprü yaptırmalıdır. Onuncu köprü nereye inşa edilmelidir?
+Çözüm
+Öncelikle şekil düğümleri renkli (han → turuncu, kilise → beyaz) olan bir grafa indirgenir.
+İlk soruda amaç 
+
+===== SON (son 500 karakter) =====
+ yılında tekrar inşa edildi. Sadece geri kalan ikisi Euler zamanından bu yana ayakta kalmayı başardı. Sonuç olarak günümüz modern Königsberg'inde beş köprü bulunmakta.
+Graf teorisine göre günümüzde ikinci dereceden üç düğüm ve üçüncü dereceden iki düğüm olacak şekilde konumlanmış olan Königsberg'in köprülerinde her köprüden bir ve yalnız bir kez geçmek koşulu ile bir yürüyüş yapmak mümkündür. Fakat bu yürüş bir adada başlayıp diğer bir adada biteceğinden dolayı bir Euler Turu oluşturmamaktadır.
+

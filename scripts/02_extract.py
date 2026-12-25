@@ -36,7 +36,7 @@ from scripts.utils.registry import (_atomic_write_csv, drop_exclusions, load_reg
 REPORT_COLUMNS = ["document_id", "engine", "pages", "chars", "seconds", "status", "reason"]
 TITLE_MAX_CHARS = 120
 # Sekme başlığını sayfa adından ayıran ekler: "Quicksort - Wikipedia", "Algoritma - Vikipedi".
-TITLE_SITE_SEPARATORS = (" - ", " – ", " | ")
+TITLE_SITE_SEPARATORS = (" - ", " – ", " — ", " | ")
 # Satır numaralı sözde kod içeren resim açıklaması: "1 function f(x) 2 set ..." (en az iki satır).
 NUMBERED_CODE = re.compile(r"1 \S.*\s2 \S")
 # Asal işaretleri üst simge olarak dizilir ama üs değildir: x′ olduğu gibi kalır.
@@ -170,19 +170,78 @@ def wiki_math_tex(element: Any) -> str:
     return " ".join(tex.split())
 
 
+# MathML -> TeX: görünmez işaretler (fonksiyon uygulaması, görünmez çarpma/ayraç) metne girmez.
+MATHML_INVISIBLE = {"\u2061", "\u2062", "\u2063", "\u2064"}
+# Çok harfli <mi> içindeki standart fonksiyon adları TeX komutu olur ("log" -> "\log "): "nlogn" yerine "n\log n".
+TEX_FUNCTIONS = {"log", "ln", "lg", "exp", "max", "min", "sup", "inf", "lim", "sin", "cos", "tan", "gcd", "deg",
+                 "det", "arg", "mod", "Pr"}
+
+
+def mathml_to_tex(node: Any) -> str:
+    r"""MathML ağacını TeX gösterimine çevirir: kesir \frac{a}{b}, üs a^{b}, indis a_{b}, kök \sqrt{x}.
+
+    Yeni MediaWiki sürümü formülü yalnızca MathML olarak veriyor (TeX kaynağı ve alttext yok); vizedeki maddelerle
+    aynı gösterim ($...$) çıksın diye yapı korunarak çevrilir.
+    """
+    if isinstance(node, str):
+        return "" if node in MATHML_INVISIBLE else node
+    name = node.name
+    kids = [k for k in node.children if not (isinstance(k, str) and not k.strip())]
+    parts = [mathml_to_tex(k) for k in kids]
+    grp = lambda s: s if len(s) == 1 else "{" + s + "}"  # noqa: E731
+    if name in ("mi", "mn", "mo", "mtext", "ms"):
+        text = "".join(ch for ch in node.get_text() if ch not in MATHML_INVISIBLE).strip()
+        if name in ("mi", "mo") and text in TEX_FUNCTIONS:
+            return f"\\{text} "
+        return f" {text} " if name in ("mi", "mo") and len(text) > 1 and text.isalpha() else text
+    if name == "mspace":
+        return " "
+    if name == "mfrac" and len(parts) == 2:
+        return f"\\frac{{{parts[0]}}}{{{parts[1]}}}"
+    if name == "msqrt":
+        return f"\\sqrt{{{''.join(parts)}}}"
+    if name == "mroot" and len(parts) == 2:
+        return f"\\sqrt[{parts[1]}]{{{parts[0]}}}"
+    if name == "msup" and len(parts) == 2:
+        return f"{parts[0]}^{grp(parts[1])}"
+    if name == "msub" and len(parts) == 2:
+        return f"{parts[0]}_{grp(parts[1])}"
+    if name in ("msubsup", "munderover") and len(parts) == 3:
+        return f"{parts[0]}_{grp(parts[1])}^{grp(parts[2])}"
+    if name == "munder" and len(parts) == 2:
+        return f"{parts[0]}_{grp(parts[1])}"
+    if name == "mover" and len(parts) == 2:
+        return f"{parts[0]}^{grp(parts[1])}"
+    if name == "mtable":
+        return " \\\\ ".join(p for p in parts if p)
+    if name == "mtr":
+        return " & ".join(p for p in parts if p)
+    if name == "annotation":
+        return ""
+    return "".join(parts)
+
+
 def replace_wiki_math(soup: BeautifulSoup) -> int:
     """Vikipedi matematik öğelerini TeX kaynaklarıyla değiştirir. Döner: değiştirilen öğe sayısı.
 
     Neden: Vikipedi formülleri MathML + resim olarak verir; trafilatura ikisini de atar ve
     "takes O(n log n) comparisons" cümlesi sessizce "takes comparisons" olur. Satır içi formül
     $...$, ayrı satırdaki formül $$...$$ olarak yazılır (LaTeX'in yaygın gösterimi).
+    Yeni MediaWiki biçiminde (Aralık 2026: yalnızca <math class="mwe-math-element">, TeX kaynağı yok) MathML
+    mathml_to_tex ile çevrilir; girintili tek başına formül (<dd>) ayrı satır sayılır.
     """
     elements = soup.select("span.mwe-math-element")
     for element in elements:
         tex = wiki_math_tex(element)
         block = "mwe-math-element-block" in (element.get("class") or [])
         element.replace_with(f"\n$${tex}$$\n" if block else f"${tex}$")
-    return len(elements)
+    native = soup.select("math.mwe-math-element")
+    for element in native:
+        tex = " ".join(mathml_to_tex(element).split())
+        block = element.parent is not None and element.parent.name == "dd" and \
+            not element.parent.get_text().replace(element.get_text(), "").strip()
+        element.replace_with(f"\n$${tex}$$\n" if block else f"${tex}$")
+    return len(elements) + len(native)
 
 
 def mark_html_scripts(soup: BeautifulSoup) -> int:
@@ -357,6 +416,49 @@ def pseudocode_images_to_text(soup: BeautifulSoup) -> int:
     return count
 
 
+def unwrap_display_math(soup: BeautifulSoup) -> int:
+    """Blok formülleri kutusundan paragrafa taşır: MkDocs (arithmatex) <div class="arithmatex">$$...$$</div> ve
+    Sphinx/MathJax <div class="math">\\[...\\]</div>. Formül metni olduğu gibi kalır.
+
+    Neden: trafilatura bu kutuları süs öğesi sayıp atıyor; cp-algorithms sayfalarında formülün kendisi ve tek satırlık
+    kod ("the code for relaxation is: $$d[to] = min(...)$$"), OpenDSA'da "A useful identity to know is:" cümlesinin
+    ardındaki formül kayboluyordu. Satır içi formüller (<span>) zaten kalıyor.
+    """
+    boxes = soup.select("div.arithmatex, div.math")
+    for box in boxes:
+        p = soup.new_tag("p")
+        p.string = box.get_text().strip()
+        box.replace_with(p)
+    return len(boxes)
+
+
+def remove_headerlinks(soup: BeautifulSoup) -> int:
+    """Başlıklardaki kalıcı bağlantı işaretini (<a class="headerlink">¶</a>) siler.
+
+    Neden: işaret başlık metnine yapışıyor ("Fenwick Tree¶") ve kaynakça başlığı ("References¶") tanınmıyordu.
+    """
+    links = soup.select("a.headerlink")
+    for a in links:
+        a.decompose()
+    return len(links)
+
+
+WIKIBOOK_NAV = re.compile(r"^Top\s*,\s*Chapters:")
+
+
+def remove_wikibook_navigation(soup: BeautifulSoup) -> int:
+    """Wikibooks kitap sayfalarının başındaki ve sonundaki bölüm gezinme paragrafını siler
+    ("Top, Chapters: 1, 2, ..., 9, A"; aynı paragraftaki düzenleme notu da gider).
+
+    Neden: paragraf sınıfsız bir <p> olduğu için trafilatura içerik sanıyor; Algorithms kitabının 9 sayfasında
+    metnin ilk satırı bu gezinme listesiydi (corpus v2.0 manuel kontrolü).
+    """
+    navs = [p for p in soup.select("div.mw-parser-output > p") if WIKIBOOK_NAV.match(p.get_text(" ", strip=True))]
+    for p in navs:
+        p.decompose()
+    return len(navs)
+
+
 def html_title(soup: BeautifulSoup, title: str) -> str:
     """Sekme başlığındaki site adı ekini atar ("Quicksort - Wikipedia" -> "Quicksort").
 
@@ -367,6 +469,12 @@ def html_title(soup: BeautifulSoup, title: str) -> str:
         heading = " ".join(h1.get_text().split())  # ayırıcısız: "<i>d</i>-ary heap" -> "d-ary heap"
         if heading and any(title.startswith(heading + sep) for sep in TITLE_SITE_SEPARATORS):
             return heading
+    # trafilatura bazı sitelerde sayfa yerine site/kitap adını veriyor (OpenDSA: "CS3 Data Structures &
+    # Algorithms"); sekme başlığı "<sayfa> — <bu ad>" biçimindeyse sayfa kısmı alınır.
+    tab = " ".join(soup.title.get_text().split()) if soup.title else ""
+    for sep in TITLE_SITE_SEPARATORS:
+        if title and tab.endswith(sep + title) and len(tab) > len(sep + title):
+            return tab[: -len(sep + title)].strip()
     return title
 
 
@@ -393,6 +501,32 @@ def last_edit_year(soup: BeautifulSoup) -> str:
     return match.group(0) if match else ""
 
 
+def se_html_to_text(body: str) -> str:
+    """Stack Exchange gönderisinin HTML gövdesini düz metne çevirir. Kod blokları satır yapısıyla korunur,
+    liste öğeleri "- " ile başlar, görseller atılır (metni yok), bağlantıların yalnızca yazısı kalır."""
+    soup = BeautifulSoup(body or "", "html.parser")
+    for img in soup.find_all("img"):
+        img.decompose()
+    for pre in soup.find_all("pre"):
+        pre.replace_with("\n" + pre.get_text().strip("\n") + "\n")
+    for li in soup.find_all("li"):
+        li.insert(0, "- ")
+    for tag in soup.find_all(["p", "li", "h1", "h2", "h3", "h4", "blockquote", "ul", "ol", "hr"]):
+        tag.insert_after("\n")
+    for br in soup.find_all("br"):
+        br.replace_with("\n")
+    text = soup.get_text()
+    lines = [line.rstrip() for line in text.split("\n")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def se_thread_text(thread: dict[str, Any]) -> str:
+    """Başlık, soru ve cevaplar; her cevap \"Answer:\" satırıyla başlar."""
+    parts = [thread["title"].strip(), se_html_to_text(thread["body"])]
+    parts += [f"Answer:\n{se_html_to_text(a['body'])}" for a in thread["answers"]]
+    return "\n\n".join(p for p in parts if p) + "\n"
+
+
 def extract_document(path: Path, source_type: str, pages: str, engine: str) -> dict[str, Any]:
     """Tek dosyadan metin ve başlık çıkarır. Döner: text, title, pages, engine, detail, year."""
     if source_type == "pdf":
@@ -408,7 +542,9 @@ def extract_document(path: Path, source_type: str, pages: str, engine: str) -> d
                    "code_tables": unwrap_code_tables(soup),
                    "scripts": mark_html_scripts(soup),
                    "anchors": remove_empty_anchors(soup), "list_links": unwrap_list_links(soup),
-                   "headings": unwrap_wiki_headings(soup), "code_images": pseudocode_images_to_text(soup)}
+                   "headings": unwrap_wiki_headings(soup), "code_images": pseudocode_images_to_text(soup),
+                   "display_math": unwrap_display_math(soup), "headerlinks": remove_headerlinks(soup),
+                   "book_nav": remove_wikibook_navigation(soup)}
         # Değişiklik yoksa orijinal bayt verilir: çıktı, sayfanın yeniden yazılmasından hiç etkilenmez.
         doc = trafilatura.bare_extraction(str(soup) if any(changes.values()) else html, include_tables=False,
                                           include_comments=False, favor_precision=True, with_metadata=True)
@@ -417,6 +553,11 @@ def extract_document(path: Path, source_type: str, pages: str, engine: str) -> d
         return {"text": text, "title": html_title(soup, doc.title or "") if doc else "",
                 "pages": "", "engine": "trafilatura",
                 "detail": ";".join(f"{k}={v}" for k, v in changes.items() if v), "year": last_edit_year(soup)}
+    if source_type == "stackexchange":
+        # FAZ 1'in ayırdığı başlık: arşivdeki gönderilerin HTML gövdeleri; burada metne çevrilir.
+        thread = json.loads(path.read_text(encoding="utf-8"))
+        return {"text": se_thread_text(thread), "title": thread["title"].strip(), "pages": "", "engine": "stackexchange",
+                "detail": f"answers={len(thread['answers'])}", "year": thread["date"][:4]}
     # txt ve code: çıkarım yok, dosya olduğu gibi okunur. UTF-8 olmayan baytlar � olur ve sayılır.
     text = path.read_bytes().decode("utf-8", errors="replace")
     replaced = text.count("�")

@@ -1,0 +1,25 @@
+document_id: DOC_011482
+title: Question on Erickson 'momselect' algorithm
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/142576
+language: en
+document_type: soru_cevap
+publication_year: 2021
+subtopic: siralama_ve_arama
+split: train
+char_count: 764
+token_count: 171
+
+===== BAŞ (ilk 1500 karakter) =====
+Question on Erickson 'momselect' algorithm
+
+In the Erickson Algorithms textbook ([local-path])
+it has pseudocode for 'momselect':
+
+This is probably a really basic question but I do not get how it ever gets past the red part. It recurses to eventually find the "median of medians" (mom), but once it gets below 25, it simply used brute force. How does it ever reach the "Partition" step?
+
+Answer:
+In the pseudocode "use brute force" means "compute the median of the input sequence (with any algorithm) and return it (to the caller)".
+
+Eventually all the children calls in the recursion tree starting at the red call to "MomSelect" will terminate and the control will return to the current execution of the algorithm, that will move to the next (black) instruction.
+

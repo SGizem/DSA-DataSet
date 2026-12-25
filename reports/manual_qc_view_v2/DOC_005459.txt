@@ -1,0 +1,48 @@
+document_id: DOC_005459
+title: Why does linear search have $\frac{n}{2}$ comparisons on average?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/71547
+language: en
+document_type: soru_cevap
+publication_year: 2017
+subtopic: siralama_ve_arama
+split: train
+char_count: 2835
+token_count: 741
+
+===== BAŞ (ilk 1500 karakter) =====
+Why does linear search have $\frac{n}{2}$ comparisons on average?
+
+I'm reading the Wikipedia page on Linear Search and it is mentioned that there are on average $\frac{n}{2}$ comparisons.
+
+I tried working this out on my own.
+
+First I considered the number of cases. There are $n$ cases corresponding to when the target value is the $1$st, $2$nd, ..., $n$th entry of the list. There is also the case where the entry is not in the list at all, so we have $n + 1$ cases.
+
+Next I consider the individual number of comparisons needed per case. For the cases where the target value is in the list, we need $1, 2, \dots, n$ comparisons respectively. For the case where the target value is not in the list, we need $n$ comparisons (after which the search terminates and concludes with a return value of NIL).
+
+Finally, I sum up the individual number of comparisons to get the total number of comparisons, and divide by the number of cases to get average number of comparisons. I get
+
+$$\frac{1 + 2 + \dots + n + n}{n + 1} = \frac{n^2 + 3n}{2n + 2}$$
+
+which is different from $\frac{n}{2}$.
+
+May I where is the fallacy in my reasoning? Thank you!
+
+Answer:
+It's neither ${(n^2+3n)}/{(2n+2)}$ nor $n/2$. In fact, the question itself doesn't make much sense at all. In order to be able to talk about the average running time of an algorithm, you have to fix a probability distribution for the input. As an example, it is well known that the average running time of naive quicksort is $\Theta(n \log n)$, but that
+
+===== ORTA (1417. karakterden 700 karakter) =====
+wn that the average running time of naive quicksort is $\Theta(n \log n)$, but that result is dependent on assuming that the input arrays are uniformly distributed over the elements of the symmetric group of size $n$. If we choose different distributions, the result changes reflecting our choice.
+
+Therefore, it is impossible to give a reasonable answer to your question without making assumptions of statistical nature on what queries you expect. In particular, the average number of comparisons is deeply impacted by what is the ratio of the inputs for which the search fails to find a matching element.
+
+Intuitively, if the input distribution is such that you expect to miss almost every time, yo
+
+===== SON (son 500 karakter) =====
+_i = 1$ means required element is in ith position and vice-versa. Now probability that required element is in position between $1$ and $n$ is $$ Pr[x_i = 1] = \frac{1}{n}$$ Now Expected value is given by $$\mathbb{E}(x) = 1 \times\frac{1}{n} + 2 \times \frac{1}{n} + 3 \times \frac{1}{n} +\cdots + n \times\frac{1}{n} $$ which can be written as
+$$\mathbb{E}(x) =  \frac{n(n+1)}{2n} = \frac{(n+1)}{2}$$
+which is a required answer
+
+Reference : https://www.macs.hw.ac.uk/~pjbk/pathways/cpp2/node56.html
+

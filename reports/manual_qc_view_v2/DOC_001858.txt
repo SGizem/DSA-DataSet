@@ -1,0 +1,65 @@
+document_id: DOC_001858
+title: Are algorithms (and efficiency in general) getting less important?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/15017
+language: en
+document_type: soru_cevap
+publication_year: 2013
+subtopic: karmasiklik_analizi
+split: train
+char_count: 5873
+token_count: 1253
+
+===== BAŞ (ilk 1500 karakter) =====
+Are algorithms (and efficiency in general) getting less important?
+
+Since buying computation power is much affordable than in the past, are the knowledge of algorithms and being efficient getting less important? It's clear that you would want to avoid an infinite loop, so, not everything goes. But if you have better hardware, could you have somehow worse software?
+
+Answer:
+I really like the example from Introduction to Algorithms book, which illustrates significance of algorithm efficiency:
+
+Let's compare two sorting algorithms: insertion sort and merge sort. Their complexity is $O(n^2) = c_1n^2$ and $O(n\log n) = c_2n \lg n$ respectively. Typically merge sort has a bigger constant factor, so let's assume $c_1 < c_2$.
+
+To answer your question, we evaluate execution time of a faster computer (A) running insertion sort algorithm against slower computer (B) running merge sort algorithm.
+
+We assume:
+
+- the size of input problem is 10 million numbers: $n=10^7$;
+
+- computer A executes $10^{10}$ instructions per second (~ 10GHz);
+
+- computer B executes only $10^7$ instructions per second (~ 10MHz);
+
+- the constant factors are $c_1=2$ (what is slightly overestimated) and $c_2=50$ (in reality is smaller).
+
+So with these assumptions it takes
+
+$$
+\frac{2 \cdot (10^7)^2 \text{ instructions}}
+     {10^{10} \text{ instructions}/\text{second}}
+ = 2 \cdot 10^4 \text{ seconds}
+$$
+for the computer A to sort $10^7$ numbers and
+
+$$
+\frac{50 \cdot 10^7 \lg 10^7 \text{ instructions}}
+     {10^{7} 
+
+===== ORTA (2936. karakterden 700 karakter) =====
+ver.
+
+Second, the area of machine learning is growing strong, and full of algorithms (albeit of a different kind than what you learn in your BA). The area is thriving, and every so often a truly new algorithm is invented, and improves performance significantly.
+
+Third, distributed algorithms have become more important, since we are hitting a roadblock in increasing CPU processing speed. Nowadays computing power is being increased by parallelizing, and that involves dedicated algorithms.
+
+Fourth, to counterbalance the increasing power of CPUs, modern programming paradigms employ virtual machine methods to combat security loopholes. That slows these programs down by an appreciable factor. Addi
+
+===== SON (son 500 karakter) =====
+h, and to understand the trade-offs between several different approaches in term of time complexity, space complexity, and the complexity of the codes. Knowing these trade-offs is the key to make the right decision within your resource constraints.
+
+On the importance of software efficiency, I will quote Wirth's Law:
+
+Software is getting slower more rapidly than hardware becomes faster.
+
+Larry Page recently restated that software gets twice as slow every 18 months, and thus outpaces Moore’s law.
+

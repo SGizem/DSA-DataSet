@@ -25,7 +25,7 @@ REGISTRY_COLUMNS = [
 EXCLUSION_COLUMNS = ["scope", "id", "stage", "reason", "detail", "timestamp"]
 
 DOC_REASONS = {"extraction_error", "needs_ocr", "too_short", "wrong_language",
-               "too_much_noise", "out_of_domain", "duplicate", "near_duplicate"}
+               "too_much_noise", "out_of_domain", "duplicate", "near_duplicate", "held_out_eval"}
 INSTRUCTION_REASONS = {"schema_error", "invalid_json_quiz", "too_short", "too_long",
                        "wrong_language", "too_much_noise", "duplicate_instruction", "task_mismatch",
                        "not_grounded", "judge_rejected", "manual_rejected", "generation_error"}

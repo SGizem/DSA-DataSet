@@ -1,0 +1,52 @@
+document_id: DOC_013227
+title: 5.2. A List ADT
+source_name: opendsa_cs3
+url: https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/ListADT.html
+language: en
+document_type: ders_kitabi
+publication_year: 
+subtopic: diziler_ve_listeler
+split: train
+char_count: 11455
+token_count: 2598
+
+===== BAŞ (ilk 1500 karakter) =====
+5.2. A List ADT
+5.2.1. A List ADT
+We all have an intuitive understanding of what we mean by a “list”. We want to turn this intuitive understanding into a concrete data structure with implementations for its operations. The most important concept related to lists is that of position. In other words, we perceive that there is a first element in the list, a second element, and so on. So, define a list to be a finite, ordered sequence of data items known as elements. This is close to the mathematical concept of a sequence.
+“Ordered” in this definition means that each element has a position in the list. So the term “ordered” in this context does not mean that the list elements are sorted by value. (Of course, we can always choose to sort the elements on the list if we want; it’s just that keeping the elements sorted is not an inherent property of being a list.)
+Each list element must have some data type. In the simple list implementations discussed in this chapter, all elements of the list are usually assumed to have the same data type, although there is no conceptual objection to lists whose elements have differing data types if the application requires it. The operations defined as part of the list ADT do not depend on the elemental data type. For example, the list ADT can be used for lists of integers, lists of characters, lists of payroll records, even lists of lists.
+A list is said to be empty when it contains no elements. The number of elements currently stored is called the
+
+===== ORTA (5727. karakterden 700 karakter) =====
+sAtEnd();
+  // Return the current element
+  public Object getValue();
+
+  public boolean isEmpty();
+}
+// List class ADT. Generalize the element type using Java Generics.
+public interface List<E> { // List class ADT
+  // Remove all contents from the list, so it is once again empty
+  public void clear();
+  // Insert "it" at the current location
+  // The client must ensure that the list's capacity is not exceeded
+  public boolean insert(E it);
+  // Append "it" at the end of the list
+  // The client must ensure that the list's capacity is not exceeded
+  public boolean append(E it);
+  // Remove and return the current element
+  public E remove();
+  // Set the current position to the start of the li
+
+===== SON (son 500 karakter) =====
+hen using the == operator.
+A more realistic situation is that we are searching for a record that
+contains a key field whose value matches k.
+Similar functions to find and return a composite type based
+on a key value can be created using the list implementation, but to do
+so requires some agreement between the list ADT and the find
+function on the concept of a key, and on
+how keys may be compared.
+There are two standard approaches to implementing lists, the array-based list, and the linked list.
+

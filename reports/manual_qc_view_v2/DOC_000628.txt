@@ -1,0 +1,46 @@
+document_id: DOC_000628
+title: Disjoint Set Union
+source_name: cp_algorithms
+url: https://cp-algorithms.com/data_structures/disjoint_set_union.html
+language: en
+document_type: ders_kitabi
+publication_year: 
+subtopic: agaclar
+split: train
+char_count: 27016
+token_count: 6293
+
+===== BAŞ (ilk 1500 karakter) =====
+Disjoint Set Union
+This article discusses the data structure Disjoint Set Union or DSU. Often it is also called Union Find because of its two main operations.
+This data structure provides the following capabilities. We are given several elements, each of which is a separate set. A DSU will have an operation to combine any two sets, and it will be able to tell in which set a specific element is. The classical version also introduces a third operation, it can create a set from a new element.
+Thus the basic interface of this data structure consists of only three operations:
+- make_set(v) - creates a new set consisting of the new element v
+- union_sets(a, b) - merges the two specified sets (the set in which the element a is located, and the set in which the element b is located)
+- find_set(v) - returns the representative (also called leader) of the set that contains the element v.
+This representative is an element of its corresponding set.
+It is selected in each set by the data structure itself (and can change over time, namely after union_sets calls).
+This representative can be used to check if two elements are part of the same set or not. a and b are exactly in the same set, if find_set(a) == find_set(b).
+Otherwise they are in different sets.
+As described in more detail later, the data structure allows you to do each of these operations in almost $O(1)$ time on average.
+Also in one of the subsections an alternative structure of a DSU is explained, which achieves a slower averag
+
+===== ORTA (13508. karakterden 700 karakter) =====
+i].r;
+    int c = query[i].c;
+    for (int v = find_set(l); v <= r; v = find_set(v)) {
+        answer[v] = c;
+        parent[v] = v + 1;
+    }
+}
+There is an optimization:
+We can use union by rank / size, if we store the next unpainted cell in an additional array end[].
+Then we can merge two sets into one according to their heuristics, and we obtain the solution in $O(\alpha(n))$.
+Support distances up to representative
+Sometimes in specific applications of the DSU you need to maintain the distance between a vertex and the representative of its set (i.e. the path length in the tree from the current node to the root of the tree).
+If we don't use path compression, the distance is just the number
+
+===== SON (son 500 karakter) =====
+near Set Union Algorithm"). Later in 1985 he, along with Leeuwen, published multiple complexity analyses for several different rank heuristics and ways of compressing the path (Tarjan, Leeuwen "Worst-case Analysis of Set Union Algorithms").
+Finally in 1989 Fredman and Sachs proved that in the adopted model of computation any algorithm for the disjoint set union problem has to work in at least $O(\alpha(n))$ time on average (Fredman, Saks, "The cell probe complexity of dynamic data structures").
+

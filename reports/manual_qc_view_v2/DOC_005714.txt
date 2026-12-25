@@ -1,0 +1,43 @@
+document_id: DOC_005714
+title: Show $f(n)\log f(n)^c=O(g(n)\log g(n))$
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/75809
+language: en
+document_type: soru_cevap
+publication_year: 2017
+subtopic: karmasiklik_analizi
+split: validation
+char_count: 1977
+token_count: 808
+
+===== BAŞ (ilk 1500 karakter) =====
+Show $f(n)\log f(n)^c=O(g(n)\log g(n))$
+
+You are given functions $f$ and $g$ such that $f(n)=O(g(n))$. Show that $f(n)\log_2(f(n)^c)=O(g(n)\log_2(g(n)))$. (Here $c$ is some positive constant.) You should assume that $f$ and $g$ are nondecreasing and always bigger than 1.
+
+My solution: There exists $c_1$ such that $f \leq c_1 g$. Note that all $\log$ functions are base 2 throughout.
+
+We have that $f \log(f^c) \le c_1 c g \log(c_1g) = c_1 c g \log(c_1) + c_1 c g \log(g)$.
+
+Let expression $(*)$ be as follows:
+
+$(*) \quad c_1 c g \log(c_1) + c_1 c g \log(g) \le c_2 g \log(g)$ for some $c_2 > 0$.
+
+Then $(*)$ holds iff $c_1 c g \log(c_1) < 0$ iff $0 \leq c_1 \leq 1$.
+
+Now put $c_2 = c_1 c$, then:
+
+$c_2 g \log(c_2 / c) + c_2 g \log(g) \le c_2 g \log(g)$ iff $c_2 / c > 1$.
+
+Therefore, we require than $c_2 > c$, which we cannot guarantee as we have already fixed $c_2 = c_1 c$.
+
+What choice of $c_2$ would guarantee that $c_2 g \log(c_2 / c) + c_2 g \log(g) \le c_2 g \log(g)$?
+
+I am looking for a formal argument.
+
+Answer:
+An essential hint: "Assume that f and g are nondecreasing". That is essential. Without it the statement is false, for example $f (n) = 2$ and $g = 1 + 2^{-n}$, where log f (n) = 1 and log g (n) ≈ $2^{-n}$.
+
+The problem here is showing that f (n) = O (g (n)) implies log f (n) = O (log (g (n)). So how does "g is non-decreasing" help? Well, if n ≥ N then 1 < g (N) ≤ g (n) and 0 < log g (N) ≤ log g (n).
+
+f (n) = O (g (n)) means "there are $N, c > 0$ so that we have $f (n) 

@@ -1,0 +1,41 @@
+document_id: DOC_000627
+title: Dijkstra on sparse graphs
+source_name: cp_algorithms
+url: https://cp-algorithms.com/graph/dijkstra_sparse.html
+language: en
+document_type: ders_kitabi
+publication_year: 
+subtopic: graflar
+split: train
+char_count: 7095
+token_count: 1610
+
+===== BAŞ (ilk 1500 karakter) =====
+Dijkstra on sparse graphs
+For the statement of the problem, the algorithm with implementation and proof can be found on the article Dijkstra's algorithm.
+Algorithm
+We recall in the derivation of the complexity of Dijkstra's algorithm we used two factors: the time of finding the unmarked vertex with the smallest distance $d[v]$, and the time of the relaxation, i.e. the time of changing the values $d[\text{to}]$.
+In the simplest implementation these operations require $O(n)$ and $O(1)$ time. Therefore, since we perform the first operation $O(n)$ times, and the second one $O(m)$ times, we obtained the complexity $O(n^2 + m)$.
+It is clear, that this complexity is optimal for a dense graph, i.e. when $m \approx n^2$. However in sparse graphs, when $m$ is much smaller than the maximal number of edges $n^2$, the complexity gets less optimal because of the first term. Thus it is necessary to improve the execution time of the first operation (and of course without greatly affecting the second operation by much).
+To accomplish that we can use a variation of multiple auxiliary data structures. The most efficient is the Fibonacci heap, which allows the first operation to run in $O(\log n)$, and the second operation in $O(1)$. Therefore we will get the complexity $O(n \log n + m)$ for Dijkstra's algorithm, which is also the theoretical minimum for the shortest path search problem. Therefore this algorithm works optimal, and Fibonacci heaps are the optimal data structure. There doesn't exi
+
+===== ORTA (3547. karakterden 700 karakter) =====
+       p[to] = v;
+                q.insert({d[to], to});
+            }
+        }
+    }
+}
+We don't need the array $u[]$ from the normal Dijkstra's algorithm implementation any more.
+We will use the set to store that information, and also find the vertex with the shortest distance with it.
+It kinda acts like a queue.
+The main loops executes until there are no more vertices in the set/queue.
+A vertex with the smallest distance gets extracted, and for each successful relaxation we first remove the old pair, and then after the relaxation add the new pair into the queue.
+priority_queue
+The main difference to the implementation with set is that in many languages, including C++, we cannot remove ele
+
+===== SON (son 500 karakter) =====
+t itself automatically. In fact changing distances of vertices in the queue, might destroy the data structure. As before, we need to remove the vertex before we relax it, and then insert it again afterwards.
+Since we only can remove from set, this optimization is only applicable for the set method, and doesn't work with priority_queue implementation.
+In practice this significantly increases the performance, especially when larger data types are used to store distances, like long long or double.
+

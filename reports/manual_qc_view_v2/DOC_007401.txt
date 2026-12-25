@@ -1,0 +1,41 @@
+document_id: DOC_007401
+title: Average case of simple algorithm like binary search
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/96041
+language: en
+document_type: soru_cevap
+publication_year: 2018
+subtopic: karmasiklik_analizi
+split: train
+char_count: 3692
+token_count: 946
+
+===== BAŞ (ilk 1500 karakter) =====
+Average case of simple algorithm like binary search
+
+These questions is about one of my research. As I am not a computer scientist, formal answering is difficult to me.
+
+I have a special search algorithm which the explanation here will take a lot of time. However I can explain it shortly by some notations.
+
+Assume that we have an array of somethings (in my real research they are some cities which they form a path graph) with length $n$. First, we should select one element by some rules( I ignore the rules here) with $O(1)$ time. indeed, according to the rules this element is nearer element to my solution. However, as this rule does not follow a particular order, we can assume that the selection is random.
+
+This element may take tree label, say $L$, $R$ and $M$. The label can be found in $O(1)$ time. If the label is $M$, then we found the solution. Else, if the label is $l$, then we found that this element is not solution and also all elements before it can not be a solution. similarly, this scenario is also correct when the label is $R$, i.e. this element is not solution and also all elements after it can not be a solution. This leads a binary like search algorithm with the difference that the first element is not the median of array.
+we can summarize the above statements as the following algorithm.
+
+Input: An array $A$ with length $n$.
+while length(A) > 1 do
+ 1. choose an element $k$ (for example, randomly with uniform
+     distribution) with $O(1)$. Find its label with $O(1
+
+===== ORTA (1846. karakterden 700 karakter) =====
+mplexity is $O(\log n)$ (with a suitable implementation). Intuitively, each iteration typically removes a constant factor of the elements from the array.
+
+Here's a more formal analysis. Consider an iteration to be "good" if it removes at least $1/3$ of the elements of the array.  Then an iteration is good with probability $2/3$.  Let $X_1$ denote the number of iterations until the first good iteration; this is a geometric random variable, so its expected value is $1.5$.  Let $X_2$ denote the number of iterations after the first good iteration, until the second good iteration.  Again, the expected value of $X_2$ is $1.5$.  And so on.  Now note that after $j$ good iterations, only a $(2/3)^j$ 
+
+===== SON (son 500 karakter) =====
+utive range, so everything is easy.
+
+In this way, the algorithm takes $O(\log n)$ iterations on average, and $O(1)$ time per iteration, for an average-case running time of $O(\log n)$.
+
+Incidentally, with this implementation, the worst case running time is $O(n)$ rather than $O(\log n)$. Each iteration of the loop removes at least one element from the array, so there can be at most $n$ iterations of the loop, and each iteration runs in $O(1)$ time, for a total of $O(n)$ worst-case running time.
+

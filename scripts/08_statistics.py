@@ -52,7 +52,8 @@ def table(headers: list[str], rows: list[list[Any]]) -> list[str]:
 
 
 def read_jsonl(path) -> list[dict[str, Any]]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    # splitlines() metin içindeki U+2028/U+0085 gibi karakterlerde de böler; JSONL yalnızca "\n" ile ayrılır.
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
 
 
 def melt(registry: pd.DataFrame) -> dict[str, int]:
@@ -178,7 +179,8 @@ def instruction_section(final_dir, instruction_dir, exclusions: pd.DataFrame) ->
                    "tokens": int(tok.sum()), "verified_by": verified.to_dict()}
 
 
-def qc_section(path, checks: list[str], title: str) -> tuple[list[str], dict[str, Any]]:
+def qc_section(path, checks: list[str], title: str,
+               done: str = "örneği inceledim") -> tuple[list[str], dict[str, Any]]:
     """Doldurulmuş manuel QC CSV'sinden kontrol bazında başarı oranı. Dolmamışsa boş döner."""
     if not path.exists():
         return [f"{title}: CSV henüz yok (FAZ 9).", ""], {}
@@ -194,7 +196,7 @@ def qc_section(path, checks: list[str], title: str) -> tuple[list[str], dict[str
     all_ok = int((filled[checks] == "1").all(axis=1).sum())
     rows.append(["hepsi başarılı", f"{n(all_ok)}/{n(len(filled))}", pct(all_ok, len(filled))])
     out["all_ok"] = all_ok
-    return [f"{title}: {n(len(filled))} örneği inceledim.", ""] + table(["Kontrol", "Başarılı", "Oran"], rows), out
+    return [f"{title}: {n(len(filled))} {done}.", ""] + table(["Kontrol", "Başarılı", "Oran"], rows), out
 
 
 def write_samples(records: dict[str, list], cfg: dict[str, Any], seed: int, limit: int | None) -> list[str]:
@@ -266,6 +268,11 @@ def main() -> None:
     # Rehber §12 özet tablosu (birebir satırlar)
     qc_corpus_lines, qc_corpus = qc_section(PROJECT_ROOT / cfg["manual_qc"]["corpus_csv"], QC_CORPUS_CHECKS,
                                             "Corpus manuel kontrolü")
+    expansion = cfg["manual_qc"].get("expansion") or {}
+    qc_v2_lines, qc_v2 = (qc_section(PROJECT_ROOT / expansion["corpus_csv"], QC_CORPUS_CHECKS,
+                                     "Corpus v2.0 yeni kaynakları manuel kontrolü (2. tur, "
+                                     "reports/quality_report_v2.md)", "doküman kontrol edildi")
+                          if expansion.get("corpus_csv") else ([], {}))
     qc_ins_lines, qc_ins = qc_section(PROJECT_ROOT / cfg["manual_qc"]["instruction_csv"], QC_INSTRUCTION_CHECKS,
                                       "Instruction manuel kontrolü")
     ins_lines, ins = instruction_section(final_dir, resolve_path(cfg, "instruction_dir"), exclusions)
@@ -288,6 +295,9 @@ def main() -> None:
                ["Toplam kelime", n(words)], ["Toplam token", n(tokens)], ["Türkçe içerik (token)", pct(tr_tokens, tokens)],
                ["Manuel kontrol örneği", n(qc_corpus["reviewed"]) if qc_corpus else "—"],
                ["Manuel kalite başarısı", pct(qc_corpus["all_ok"], qc_corpus["reviewed"]) if qc_corpus else "—"],
+               ["Manuel kontrol örneği, v2.0 yeni kaynaklar (2. tur)", n(qc_v2["reviewed"]) if qc_v2 else "—"],
+               ["Manuel kalite başarısı, v2.0 yeni kaynaklar (2. tur)",
+                pct(qc_v2["all_ok"], qc_v2["reviewed"]) if qc_v2 else "—"],
                ["Instruction örneği", n(ins["total"]) if ins else "—"],
                ["Instruction kontrol örneği", n(qc_ins["reviewed"]) if qc_ins else "—"]]
     lines += ["## Özet", ""] + table(["Özellik", "Değer"], summary)
@@ -367,8 +377,8 @@ def main() -> None:
 
     # (h) instruction, (i) manuel QC
     lines += ["## (h) Instruction istatistikleri", ""] + ins_lines
-    lines += ["## (i) Manuel kalite kontrolü", ""] + qc_corpus_lines + qc_ins_lines
-    out["instruction"], out["manual_qc"] = ins, {"corpus": qc_corpus, "instruction": qc_ins}
+    lines += ["## (i) Manuel kalite kontrolü", ""] + qc_corpus_lines + qc_v2_lines + qc_ins_lines
+    out["instruction"], out["manual_qc"] = ins, {"corpus": qc_corpus, "corpus_v2": qc_v2, "instruction": qc_ins}
 
     resolve_path(cfg, "statistics_md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     resolve_path(cfg, "statistics_json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",

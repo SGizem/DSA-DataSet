@@ -1,0 +1,36 @@
+document_id: DOC_007910
+title: AVL Rotations Abbreviations
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/101106
+language: en
+document_type: soru_cevap
+publication_year: 2018
+subtopic: agaclar
+split: train
+char_count: 1000
+token_count: 224
+
+===== BAŞ (ilk 1500 karakter) =====
+AVL Rotations Abbreviations
+
+I read that there are 4 types of rotations:
+
+- Left rotation
+
+- Right rotation
+
+- Left-Right rotation
+
+- Right-Left rotation
+
+What are the corresponding abbreviations: RL,LR,RR,LL? Is there a reference how to rebalance AVL trees?
+
+Answer:
+Please skip that article at tutorialspoint. Instead, read this article at GeekforGeeks, which is much better. You may want to check my answer to another question.
+
+The common abbreviations for Left rotation, Right rotation, Left-Right rotation, Right-Left rotation are L, R, LR and RL respectively, as expected. These rotations can be applied to all kinds of binary search trees. For example, they are applicable to red-black trees, too.
+
+Please note that there is minor confusion about the terminologies. However, I would say that more than 9 out of 10 times, you will encounter the mainstream terminologies as explained in that GeekForGeeks article.
+
+A common reference to rebalance AVL trees is the Wikipedia entry on AVL trees.
+

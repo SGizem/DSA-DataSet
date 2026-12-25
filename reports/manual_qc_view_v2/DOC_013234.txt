@@ -1,0 +1,37 @@
+document_id: DOC_013234
+title: 3.4. Logarithms
+source_name: opendsa_cs3
+url: https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/Logarithms.html
+language: en
+document_type: ders_kitabi
+publication_year: 
+subtopic: karmasiklik_analizi
+split: train
+char_count: 2805
+token_count: 841
+
+===== BAŞ (ilk 1500 karakter) =====
+3.4. Logarithms
+3.4.1. Logarithms
+The logarithm of base \(b\) for value \(y\) is the power to which \(b\) is raised to get \(y\). Normally, this is written as \(\log_b y = x\). Thus, if \(\log_b y = x\) then \(b^x = y\), and \(b^{log_b y} = y\).
+Logarithms are used frequently by programmers. Here are two typical uses.
+In OpenDSA, nearly all logarithms used have a base of two. This is because data structures and algorithms most often divide things in half, or store codes with binary bits. Whenever you see the notation \(\log n\) in OpenDSA, either \(\log_2 n\) is meant or else the term is being used asymptotically and so the actual base does not matter. For logarithms using any base other than two, we will show the base explicitly.
+Logarithms have the following properties, for any positive values of \(m\), \(n\), and \(r\), and any positive integers \(a\) and \(b\).
+- \(\log (nm) = \log n + \log m\).
+- \(\log (n/m) = \log n - \log m\).
+- \(\log (n^r) = r \log n\).
+- \(\log_a n = \log_b n / \log_b a\).
+The first two properties state that the logarithm of two numbers multiplied (or divided) can be found by adding (or subtracting) the logarithms of the two numbers. [1] Property (3) is simply an extension of property (1). Property (4) tells us that, for variable \(n\) and any two integer constants \(a\) and \(b\), \(\log_a n\) and \(\log_b n\) differ by the constant factor \(\log_b a\), regardless of the value of \(n\). Most runtime analyses we use are of a type that ignores const
+
+===== ORTA (1402. karakterden 700 karakter) =====
+), regardless of the value of \(n\). Most runtime analyses we use are of a type that ignores constant factors in costs. Property (4) says that such analyses need not be concerned with the base of the logarithm, because this can change the total cost only by a constant factor.
+A useful identity to know is:
+\[2^{\log n} = n\]
+To give some intuition for why this is true: What does it mean to take the log (base 2) of \(n\)? If \(\log_2 n = x\), then \(x\) is the power to which you need to raise 2 to get back to \(n\). So of course, \(2^{\log n} = n\) when the base of the log is 2.
+When discussing logarithms, exponents often lead to confusion. Property (3) tells us that \(\log n^2 = 2 \log n\). H
+
+===== SON (son 500 karakter) =====
+t to take the logarithm of the logarithm of \(n\). This is written \(\log \log n\).
+A special notation is used in the rare case when we need to know how many times we must take the log of a number before we reach a value \(\leq 1\). This quantity is written \(\log^* n\). For example, \(\log^* 1024 = 4\) because \(\log 1024 = 10\), \(\log 10 \approx 3.33\), \(\log 3.33 \approx 1.74\), and \(\log 1.74 < 1\), which is a total of 4 log operations.
+Here is some practice with manipulating logarithms.
+

@@ -1,0 +1,48 @@
+document_id: DOC_006168
+title: Algorithm to calculate average weight from every pair of nodes
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/81466
+language: en
+document_type: soru_cevap
+publication_year: 2017
+subtopic: graflar
+split: validation
+char_count: 1342
+token_count: 323
+
+===== BAŞ (ilk 1500 karakter) =====
+Algorithm to calculate average weight from every pair of nodes
+
+I'm trying to solve a puzzle where I need to calculate the average weight between every node in the graph.
+
+For example, for the following graph:
+
+The results is calculated like this:
+
+1 -> 2 = 3;
+
+1 -> 3 = 7;
+
+1 -> 4 = 5;
+
+2 -> 3 = 4;
+
+2 -> 4 = 2;
+
+3 -> 4 = 7;
+
+Average = 3+7+5+4+2+7 / 6;
+
+NOTE: I'm visualizing the problem as a Graph, I might be wrong. The following constraints apply to this problem:
+
+There is exactly one path between any two nodes, but all nodes are connected to every other node.
+
+So we can assume that in the example, there will not be a path from 1 -> 4 directly
+
+I'm looking for a recommendation of an algorithm that I can study in order to solve this type of problems. Not the actual solution.
+
+Answer:
+One possible approach is Floyd-Warshall algorithm. This algorithm computes shortest paths between each pair of nodes. Since there is only one path between each pair of nodes, the shortest path will correspond to the weight of path between each pair of nodes. After computing all shortest paths you sum them and divide by the total number of paths (which is trivial given the number of nodes). This algorithm works in $O(|V|^3)$ time.
+
+Also note that your graph is a tree. You may take a time to think over better algorithm which would work faster.
+

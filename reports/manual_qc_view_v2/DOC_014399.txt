@@ -1,0 +1,104 @@
+document_id: DOC_014399
+title: graph_adjacency_list.py
+source_name: thealgorithms_python_ek
+url: https://github.com/TheAlgorithms/Python/blob/9059f70e80e3be3c987b9e7c20d63f5053b0d440/graphs/graph_adjacency_list.py
+language: code
+document_type: kod
+publication_year: 
+subtopic: graflar
+split: train
+char_count: 21680
+token_count: 4408
+
+===== BAŞ (ilk 1500 karakter) =====
+#!/usr/bin/env python3
+"""
+Author: Vikram Nithyanandam
+
+Description:
+The following implementation is a robust unweighted Graph data structure
+implemented using an adjacency list. This vertices and edges of this graph can be
+effectively initialized and modified while storing your chosen generic
+value in each vertex.
+
+Adjacency List: https://en.wikipedia.org/wiki/Adjacency_list
+
+Potential Future Ideas:
+- Add a flag to set edge weights on and set edge weights
+- Make edge weights and vertex values customizable to store whatever the client wants
+- Support multigraph functionality if the client wants it
+"""
+
+from __future__ import annotations
+
+import random
+import unittest
+from pprint import pformat
+from typing import TypeVar
+
+import pytest
+
+T = TypeVar("T")
+
+
+class GraphAdjacencyList[T]:
+    def __init__(
+        self, vertices: list[T], edges: list[list[T]], directed: bool = True
+    ) -> None:
+        """
+        Parameters:
+         - vertices: (list[T]) The list of vertex names the client wants to
+        pass in. Default is empty.
+        - edges: (list[list[T]]) The list of edges the client wants to
+        pass in. Each edge is a 2-element list. Default is empty.
+        - directed: (bool) Indicates if graph is directed or undirected.
+        Default is True.
+        """
+        self.adj_list: dict[T, list[T]] = {}  # dictionary of lists of T
+        self.directed = directed
+
+        # Falsey checks
+        edges = edges or []
+        vertices = vertices or []
+
+        for 
+
+===== ORTA (10840. karakterden 700 karakter) =====
+ild graphs WITHOUT edges
+        undirected_graph = GraphAdjacencyList(
+            vertices=random_vertices, edges=[], directed=False
+        )
+        directed_graph = GraphAdjacencyList(
+            vertices=random_vertices, edges=[], directed=True
+        )
+
+        # Test contains_vertex
+        for num in range(101):
+            assert (num in random_vertices) == undirected_graph.contains_vertex(num)
+            assert (num in random_vertices) == directed_graph.contains_vertex(num)
+
+    def test_add_vertices(self) -> None:
+        random_vertices: list[int] = random.sample(range(101), 20)
+
+        # build empty graphs
+        undirected_graph: GraphAdjacencyList = GraphAdjacencyList(
+ 
+
+===== SON (son 500 karakter) =====
+aphs(20, 0, 100, 4)
+
+        for vertex in random_vertices:
+            with pytest.raises(ValueError):
+                undirected_graph.contains_edge(vertex, 102)
+            with pytest.raises(ValueError):
+                directed_graph.contains_edge(vertex, 102)
+
+        with pytest.raises(ValueError):
+            undirected_graph.contains_edge(103, 102)
+        with pytest.raises(ValueError):
+            directed_graph.contains_edge(103, 102)
+
+
+if __name__ == "__main__":
+    unittest.main()
+

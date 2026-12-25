@@ -1741,3 +1741,164 @@ katıldı. Belgelerdeki edilgen anlatımları düzelttim; `requirements.txt`'in 
 `requirements-final.txt`'te olduğunu yazdım. Final Rehberi'nin §19'daki teslim listesini yeniden kontrol ettim:
 Hugging Face'te iki model, tokenizer'ları ve Model Card'ları; GitHub'da README, kod ve sürümler, değerlendirme
 dosyaları, sonuçlar, loss eğrileri, deney günlüğü ve vizeden gelen iki kart var.
+
+## 25.12.2026 — Corpus v2.0: alan verisini ~10 milyon token'a çıkardım
+
+Danışmanım CPT'deki alan verisinin çok az olduğunu söyledi (1,2 milyon token; diğer gruplar ortalama 10 milyon
+token'la eğitmiş) ve bu civara çıkarıp eğitimi tekrarlamamı istedi. Final Rehberi Adım 3'e göre CPT'de corpus'un
+train kümesinin tamamı ve onun dokuzda biri kadar genel Türkçe metin kullanılıyor; hedefi bu yüzden "train ≈ 9
+milyon, CPT verisi ≈ 10 milyon token" olarak koydum. Corpus'u vizedeki pipeline'la, aynı kapsam tanımı ve aynı
+eşiklerle genişlettim; değerlendirme seti, Instruction Dataset ve S1'in cevapları değişmiyor.
+
+**Kaynaklar.** Açık lisanslı ve ders düzeyinde yeni kaynaklar aradım ve her birinin lisansını ve robots.txt'ini
+kontrol ettim:
+
+- Computer Science Stack Exchange veri arşivi (CC BY-SA, archive.org Nisan 2024). Soru başına bir doküman (soru +
+  en çok 3 cevap). Arşivden önce farklı oy eşiklerinin hacmini ölçtüm (soru ≥ 2 / cevap ≥ 2: 6.817 başlık; soru
+  ≥ 1 / cevap ≥ 2: 8.940; soru ≥ 1 / cevap ≥ 1: 12.348). İlk denemede soru ≥ 1 / cevap ≥ 2 ile train kümesi 7,5
+  milyon token kaldı; son seçim: puanı eksi olmayan soru, puanı en az 1 olan ya da soranın kabul ettiği cevap.
+- Vikipedi'nin İngilizce ve Türkçe veri yapısı / algoritma kategorileri (vizedeki maddeler hariç).
+- TheAlgorithms'in MIT lisanslı Python, Java, C++, Go ve Rust depoları (C ve JavaScript GPL-3, almadım).
+- OpenDSA (MIT), cp-algorithms (CC BY-SA 4.0) ve Wikibooks'un "Data Structures" ve "Algorithms" kitapları
+  (CC BY-SA 4.0).
+
+**Kapsam kuralları.** İlk çalıştırmada (train 9,3 milyon token) okuma dosyalarına göz atınca Türkçe Vikipedi'den
+"Koru" maddesinin (şehirdeki ağaç toplulukları) geldiğini gördüm: kategori taraması botanik "Ağaçlar"
+kategorisine de inmişti. Aynı sorunun başka kaynaklarda da olup olmadığına baktım ve DATASET_CARD'daki kapsam
+dışı listeyle çelişen çok içerik buldum: Vikipedi'de işletim sistemi (sayfa değiştirme algoritması), veritabanı,
+kriptografi, ağ protokolleri, biyografiler; Stack Exchange'te NP-tamlık, otomata, kriptografi, makine öğrenmesi
+etiketli sorular; kod depolarında md5/sha, max-flow, eşleştirme ve eşzamanlı sıralama dosyaları. Vizede akış ve
+eşleştirme konularını da almamıştım (Erickson'un akış bölümleri, Vikipedi seçiminde hiç akış maddesi yok). Bu
+yüzden kapsam sınırını yazılı kurallara döktüm ve her kaynağa aynı şekilde uyguladım:
+
+- Vikipedi: 695 adayın her başlığı için karar ve gerekçe `config/wiki_ek_secim.csv`'ye yazıldı; 268 madde kaldı
+  (İngilizce 244, Türkçe 24).
+- Stack Exchange: 66 alan etiketinden en az biri ve kapsam dışı 56 etiketten hiçbiri (`stackexchange.exclude_tags`);
+  dışlama 3.883 başlığı eledi.
+- Kod: depoların DSA klasörlerinde kalan kapsam dışı 74 dosya deseni (`code_exclude`).
+- OpenDSA'da 154 modülün 103'ü, cp-algorithms'te 169 makalenin 78'i, Wikibooks'ta 20 bölüm (seçim gerekçeleri
+  `config/sources.csv`'de).
+
+**Pipeline'da bulduğum ve düzelttiğim hatalar.**
+
+- `04_filter`: dil tespiti, 1.001–1.004 karakterlik metinlerde örneklem boyutu hatası veriyordu (vizede bu
+  uzunlukta doküman yoktu). Düzelttim, test ekledim.
+- `07_token_count`, `08_statistics`: JSONL'ı `splitlines()` ile okuyordu; bu fonksiyon metnin içindeki U+2028 gibi
+  satır ayırıcılarında da böldüğü için Stack Exchange dokümanlarında JSON bozuluyordu. Yalnızca `\n` ile bölüyorum.
+- `02_extract`: yeni Vikipedi sayfaları formülleri yalnızca MathML olarak veriyor (TeX kaynağı yok) ve bu
+  formüller sessizce siliniyordu (İngilizce genişletmenin 244 maddesinin 105'inde, Wikibooks'un 14 bölümünde);
+  MathML'i vizedeki TeX gösterimine çeviriyorum. cp-algorithms'te blok formüller ve "¶" başlık işaretleri,
+  OpenDSA'da sayfa başlığı yerine kitap adı geliyordu; üçünü de düzelttim.
+- `03_clean`: e-posta maskeleme kuralı R10 (3 gerçek kişisel adres çıktı). İşlenecek doküman yokken çalıştırılınca
+  temizleme raporunu boş yazıyordu; artık dokunmuyor.
+- `01_download`: Stack Exchange seçiminin ayarları ya da kod dışlama listesi değişirse eski seçimle sessizce devam
+  etmek yerine duruyor.
+
+Bütün testler geçiyor (124). Pipeline'ı vize durumundan (v1.0'ın registry'si) başlayıp 01'den 08'e baştan
+çalıştırdım; temizlemeyi bütün corpus için yeniden yaptım (`03_clean --redo`), çünkü satır sonu tiresi kuralı
+corpus'un kelime sıklıklarına bakıyor ve sıfırdan çalıştırmayla aynı sonucu vermesi gerekiyor.
+
+**Sonuç: Corpus v2.0.** 15.085 ham doküman → 14.208 final doküman, 11.055.358 token (Qwen3 tokenizer). Train
+11.368 doküman / 8.835.277 token, validation 1.420 / 1.125.565, test 1.420 / 1.094.516. CPT verisi Adım 3'te
+8.835.277 alan token'ı + yaklaşık 0,98 milyon genel Türkçe token ≈ 9,8 milyon token olacak. Kaynak payları
+(token): Stack Exchange %67,3, Vikipedi (vize + genişletme) %12,6, kod %12,9, ders kitapları (Erickson, Open Data
+Structures, Open Guide, OpenDSA, cp-algorithms, Wikibooks) %7,3. Dil: İngilizce %86,3, kod %12,9, Türkçe %0,8.
+
+**Kontroller.**
+
+- v1.0'ın 586 dokümanının hepsi v2.0'da aynı kümede ve aynı başlıkla; metni değişen 3 doküman var, üçü de satır
+  sonu tiresi farkı ("Wellwritten" → "Well-written", "minwise" → "min-wise", "subheap" → "sub-heap").
+- Instruction Dataset'in dört dosyası vizedekiyle bayt bayt aynı.
+- Değerlendirme setinin 150 sorusunun referans cevaplarının hiçbiri train kümesinde geçmiyor; tek örtüşme EV118'in
+  referansındaki Fibonacci formülü ("f(n) = f(n-1) + f(n-2)"), birçok Stack Exchange gönderisinde geçen genel bir
+  ifade. Soru metinlerinde 22 sorunun 8 kelimelik dizileri train'de geçiyor; bunlar soruların içinde verilen ders
+  metinleri ya da kod. En büyüğü EV017: soru Vikipedi'nin "Tree rotation" maddesini veriyor (madde test kümesinde),
+  bir Stack Exchange cevabı aynı maddeyi alıntılamış. Model metni soruda zaten görüyor, cevabın kendisi train'de yok.
+- "Corpus'ta yok" türündeki sorulardaki uygulamalar (Waze, Trendyol) corpus'ta hiç geçmiyor; bu sorular hâlâ
+  "bilgi yetersizliği" sorusu.
+- Kümeler arası alıntı: hiçbir test ya da doğrulama dokümanının 8 kelimelik dizilerinin %80'i tek bir train
+  dokümanında geçmiyor; en yüksek değerler (%50–%78) aynı şablonu paylaşan kardeş kod dosyaları.
+- Kişisel veri: maskelemeden sonra gerçek e-posta adresi yok; telefon numarasına benzeyen bütün eşleşmeler örnek
+  numara ya da sayı dizisi.
+
+**Manuel kontrol.** Yeni kaynakların dokümanlarından kaynağa göre tabakalı 150 dokümanlık örneklem
+(`reports/manual_qc_corpus_v2.csv`, okuma dosyaları `reports/manual_qc_view_v2/`). Sonucu ve sonrasındaki
+düzeltmeler bir sonraki kayıtta; yukarıdaki sayılar düzeltmelerden önceki sürümün.
+
+## 25.12.2026 — Corpus v2.0: manuel kontrol (iki tur) ve düzeltmeler
+
+Yeni kaynakların 150 dokümanlık örneklemi (Stack Exchange 87, TheAlgorithms 34, Vikipedi genişletmesi 12,
+cp-algorithms 6, OpenDSA 6, Wikibooks 5) vizedeki altı kontrolle kontrol edildi. 1. turda 150 dokümandan 122'si
+bütün kontrollerden geçti (%81,3). Hataların çoğu iki türde: kapsam dışı içerik (14 doküman) ve yanlış alt konu
+(15 doküman); ayrıca 3 çıkarım hatası ve 1 gezinme kalıntısı. Her bulgunun corpus genelinde ne kadar yaygın olduğunu ölçtüm ve düzeltmeyi tek tek dokümanlara
+değil kurallara yaptım:
+
+- **Stack Exchange kapsamı.** 87 başlığın 9'u kapsam dışıydı (karmaşıklık sınıfları, NP-tamlık, kriptografi,
+  görüntü işleme, grafik, geometri, metasezgisel). Seçim (`01_download`) kayıtlı ve değişirse başlıklar yeniden
+  numaralanacağı için iki kuralı `04_filter`'a ekledim: 20 kapsam dışı etiket daha (287 başlık) ve
+  `complexity-theory` etiketli sorulardan sorusunda (başlık + soru gövdesi) karmaşıklık sınıfı adı geçenler (235
+  başlık). `complexity-theory` etiketinin tamamını atmadım: rastgele 40 başlığın yarısı sıradan zaman karmaşıklığı
+  sorusuydu.
+- **Vikipedi/Wikibooks kapsamı.** 12 Vikipedi maddesinden 4'ü kapsam kurallarına uymuyordu (Concurrent hash table,
+  Hilbert R-tree, Instruction path length, Sezgisel algoritma). Bu oran yüksek olduğu için alınan bütün maddelerin
+  başlıkları DATASET_CARD'daki kapsam kurallarına göre yeniden gözden geçirildi; 25 madde ve Wikibooks'un "Hill
+  Climbing" bölümü (Newton yöntemi ve ağ akışı) `filter.out_of_scope_urls` listesine girdi, seçim kaydında da
+  işaretli. Ham veriler duruyor.
+- **İçerik içermeyen kod dosyaları.** Örneklemdeki bir Rust `mod.rs` yalnızca modül listesiydi; aynı türden 9
+  `mod.rs` ve 2 Go `doc.go` filtrede eleniyor (`filter.index_code_files`).
+- **Alt konu.** Stack Exchange'te başlık/gövde yöntemi 87 başlığın 11'inde yanlış alt konu verdi (başlıklar konuyu
+  taşımıyor, gövdede her konudan kelime geçiyor). Stack Exchange'te alt konuyu sorunun etiketlerinden atıyorum
+  (`filter.stackexchange_subtopic_tags`, özelden genele; eşleşen etiket yoksa eski yöntem). İlk eşlemede genel
+  `search-problem` etiketi bir başlığı yanlış alt konuya taşıdı; etiketi eşlemeden çıkardım.
+- **Çıkarım.** OpenDSA'nın blok formülleri (Sphinx `div.math`) siliniyordu ("A useful identity to know is:"
+  cümlesinin ardındaki formül yoktu); `02_extract` artık bunları da paragrafa taşıyor. Aynı kayıp örneklemdeki iki
+  OpenDSA dokümanında daha vardı ve 1. turda gözden kaçmıştı; düzeltmeden sonra fark edildi, 1. tur işaretleri buna
+  göre düzeltildi. Wikibooks'un "Algorithms" kitabının 9 sayfasında metnin ilk satırı bölüm gezinme listesiydi
+  ("Top, Chapters: 1, 2, ..., A"); `02_extract` bu paragrafı siliyor.
+- **Kişisel veri.** Bir Stack Exchange gönderisinde kullanıcının bilgisayarındaki dosya yolu vardı (çalışan numarası
+  ve kurum adı). Corpus'u taradım: kullanıcı adı taşıyan yerel yol 6 dokümanda. Temizleme kuralı R11 yerel
+  yollardaki kullanıcı adını `[user]`, `file:///` adreslerini `[local-path]` yapıyor (4 doküman; `/home/...` biçimli
+  açık web adresleri değişmiyor). Bu sırada R10 testlerine corpus'tan aldığım 3 gerçek e-posta adresini yazdığımı
+  gördüm; depoya girmesinler diye uydurma adreslerle değiştirdim.
+
+Örneklemin dışında iki sorun daha buldum ve düzelttim:
+
+- **Genel test metniyle çakışma.** Genel Türkçe metni seçen `final/vikipedi.py` corpus'taki Türkçe Vikipedi
+  maddelerini atlıyordu ama yalnızca vize kaynağını (`vikipedi_tr`) tanıyordu. Yeni kaynaktaki "Düğüm (matematik)"
+  maddesi S0'ın genel perplexity'sini (Adım 2) ölçtüğüm 300 maddeden biri; corpus'ta kalsaydı CPT'de görülecekti
+  (Final Rehberi Adım 3: test makaleleri eğitimde kullanılmaz). Maddeyi corpus'tan `held_out_eval` olarak eliyorum
+  ve `vikipedi.py` artık iki Türkçe Vikipedi kaynağını da atlıyor (bu madde hariç). Genel test metnini akıştan
+  yeniden seçerek doğruladım: aynı 300 madde, aynı sırayla; S0'ın Adım 2 ölçümü geçerli.
+- **Stack Exchange lisansı.** Bütün başlıkların `license` alanı "CC BY-SA 4.0" idi; 2 Mayıs 2018'den önceki
+  gönderiler CC BY-SA 3.0. `01_download` lisansı sorunun ve cevapların oluşturulma tarihlerinden yazıyor ve kayıtlı
+  başlıklarda da düzeltiyor (registry'de yalnızca `license` sütunu değişti): 5.475 başlık 3.0, 5.558 başlık 4.0, 254
+  başlık ikisi birden.
+
+Eleme gerekçesindeki "elle inceledim" önekini "kapsam dışı listesi (filter.out_of_scope_urls)" yaptım. Testler:
+134 (hepsi geçiyor). Pipeline'ı 02'den 08'e baştan çalıştırdım (`02_extract --redo`, `03_clean --redo`,
+`04_filter --redo`).
+
+**2. tur.** Kapsam kuralları örneklemden 12 dokümanı eledi: 11'i 1. turda kapsam dışı işaretlenmişti, biri kuralın
+yanlış pozitifi (unary gösterimle sözde-polinom süreyi soran, `complexity-theory` etiketli ve soruda "P=NP" geçen bir
+başlık). Kalan 138 doküman güncel metinleriyle yeniden kontrol edildi: 130'u bütün kontrollerden geçti (%94,2). Kalan
+8 hata: 3 Stack Exchange başlığı hâlâ kapsam dışı (etiketleri kuralların dışında) ve 6 dokümanda alt konu yanlış
+(biri her ikisi). Rapor: `python -m scripts.13_qc_report --expansion` → `reports/quality_report_v2.md`.
+
+**Sonuç: Corpus v2.0.** 15.085 ham doküman → 13.698 final doküman, 10.732.812 token. Train 10.958 doküman /
+8.568.754 token, validation 1.370 / 1.099.994, test 1.370 / 1.064.064. CPT verisi Adım 3'te 8.568.754 alan token'ı +
+yaklaşık 0,95 milyon genel Türkçe token ≈ 9,5 milyon token olacak. Kaynak payları (token): Stack Exchange %66,9,
+Vikipedi (vize + genişletme) %12,4, kod %13,2, ders kitapları %7,5. Dil: İngilizce %86,0, kod %13,2, Türkçe %0,8.
+
+**Kontroller (son sürümde yeniden).** v1.0'ın 586 dokümanı aynı kümede, aynı başlıkla; metni değişen yine aynı 3
+doküman (tire farkı). Instruction Dataset'in pasaj kontrolü (`11_build_instruction_dataset`'in ölçütü) v1.0 ve v2.0
+corpus'uyla aynı sonucu veriyor: 3.261 örnek kalıyor, aynı 2 örnek düşüyor; instruction dosyaları değişmedi.
+Değerlendirme setinde referans cevaplarda örtüşme yine yalnızca EV118'in Fibonacci formülü; soru metinlerinde 21
+sorunun 8 kelimelik dizileri train'de geçiyor (en büyüğü yine EV017). "Corpus'ta yok" sorularının uygulamaları
+corpus'ta geçmiyor. Kümeler arası alıntı: hiçbir test ya da doğrulama dokümanında %80'e ulaşmıyor. Kişisel veri:
+gerçek e-posta adresi ve kullanıcı adı taşıyan yerel yol kalmadı; telefon numarasına benzeyenler örnek numara.
+
+Test kümesinin "ilk 300 dokümanı" (Adım 2 ve 5'teki alan perplexity'si) dosya doküman kimliğine göre sıralı olduğu
+için vize test kümesinin 58 dokümanı, 8 cp-algorithms dokümanı ve 234 Stack Exchange başlığı (kimlikler kaynak adı
+sırasıyla verildiği için cp-algorithms Stack Exchange'ten önce geliyor); doğrulama kümesinin ilk 300'ü de aynı
+bileşimde. Rehber'in tanımını olduğu gibi uyguluyorum ve bileşimini EVAL_CARD'a yazacağım. Sıradaki iş: Adım 2'de
+S0'ın yeni alan perplexity'si, Adım 3'ün CPT verisi ve Adım 4–9'un yeni corpus'la tekrarı.

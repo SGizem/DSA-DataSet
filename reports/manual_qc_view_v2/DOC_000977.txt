@@ -1,0 +1,66 @@
+document_id: DOC_000977
+title: What is the complexity of this subset merge algorithm?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/3273
+language: en
+document_type: soru_cevap
+publication_year: 2012
+subtopic: karmasiklik_analizi
+split: train
+char_count: 4238
+token_count: 1473
+
+===== BAŞ (ilk 1500 karakter) =====
+What is the complexity of this subset merge algorithm?
+
+Updated Algorithm: There was a major flaw in my original presentation of the algorithm which could have impacted the results. I apologize for the same. The correction has been posted underneath.
+
+The original algorithm posted had a major flaw in its working. I tried my best but could not get the desired accuracy in presenting the algorithm in pseudo code and/or Set Theory notation. I am thus posting python code, which has been tested and produces the desired results.
+
+Note that my question, however, remains the same: What is the time complexity of the algorithm (assuming that powersets are already generated)?
+
+# mps is a set of powersets; below is a sample (test case)
+mps = [
+        [ [], [1], [2], [1,2] ],
+        [ [], [3], [4], [3,4] ],
+        [ [], [5], [6], [5,6] ]
+      ]
+
+# Core algorithm
+# enumerate(mps) may not be required in languages like C which support indexed loops
+len = mps.__len__()
+for idx, ps in enumerate(mps):
+    if idx > len - 2:
+            break;
+    mps[idx + 1] = merge(mps[idx], mps[idx+1])   # merge is defined below
+
+# Takes two powersets and merges them
+def merge (psa, psb):
+    fs = []
+    for a in psa:
+            for b in psb:
+                    fs.append(list(set(a) | set(b)))
+    return fs
+
+Output: mps[-1] #Last item of the list
+
+Running the above example will result in listing out the powerset of $\{1,2,3,4,5,6\}$.
+
+Answer:
+EDIT:
+Since your new algorithm is slightly different, I presen
+
+===== ORTA (2119. karakterden 700 karakter) =====
+mathtt{set}(b))$ is asymptotically not worse than $\mathcal{O}(|a|+|b|)$, I guess it is either linear or sublinear depending how python implements it. Appending is constant, but since you are appending the whole list it is linear in terms of one list element as the whole list object will need to be copied in the memory, again $\mathcal{O}(|a|+|b|)$ . Thus the complexity of the loop body in a merge function is at most $\mathcal{O}(3(|a|+|b|)$ which is asymptotically equivalent to $\mathcal{O}(|a|+|b|)$.
+
+The loop body in a merge function will be executed $|P_1||P_2|$ times. Thus the overall complexity of the merge function is $\mathcal{O}(|P_1||P_2|(|a|+|b|))$. Notice $a$, $b$ are elements of
+
+===== SON (son 500 karakter) =====
+n you will get another $\mathcal{O}(|P_2'||P_3|\log_2(|P_2'||P_3|))$ steps which is $\mathcal{O}(|P_1||P_2||P_3|\log_2(|P_1||P_2||P_3|))$ And then by the induction you finally get the complexity of the last step of the loop
+\begin{align}
+\mathcal{O}(|P_1||P_2|\cdots|P_n|\log_2(|P_1||P_2|\cdots|P_n|))&=\mathcal{O}(\Pi_{i=1}^n|P_i|\log_2(\Pi_{i=1}^n|P_i|))\\
+&=\mathcal{O}(\Pi_{i=1}^n|P_i|\Sigma_{i=1}^n\log_2|P_i|).
+\end{align}
+
+The complexity of the whole program is the sum of these complexities.
+

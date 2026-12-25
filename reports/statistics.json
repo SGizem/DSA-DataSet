@@ -1,71 +1,138 @@
 {
-  "version": "1.0",
+  "version": "2.0",
   "melt": {
-    "raw": 609,
-    "extraction_failed": 1,
-    "after_extraction": 608,
-    "after_filter": 586,
-    "exact_duplicate": 0,
-    "after_exact": 586,
-    "near_duplicate": 0,
-    "after_near": 586,
-    "final": 586
+    "raw": 15085,
+    "extraction_failed": 2,
+    "after_extraction": 15083,
+    "after_filter": 13801,
+    "exact_duplicate": 99,
+    "after_exact": 13702,
+    "near_duplicate": 4,
+    "after_near": 13698,
+    "final": 13698
   },
   "sizes": {
-    "raw_files": 587,
-    "raw_bytes": 114581413,
-    "final_jsonl_bytes": 6575361,
-    "chars": 6223372
+    "raw_files": 15063,
+    "raw_bytes": 216464347,
+    "final_jsonl_bytes": 47555320,
+    "chars": 40888458
   },
   "summary": {
-    "Veri kaynağı sayısı": "6",
-    "Ham doküman": "609",
-    "Ham dosya boyutu": "114,6 MB (587 dosya)",
-    "Extraction başarılı": "608",
-    "Extraction başarısız": "1",
-    "Filtering sonrası": "586",
-    "Exact duplicate": "0",
-    "Near duplicate": "0",
-    "Final doküman": "586",
-    "Final corpus dosya boyutu (3 JSONL, metadata dahil)": "6,6 MB",
-    "Toplam karakter": "6.223.372",
-    "Toplam kelime": "1.028.018",
-    "Toplam token": "1.512.566",
-    "Türkçe içerik (token)": "%3,8",
+    "Veri kaynağı sayısı": "17",
+    "Ham doküman": "15.085",
+    "Ham dosya boyutu": "216,5 MB (15.063 dosya)",
+    "Extraction başarılı": "15.083",
+    "Extraction başarısız": "2",
+    "Filtering sonrası": "13.801",
+    "Exact duplicate": "99",
+    "Near duplicate": "4",
+    "Final doküman": "13.698",
+    "Final corpus dosya boyutu (3 JSONL, metadata dahil)": "47,6 MB",
+    "Toplam karakter": "40.888.458",
+    "Toplam kelime": "6.739.898",
+    "Toplam token": "10.732.812",
+    "Türkçe içerik (token)": "%0,8",
     "Manuel kontrol örneği": "150",
     "Manuel kalite başarısı": "%90,0",
+    "Manuel kontrol örneği, v2.0 yeni kaynaklar (2. tur)": "138",
+    "Manuel kalite başarısı, v2.0 yeni kaynaklar (2. tur)": "%94,2",
     "Instruction örneği": "3.212",
     "Instruction kontrol örneği": "200"
   },
   "exclusions": {
-    "filter/too_short": 17,
-    "filter/out_of_domain": 5,
-    "extract/too_short": 1
+    "filter/out_of_domain": 1032,
+    "filter/too_short": 244,
+    "dedup/duplicate": 99,
+    "dedup/near_duplicate": 4,
+    "filter/wrong_language": 4,
+    "extract/too_short": 2,
+    "filter/held_out_eval": 1,
+    "filter/too_much_noise": 1
   },
   "sources": {
+    "cs_stackexchange": {
+      "documents": 11287,
+      "tokens": 7175085,
+      "words": 4590657,
+      "chars": 26753067
+    },
     "wikipedia_en": {
       "documents": 397,
       "tokens": 982088,
       "words": 706465,
       "chars": 4243656
     },
+    "thealgorithms_java": {
+      "documents": 450,
+      "tokens": 345253,
+      "words": 194722,
+      "chars": 1488905
+    },
+    "thealgorithms_python_ek": {
+      "documents": 351,
+      "tokens": 318525,
+      "words": 137266,
+      "chars": 1149198
+    },
+    "thealgorithms_cpp": {
+      "documents": 214,
+      "tokens": 276005,
+      "words": 138496,
+      "chars": 1013866
+    },
+    "wikipedia_en_ek": {
+      "documents": 199,
+      "tokens": 267335,
+      "words": 189133,
+      "chars": 1153522
+    },
+    "thealgorithms_rust": {
+      "documents": 177,
+      "tokens": 238002,
+      "words": 97605,
+      "chars": 868273
+    },
+    "cp_algorithms": {
+      "documents": 76,
+      "tokens": 191216,
+      "words": 123315,
+      "chars": 718410
+    },
     "erickson_algorithms": {
       "documents": 10,
       "tokens": 178257,
       "words": 119299,
-      "chars": 674425
+      "chars": 674426
+    },
+    "opendsa_cs3": {
+      "documents": 99,
+      "tokens": 152010,
+      "words": 108244,
+      "chars": 644499
+    },
+    "thealgorithms_go": {
+      "documents": 220,
+      "tokens": 135351,
+      "words": 60141,
+      "chars": 412821
     },
     "open_data_structures": {
       "documents": 14,
-      "tokens": 113108,
+      "tokens": 113109,
       "words": 72403,
-      "chars": 394219
+      "chars": 394221
     },
     "thealgorithms_python": {
       "documents": 100,
       "tokens": 105305,
       "words": 45541,
       "chars": 389291
+    },
+    "wikibooks_en": {
+      "documents": 19,
+      "tokens": 91492,
+      "words": 60126,
+      "chars": 373370
     },
     "open_guide_dsa": {
       "documents": 11,
@@ -78,79 +145,85 @@
       "tokens": 56722,
       "words": 23334,
       "chars": 173918
+    },
+    "vikipedi_tr_ek": {
+      "documents": 20,
+      "tokens": 29971,
+      "words": 12175,
+      "chars": 89152
     }
   },
   "languages": {
     "code": {
-      "documents": 100,
-      "tokens": 105305
+      "documents": 1512,
+      "tokens": 1418441
     },
     "en": {
-      "documents": 432,
-      "tokens": 1350539
+      "documents": 12112,
+      "tokens": 9227678
     },
     "tr": {
-      "documents": 54,
-      "tokens": 56722
+      "documents": 74,
+      "tokens": 86693
     }
   },
   "subtopics": {
     "agaclar": {
-      "documents": 133,
-      "tokens": 321170
+      "documents": 1878,
+      "tokens": 1704810
     },
     "algoritma_paradigmalari": {
-      "documents": 18,
-      "tokens": 58153
+      "documents": 472,
+      "tokens": 442816
     },
     "diziler_ve_listeler": {
-      "documents": 55,
-      "tokens": 120123
+      "documents": 1106,
+      "tokens": 950915
     },
     "genel": {
-      "documents": 3,
-      "tokens": 1391
+      "documents": 480,
+      "tokens": 237188
     },
     "graflar": {
-      "documents": 86,
-      "tokens": 272266
+      "documents": 3062,
+      "tokens": 2205750
     },
     "hash_tablolari": {
-      "documents": 37,
-      "tokens": 101468
+      "documents": 539,
+      "tokens": 509150
     },
     "karmasiklik_analizi": {
-      "documents": 33,
-      "tokens": 95810
+      "documents": 3020,
+      "tokens": 1968348
     },
     "ozyineleme_ve_dp": {
-      "documents": 44,
-      "tokens": 171115
+      "documents": 986,
+      "tokens": 884760
     },
     "siralama_ve_arama": {
-      "documents": 147,
-      "tokens": 279831
+      "documents": 1779,
+      "tokens": 1454961
     },
     "yigin_ve_kuyruk": {
-      "documents": 30,
-      "tokens": 91239
+      "documents": 376,
+      "tokens": 374114
     }
   },
   "splits": {
     "train": {
-      "documents": 470,
-      "tokens": 1199337,
-      "chars": 4939124
+      "documents": 10958,
+      "tokens": 8568754,
+      "chars": 32670472
     },
     "validation": {
-      "documents": 58,
-      "tokens": 177085,
-      "chars": 721335
+      "documents": 1370,
+      "tokens": 1099994,
+      "chars": 4174403
     },
     "test": {
-      "documents": 58,
-      "tokens": 136144,
-      "chars": 562913
+      "documents": 1370,
+      "tokens": 1064064,
+      "chars": 4043583
     }
   },
   "tokens": {
@@ -158,41 +231,41 @@
     "tokenizer_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
     "add_special_tokens": false,
     "overall": {
-      "documents": 586,
-      "total": 1512566,
-      "min": 106,
-      "median": 1564.0,
-      "mean": 2581.2,
-      "p95": 8143.5,
+      "documents": 13698,
+      "total": 10732812,
+      "min": 34,
+      "median": 545.5,
+      "mean": 783.5,
+      "p95": 2038.3,
       "max": 33370
     },
     "by_split": {
       "train": {
-        "documents": 470,
-        "total": 1199337,
-        "min": 106,
-        "median": 1522.0,
-        "mean": 2551.8,
-        "p95": 8086.5,
+        "documents": 10958,
+        "total": 8568754,
+        "min": 34,
+        "median": 545.0,
+        "mean": 782.0,
+        "p95": 2038.3,
         "max": 33370
       },
       "validation": {
-        "documents": 58,
-        "total": 177085,
-        "min": 226,
-        "median": 1946.5,
-        "mean": 3053.2,
-        "p95": 8293.8,
+        "documents": 1370,
+        "total": 1099994,
+        "min": 82,
+        "median": 555.0,
+        "mean": 802.9,
+        "p95": 2049.8,
         "max": 21380
       },
       "test": {
-        "documents": 58,
-        "total": 136144,
-        "min": 136,
-        "median": 1552.5,
-        "mean": 2347.3,
-        "p95": 7208.0,
-        "max": 9031
+        "documents": 1370,
+        "total": 1064064,
+        "min": 106,
+        "median": 541.0,
+        "mean": 776.7,
+        "p95": 2003.4,
+        "max": 9438
       }
     },
     "long_doc_warning_tokens": 80000,
@@ -261,6 +334,18 @@
         "metadata_ok": 146
       },
       "all_ok": 135
+    },
+    "corpus_v2": {
+      "reviewed": 138,
+      "checks": {
+        "readable": 138,
+        "in_domain": 135,
+        "extraction_ok": 138,
+        "header_footer_clean": 138,
+        "no_broken_chars": 138,
+        "metadata_ok": 132
+      },
+      "all_ok": 130
     },
     "instruction": {
       "reviewed": 200,

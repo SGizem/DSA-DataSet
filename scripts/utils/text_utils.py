@@ -30,7 +30,8 @@ RULES = [
      "Sayfa başlığı ve alt bilgisi. Yalnızca sayfa kenarı: gövdede tekrar eden satırlar sözde kod "
      "('mark v') ve formül parçasıdır ('∑')"),
     ("R5", "config.clean.boilerplate_lines ile tam eşleşen satırlar silinir", "Site menüsü ve navigasyon"),
-    ("R8", "Vikipedi'de sondaki kaynakça bölümleri (References, See also, Kaynakça, Dış bağlantılar ...) silinir; "
+    ("R8", "Vikipedi, Wikibooks ve cp-algorithms sayfalarında (config.clean.reference_section_domains) sondaki "
+           "kaynakça bölümleri (References, See also, Kaynakça, Dış bağlantılar, Practice Problems ...) silinir; "
            "kesim noktasından sonra düzyazı paragraf varsa o noktadan kesilmez. Ayrıca kesilmeyen yerlerde kalan "
            "dipnot girdileri (Vikipedi'nin geri bağlantı işareti '↑' ile başlayan satırlar) silinir",
      "Bilgi taşımayan kaynak ve bağlantı listeleri. Düzyazı denetimi: bazı maddelerde kaynakça başlığından "
@@ -48,8 +49,18 @@ RULES = [
     ("R7", "Kod olmayan satırlarda ardışık boşluk/tab tek boşluğa iner, satır sonu boşlukları silinir "
            "(satır başı girintisi korunur); 3+ boş satır 2'ye iner",
      "PDF sütun hizalamasından kalan boşluklar. Girinti iç içe liste ve sözde kod yapısını taşır"),
+    ("R10", "E-posta adresleri [email] ile değiştirilir. Örnek için ayrılmış alan adları (RFC 2606: "
+            "example.com/.net/.org, .example, .test, .invalid, .localhost) korunur. Kod dokümanlarına da uygulanır",
+     "Kişisel iletişim bilgisi corpus'a girmesin (Vize Rehberi §4): kod dosyası başlıklarında yazar adresi, "
+     "soru-cevap gönderilerinde kullanıcı adresi. Ayrılmış alan adları kimseye ait değildir; e-posta doğrulama "
+     "kodunun test verisidir"),
+    ("R11", "Yerel dosya yollarındaki kullanıcı adı [user] ile değiştirilir (C:\\Users\\ad, /home/ad, /Users/ad); "
+            "file:/// adresleri bütünüyle [local-path] olur. Kod dokümanlarına da uygulanır",
+     "Kişisel veri corpus'a girmesin (Vize Rehberi §4): soru-cevap gönderilerinde kullanıcılar kendi bilgisayarlarındaki "
+     "yolu yapıştırmış; yol kullanıcı adı, çalışan numarası ya da kurum adı taşıyabiliyor. Yolun geri kalanı "
+     "(klasör yapısı, dosya adı) sorunun anlaşılması için kalır; file:/// adresinin tamamı yerel klasör adlarıdır"),
 ]
-CODE_ONLY_RULES = {"R2"}  # source_type=code dokümanlara yalnızca R2 uygulanır (FAZ 3 kararı)
+CODE_ONLY_RULES = {"R2", "R10", "R11"}  # source_type=code dokümanlara yalnızca bunlar uygulanır (FAZ 3 kararı + R10, R11)
 
 # --- is_code_like -------------------------------------------------------------------------------
 # Temel liste + sözde kodda atama okları (← :=). Kod benzeri satır R4, R6, R7'den muaftır.
@@ -326,6 +337,36 @@ def r7_whitespace(text: str) -> str:
     return re.sub(r"\n{4,}", "\n\n\n", "\n".join(out)).strip("\n") + "\n"
 
 
+# --- R10 ----------------------------------------------------------------------------------------
+EMAIL = re.compile(r"(?<![\w.%+-])[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})(?![\w-])")
+RESERVED_EMAIL_DOMAINS = ("example.com", "example.net", "example.org")
+RESERVED_EMAIL_TLDS = ("example", "test", "invalid", "localhost")
+
+
+def is_reserved_email_domain(domain: str) -> bool:
+    d = domain.lower()
+    return any(d == r or d.endswith("." + r) for r in RESERVED_EMAIL_DOMAINS) or \
+        d.rsplit(".", 1)[-1] in RESERVED_EMAIL_TLDS
+
+
+def r10_email(text: str) -> str:
+    return EMAIL.sub(lambda m: m.group(0) if is_reserved_email_domain(m.group(1)) else "[email]", text)
+
+
+# --- R11 ----------------------------------------------------------------------------------------
+LOCAL_FILE_URL = re.compile(r"file:///[^\s<>\"')\]]+")
+# Sürücü harfinden sonra Users klasörü; ayırıcı \, \\ (kaçışlı) ya da /.
+WINDOWS_USER_DIR = re.compile(r"(?<![\w])([A-Za-z]:(?:\\{1,2}|/)Users(?:\\{1,2}|/))([^\\/\s\"'<>]+)")
+# /home/ad ve /Users/ad; önünde harf, nokta ya da / olmamalı ki https://site.com/home/... gibi URL yolları eşleşmesin.
+UNIX_USER_DIR = re.compile(r"(?<![\w.:/~-])(/(?:home|Users)/)([A-Za-z0-9._-]+)")
+
+
+def r11_local_paths(text: str) -> str:
+    text = LOCAL_FILE_URL.sub("[local-path]", text)
+    text = WINDOWS_USER_DIR.sub(lambda m: m.group(1) + "[user]", text)
+    return UNIX_USER_DIR.sub(lambda m: m.group(1) + "[user]", text)
+
+
 # --- Hepsi bir arada -------------------------------------------------------------------------
 def clean_text(text: str, source_type: str, url: str, cfg: dict[str, Any],
                vocabulary: Counter) -> tuple[str, dict[str, int], set[str]]:
@@ -344,6 +385,8 @@ def clean_text(text: str, source_type: str, url: str, cfg: dict[str, Any],
 
     if source_type == "code":
         step("R2", r2_control)
+        step("R10", r10_email)
+        step("R11", r11_local_paths)
         return text, removed, changed
 
     step("R1", r1_unicode)
@@ -359,4 +402,6 @@ def clean_text(text: str, source_type: str, url: str, cfg: dict[str, Any],
         step("R9", r9_join_short_runs, c["short_line_max_chars"], c["short_line_run_min"])
     step("R6", r6_hyphenation, vocabulary)
     step("R7", r7_whitespace)
+    step("R10", r10_email)
+    step("R11", r11_local_paths)
     return text, removed, changed

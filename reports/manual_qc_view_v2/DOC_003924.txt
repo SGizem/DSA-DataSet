@@ -1,0 +1,49 @@
+document_id: DOC_003924
+title: Huffman Coding vs LZW Algorithm
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/50305
+language: en
+document_type: soru_cevap
+publication_year: 2015
+subtopic: agaclar
+split: train
+char_count: 2932
+token_count: 691
+
+===== BAŞ (ilk 1500 karakter) =====
+Huffman Coding vs LZW Algorithm
+
+I'm trying to understand comparisons between the two. Is there ever a case where is it better to use Huffman Coding over LZW? Could the compression ratio for Huffman ever surpass that of LZW?
+
+Thanks!
+
+Answer:
+In a gist LZW is about frequency of repetitions and Huffman is about frequency of single byte occurrence.
+
+Take the string 123123123.
+
+(The following is an oversimplification but will make the point) LZW will identify that 123 is repeated three times and essentially create a dictionary of codes for sequences. It will esentially say when I say A I mean 123 here is AAA (or three bytes).
+
+Huffman will detect the frequency of bytes (let's assume the text above is ASCII or UTF-8 (which will make ABC all single byte code points), so A=3, B=3, C=3 and there are no other items, so I can use 1.5 bits (well a 1 and 2 bit combo) to represent all characters. So let's say A=0, B=10, C=11. Huffman will encode the text ABCABCABC as (in bits) 010110101101011 (or 15 bits) or since we are usually limited to bytes 2 bytes.
+
+What if we used Huffman on the LZW result?
+
+Well AAA can be represented with a single bit (Let's choose 0) so 000 (3 bits or 1 byte rounding up).
+
+The unfortunate part here is that Huffman and LZW require some info to decode so it won't quite be as awesome as sending a 0 and saying go decode with Huffman, then LZW, but in essence this combination results in very good compression results with real-world payloads that aren't already compr
+
+===== ORTA (1466. karakterden 700 karakter) =====
+payloads that aren't already compressed (A JPG or ZIP file is unlikely to be compressible with this, but a .docx, xml doc, txt file, etc (the longer and more verbose and repetitive the better) will do. awesome!
+
+If you look at the characteristics of the algorithms and have awareness of the data you will see that order of algorithms and repetition may well make a difference. Think of a doc 1TB in size of all "A"s and apply the above and think what would do better. Frankly a naive SingleByteUsageEncoder would do best as the minimal info here is what char how many times. Huffman would max out at approximately 1/8 (1 byte to one bit) LZW would do muuuuuuuch better. However if you had a doc with 
+
+===== SON (son 500 karakter) =====
+t best performance).
+
+Answer:
+LZW is dictionary-based - as it encodes the input data, it achieves compression by replacing sub-strings that have occurred previously with references into the dictionary.
+
+If phrases do not repeat (the data is a stream of symbols in more or less random order), LZW isn't going to be able to compress the data very well.
+
+By contrast, Huffman Coding could still compress the data significantly if certain symbols (characters or bytes) occur more frequently than others.
+

@@ -1,0 +1,61 @@
+document_id: DOC_007257
+title: What is the complexity of comparing point sequences?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/93596
+language: en
+document_type: soru_cevap
+publication_year: 2018
+subtopic: ozyineleme_ve_dp
+split: train
+char_count: 3975
+token_count: 1104
+
+===== BAŞ (ilk 1500 karakter) =====
+What is the complexity of comparing point sequences?
+
+Given two sorted arrays of floating point numbers $X$ and $Y$, we can define the S-distance as follows. The S-distance is defined as the minimum cost associated with the transformation of one point pattern $X$ into a pattern $Y$ by deleting, adding, and moving points (that is adding a constant to all points). The cost of a transformation is:
+
+$$p_d|X_{delete}| + p_a|X_{add}| + p_m d$$
+
+where $p_a$, $p_d$ and $p_m$ are parameters and $X_{delete}$ and $X_{add}$ are subsets of $X$ that are deleted and added.  $|X_{delete}|$, for example,  is the number of elements in $|X_{delete}|$ and not the sum of the values. $d$ is the value that we are adding to all the points in the sequence $X$.
+
+For example, say $X = (1,2,3)$ and $Y = (2,4)$ then one possible transformation of $X$ into $Y$ has cost $p_d + p_m$ as we can delete $2$ from $X$ and then increase both the points in $X$ by $1$ to make $(2,4)$ (so $d = 1$).
+
+By adding a point I mean inserting a new point into the array.
+
+I am trying to work out what the complexity of computing this distance
+is. It is not obvious to me how to do this by dynamic programming for
+example.
+
+@Gassa gives a solution using $O(n^2)$ hash function calls. Is there a simple dynamic programming (or other) solution that doesn't require any hash function calls at all?
+
+Answer:
+Here's a start: an upper bound is $O(n^3)$.
+
+Note that we need either $0$ or $1$ moves: any two moves could be expressed as one.
+Fur
+
+===== ORTA (1987. karakterden 700 karakter) =====
+ hash table in $O(n)$, iterate over all $X_u$ and search for them in the hash table in $O(n)$ total.
+
+Here's a speedup to $O(n^2)$.
+
+Consider all possible $n^2$ move distances: each "$X_i$ to $Y_j$" produces a distance.
+Some of the distances may turn out to be the same.
+In your example of $X = (1, 2, 3)$ and $Y = (2, 4)$, the $X_1 \to Y_1$ and $X_3 \to Y_2$ produce the same distance of $2$.
+So, in the end, each distance will have several pairs associated with it.
+
+Now, we will need all $X_i$ to be different, and all $Y_j$ to be different.
+Then, if a distance $d$ has $r$ pairs associated with it, all $X_i$ in these pairs are pairwise different, and all $Y_j$ in these pairs are also pairwise d
+
+===== SON (son 500 karakter) =====
+}$.
+
+It may be possible to handle the case when the sequences can contain equal elements, but the details look cumbersome.
+
+All this assumes $O(1)$ performance of hash sets and hash maps.
+If that is a problem, at the very least, we can add logarithms and use tree sets and tree maps, respectively.
+
+Also, the solution does not address precision loss for floating point operations.
+For example, the implementation may use integers, by multiplying the given floating point values values by a constant.
+

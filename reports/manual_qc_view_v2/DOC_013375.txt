@@ -1,0 +1,107 @@
+document_id: DOC_013375
+title: depth_first_search_with_stack.cpp
+source_name: thealgorithms_cpp
+url: https://github.com/TheAlgorithms/C-Plus-Plus/blob/b58abebbdbbdcd632280bd56fca862b0721a0788/graph/depth_first_search_with_stack.cpp
+language: code
+document_type: kod
+publication_year: 
+subtopic: yigin_ve_kuyruk
+split: train
+char_count: 6460
+token_count: 1791
+
+===== BAŞ (ilk 1500 karakter) =====
+/**
+ *
+ * @file
+ * @brief [Depth First Search Algorithm using Stack
+ * (Depth First Search Algorithm)](https://en.wikipedia.org/wiki/Depth-first_search)
+ *
+ * @author [Ayaan Khan](http://github.com/ayaankhan98)
+ * @author [Saurav Uppoor](https://github.com/sauravUppoor)
+ *
+ * @details
+ * Depth First Search also quoted as DFS is a Graph Traversal Algorithm.
+ * Time Complexity O(|V| + |E|) where V is number of vertices and E
+ * is number of edges in graph.
+ *
+ * Application of Depth First Search are
+ *
+ * 1. Finding connected components
+ * 2. Finding 2-(edge or vertex)-connected components.
+ * 3. Finding 3-(edge or vertex)-connected components.
+ * 4. Finding the bridges of a graph.
+ * 5. Generating words in order to plot the limit set of a group.
+ * 6. Finding strongly connected components.
+ *
+ * <h4>Working</h4>
+ * 1. Mark all vertices as unvisited (colour it WHITE).
+ * 2. Push starting vertex into the stack and colour it GREY.
+ * 3. Once a node is popped out of the stack and is coloured GREY, we colour it BLACK.
+ * 4. Push all its neighbours which are not coloured BLACK.
+ * 5. Repeat steps 4 and 5 until the stack is empty.
+ */
+
+#include <iostream> 	 /// for IO operations
+#include <stack>    	 /// header for std::stack
+#include <vector>   	 /// header for std::vector
+#include <cassert>  	 /// header for preprocessor macro assert() 
+#include <limits>   	 /// header for limits of integral types
+
+constexpr int WHITE = 0; /// indicates the node hasn't been explored
+constexpr int G
+
+===== ORTA (3230. karakterden 700 karakter) =====
+       stack.pop();
+
+        if (checked[act] == GREY) {
+            /// push the node to the final result vector
+            traversed_path.push_back(act + 1);
+
+            /// exploring the neighbours of the current node
+            for (auto it : graph[act]) {
+                stack.push(it);
+                if (checked[it] != BLACK) {
+                    checked[it] = GREY;
+                }
+            }
+            checked[act] = BLACK;  /// Node has been explored
+        }
+    }
+    return traversed_path;
+}
+}  // namespace depth_first_search
+}  // namespace graph
+
+/**
+ * Self-test implementations
+ * @returns none
+ */
+static void tests() {
+	size_t start_pos;
+
+	/// Test 1
+	std::cout << "
+
+===== SON (son 500 karakter) =====
+ which have edges between them : " << std::endl;
+	while (edges--) {
+		size_t u = 0, v = 0;
+		std::cin >> u >> v;
+		graph::depth_first_search::addEdge(&adj, u, v);
+	}
+
+    /// taking input for the starting position
+    std::cout << "Enter the starting vertex [1,n]: " << std::endl;
+	std::cin >> start_pos;
+	start_pos -= 1;
+	traversal = graph::depth_first_search::dfs(adj, start_pos);
+
+    /// Printing the order of traversal
+    for (auto x : traversal) {
+		std::cout << x << ' ';
+	}
+
+    return 0;
+}
+

@@ -1,1 +1,204 @@
 ﻿cluster_id,document_id,kept,jaccard,match_type,source,title
+E001,DOC_000036,yes,,exact,thealgorithms_python,dynamic_array.py
+E001,DOC_014165,no (DOC_000036),1.0,exact,thealgorithms_python_ek,dynamic_array.py
+E002,DOC_000037,yes,,exact,thealgorithms_python,gas_station.py
+E002,DOC_014168,no (DOC_000037),1.0,exact,thealgorithms_python_ek,gas_station.py
+E003,DOC_000038,yes,,exact,thealgorithms_python,index_2d_array_in_1d.py
+E003,DOC_014169,no (DOC_000038),1.0,exact,thealgorithms_python_ek,index_2d_array_in_1d.py
+E004,DOC_000039,yes,,exact,thealgorithms_python,median_two_array.py
+E004,DOC_014171,no (DOC_000039),1.0,exact,thealgorithms_python_ek,median_two_array.py
+E005,DOC_000040,yes,,exact,thealgorithms_python,pairwise_iteration.py
+E005,DOC_014176,no (DOC_000040),1.0,exact,thealgorithms_python_ek,pairwise_iteration.py
+E006,DOC_000041,yes,,exact,thealgorithms_python,prefix_sum.py
+E006,DOC_014178,no (DOC_000041),1.0,exact,thealgorithms_python_ek,prefix_sum.py
+E007,DOC_000042,yes,,exact,thealgorithms_python,set_matrix_zeroes.py
+E007,DOC_014182,no (DOC_000042),1.0,exact,thealgorithms_python_ek,set_matrix_zeroes.py
+E008,DOC_000043,yes,,exact,thealgorithms_python,avl_tree.py
+E008,DOC_014185,no (DOC_000043),1.0,exact,thealgorithms_python_ek,avl_tree.py
+E009,DOC_000044,yes,,exact,thealgorithms_python,binary_tree_mirror.py
+E009,DOC_014190,no (DOC_000044),1.0,exact,thealgorithms_python_ek,binary_tree_mirror.py
+E010,DOC_000045,yes,,exact,thealgorithms_python,binary_tree_path_sum.py
+E010,DOC_014192,no (DOC_000045),1.0,exact,thealgorithms_python_ek,binary_tree_path_sum.py
+E011,DOC_000046,yes,,exact,thealgorithms_python,binary_tree_traversals.py
+E011,DOC_014193,no (DOC_000046),1.0,exact,thealgorithms_python_ek,binary_tree_traversals.py
+E012,DOC_000047,yes,,exact,thealgorithms_python,diameter_of_binary_tree.py
+E012,DOC_014194,no (DOC_000047),1.0,exact,thealgorithms_python_ek,diameter_of_binary_tree.py
+E013,DOC_000048,yes,,exact,thealgorithms_python,inorder_tree_traversal_2022.py
+E013,DOC_014200,no (DOC_000048),1.0,exact,thealgorithms_python_ek,inorder_tree_traversal_2022.py
+E014,DOC_000049,yes,,exact,thealgorithms_python,mirror_binary_tree.py
+E014,DOC_014208,no (DOC_000049),1.0,exact,thealgorithms_python_ek,mirror_binary_tree.py
+E015,DOC_000050,yes,,exact,thealgorithms_python,treap.py
+E015,DOC_014218,no (DOC_000050),1.0,exact,thealgorithms_python_ek,treap.py
+E016,DOC_000051,yes,,exact,thealgorithms_python,wavelet_tree.py
+E016,DOC_014219,no (DOC_000051),1.0,exact,thealgorithms_python_ek,wavelet_tree.py
+E017,DOC_000052,yes,,exact,thealgorithms_python,bloom_filter.py
+E017,DOC_014222,no (DOC_000052),1.0,exact,thealgorithms_python_ek,bloom_filter.py
+E018,DOC_000054,yes,,exact,thealgorithms_python,test_hash_map.py
+E018,DOC_014228,no (DOC_000054),1.0,exact,thealgorithms_python_ek,test_hash_map.py
+E019,DOC_000055,yes,,exact,thealgorithms_python,min_heap.py
+E019,DOC_014233,no (DOC_000055),1.0,exact,thealgorithms_python_ek,min_heap.py
+E020,DOC_000056,yes,,exact,thealgorithms_python,randomized_heap.py
+E020,DOC_014234,no (DOC_000056),1.0,exact,thealgorithms_python_ek,randomized_heap.py
+E021,DOC_000057,yes,,exact,thealgorithms_python,skew_heap.py
+E021,DOC_014235,no (DOC_000057),1.0,exact,thealgorithms_python_ek,skew_heap.py
+E022,DOC_000058,yes,,exact,thealgorithms_python,kd_node.py
+E022,DOC_014239,no (DOC_000058),1.0,exact,thealgorithms_python_ek,kd_node.py
+E023,DOC_000059,yes,,exact,thealgorithms_python,test_kdtree.py
+E023,DOC_014241,no (DOC_000059),1.0,exact,thealgorithms_python_ek,test_kdtree.py
+E024,DOC_000060,yes,,exact,thealgorithms_python,from_sequence.py
+E024,DOC_014247,no (DOC_000060),1.0,exact,thealgorithms_python_ek,from_sequence.py
+E025,DOC_000061,yes,,exact,thealgorithms_python,kth_element_from_end.py
+E025,DOC_014250,no (DOC_000061),1.0,exact,thealgorithms_python_ek,kth_element_from_end.py
+E026,DOC_000062,yes,,exact,thealgorithms_python,middle_element_of_linked_list.py
+E026,DOC_014253,no (DOC_000062),1.0,exact,thealgorithms_python_ek,middle_element_of_linked_list.py
+E027,DOC_000063,yes,,exact,thealgorithms_python,print_reverse.py
+E027,DOC_014255,no (DOC_000063),1.0,exact,thealgorithms_python_ek,print_reverse.py
+E028,DOC_000064,yes,,exact,thealgorithms_python,rotate_to_the_right.py
+E028,DOC_014258,no (DOC_000064),1.0,exact,thealgorithms_python_ek,rotate_to_the_right.py
+E029,DOC_000065,yes,,exact,thealgorithms_python,swap_nodes.py
+E029,DOC_014262,no (DOC_000065),1.0,exact,thealgorithms_python_ek,swap_nodes.py
+E030,DOC_000066,yes,,exact,thealgorithms_python,monotonic_queue.py
+E030,DOC_014268,no (DOC_000066),1.0,exact,thealgorithms_python_ek,monotonic_queue.py
+E031,DOC_000067,yes,,exact,thealgorithms_python,largest_rectangle_histogram.py
+E031,DOC_014278,no (DOC_000067),1.0,exact,thealgorithms_python_ek,largest_rectangle_histogram.py
+E032,DOC_000068,yes,,exact,thealgorithms_python,lexicographical_numbers.py
+E032,DOC_014279,no (DOC_000068),1.0,exact,thealgorithms_python_ek,lexicographical_numbers.py
+E033,DOC_000069,yes,,exact,thealgorithms_python,postfix_evaluation.py
+E033,DOC_014281,no (DOC_000069),1.0,exact,thealgorithms_python_ek,postfix_evaluation.py
+E034,DOC_000070,yes,,exact,thealgorithms_python,postfix_to_infix_conversion.py
+E034,DOC_014282,no (DOC_000070),1.0,exact,thealgorithms_python_ek,postfix_to_infix_conversion.py
+E035,DOC_000071,yes,,exact,thealgorithms_python,prefix_evaluation.py
+E035,DOC_014283,no (DOC_000071),1.0,exact,thealgorithms_python_ek,prefix_evaluation.py
+E036,DOC_000072,yes,,exact,thealgorithms_python,stack.py
+E036,DOC_014284,no (DOC_000072),1.0,exact,thealgorithms_python_ek,stack.py
+E037,DOC_000073,yes,,exact,thealgorithms_python,stock_span_problem.py
+E037,DOC_014289,no (DOC_000073),1.0,exact,thealgorithms_python_ek,stock_span_problem.py
+E038,DOC_000074,yes,,exact,thealgorithms_python,suffix_tree.py
+E038,DOC_014291,no (DOC_000074),1.0,exact,thealgorithms_python_ek,suffix_tree.py
+E039,DOC_000075,yes,,exact,thealgorithms_python,trie.py
+E039,DOC_014295,no (DOC_000075),1.0,exact,thealgorithms_python_ek,trie.py
+E040,DOC_000076,yes,,exact,thealgorithms_python,all_construct.py
+E040,DOC_014430,no (DOC_000076),1.0,exact,thealgorithms_python_ek,all_construct.py
+E041,DOC_000077,yes,,exact,thealgorithms_python,bitmask.py
+E041,DOC_014431,no (DOC_000077),1.0,exact,thealgorithms_python_ek,bitmask.py
+E042,DOC_000078,yes,,exact,thealgorithms_python,combination_sum_iv.py
+E042,DOC_014434,no (DOC_000078),1.0,exact,thealgorithms_python_ek,combination_sum_iv.py
+E043,DOC_000079,yes,,exact,thealgorithms_python,edit_distance.py
+E043,DOC_014435,no (DOC_000079),1.0,exact,thealgorithms_python_ek,edit_distance.py
+E044,DOC_000080,yes,,exact,thealgorithms_python,egg_dropping.py
+E044,DOC_014436,no (DOC_000080),1.0,exact,thealgorithms_python_ek,egg_dropping.py
+E045,DOC_000081,yes,,exact,thealgorithms_python,factorial.py
+E045,DOC_014437,no (DOC_000081),1.0,exact,thealgorithms_python_ek,factorial.py
+E046,DOC_000082,yes,,exact,thealgorithms_python,iterating_through_submasks.py
+E046,DOC_014443,no (DOC_000082),1.0,exact,thealgorithms_python_ek,iterating_through_submasks.py
+E047,DOC_000083,yes,,exact,thealgorithms_python,knapsack.py
+E047,DOC_014444,no (DOC_000083),1.0,exact,thealgorithms_python_ek,knapsack.py
+E048,DOC_000084,yes,,exact,thealgorithms_python,longest_common_subsequence.py
+E048,DOC_014446,no (DOC_000084),1.0,exact,thealgorithms_python_ek,longest_common_subsequence.py
+E049,DOC_000085,yes,,exact,thealgorithms_python,max_product_subarray.py
+E049,DOC_014456,no (DOC_000085),1.0,exact,thealgorithms_python_ek,max_product_subarray.py
+E050,DOC_000086,yes,,exact,thealgorithms_python,minimum_squares_to_represent_a_number.py
+E050,DOC_014463,no (DOC_000086),1.0,exact,thealgorithms_python_ek,minimum_squares_to_represent_a_number.py
+E051,DOC_000088,yes,,exact,thealgorithms_python,palindrome_partitioning.py
+E051,DOC_014468,no (DOC_000088),1.0,exact,thealgorithms_python_ek,palindrome_partitioning.py
+E052,DOC_000089,yes,,exact,thealgorithms_python,trapped_water.py
+E052,DOC_014475,no (DOC_000089),1.0,exact,thealgorithms_python_ek,trapped_water.py
+E053,DOC_000090,yes,,exact,thealgorithms_python,viterbi.py
+E053,DOC_014477,no (DOC_000090),1.0,exact,thealgorithms_python_ek,viterbi.py
+E054,DOC_000092,yes,,exact,thealgorithms_python,articulation_points.py
+E054,DOC_014370,no (DOC_000092),1.0,exact,thealgorithms_python_ek,articulation_points.py
+E055,DOC_000093,yes,,exact,thealgorithms_python,basic_graphs.py
+E055,DOC_014371,no (DOC_000093),1.0,exact,thealgorithms_python_ek,basic_graphs.py
+E056,DOC_000094,yes,,exact,thealgorithms_python,bi_directional_dijkstra.py
+E056,DOC_014373,no (DOC_000094),1.0,exact,thealgorithms_python_ek,bi_directional_dijkstra.py
+E057,DOC_000095,yes,,exact,thealgorithms_python,breadth_first_search_2.py
+E057,DOC_014379,no (DOC_000095),1.0,exact,thealgorithms_python_ek,breadth_first_search_2.py
+E058,DOC_000096,yes,,exact,thealgorithms_python,breadth_first_search_shortest_path_2.py
+E058,DOC_014381,no (DOC_000096),1.0,exact,thealgorithms_python_ek,breadth_first_search_shortest_path_2.py
+E059,DOC_000097,yes,,exact,thealgorithms_python,breadth_first_search_zero_one_shortest_path.py
+E059,DOC_014382,no (DOC_000097),1.0,exact,thealgorithms_python_ek,breadth_first_search_zero_one_shortest_path.py
+E060,DOC_000098,yes,,exact,thealgorithms_python,connected_components.py
+E060,DOC_014385,no (DOC_000098),1.0,exact,thealgorithms_python_ek,connected_components.py
+E061,DOC_000099,yes,,exact,thealgorithms_python,directed_and_undirected_weighted_graph.py
+E061,DOC_014394,no (DOC_000099),1.0,exact,thealgorithms_python_ek,directed_and_undirected_weighted_graph.py
+E062,DOC_000101,yes,,exact,thealgorithms_python,even_tree.py
+E062,DOC_014396,no (DOC_000101),1.0,exact,thealgorithms_python_ek,even_tree.py
+E063,DOC_000103,yes,,exact,thealgorithms_python,graph_adjacency_matrix.py
+E063,DOC_014400,no (DOC_000103),1.0,exact,thealgorithms_python_ek,graph_adjacency_matrix.py
+E064,DOC_000104,yes,,exact,thealgorithms_python,tarjans_scc.py
+E064,DOC_014423,no (DOC_000104),1.0,exact,thealgorithms_python_ek,tarjans_scc.py
+E065,DOC_000105,yes,,exact,thealgorithms_python,travelling_salesman_problem.py
+E065,DOC_014428,no (DOC_000105),1.0,exact,thealgorithms_python_ek,travelling_salesman_problem.py
+E066,DOC_000107,yes,,exact,thealgorithms_python,binary_tree_traversal.py
+E066,DOC_014355,no (DOC_000107),1.0,exact,thealgorithms_python_ek,binary_tree_traversal.py
+E067,DOC_000108,yes,,exact,thealgorithms_python,double_linear_search.py
+E067,DOC_014356,no (DOC_000108),1.0,exact,thealgorithms_python_ek,double_linear_search.py
+E068,DOC_000109,yes,,exact,thealgorithms_python,double_linear_search_recursion.py
+E068,DOC_014357,no (DOC_000109),1.0,exact,thealgorithms_python_ek,double_linear_search_recursion.py
+E069,DOC_000110,yes,,exact,thealgorithms_python,exponential_search.py
+E069,DOC_014358,no (DOC_000110),1.0,exact,thealgorithms_python_ek,exponential_search.py
+E070,DOC_000111,yes,,exact,thealgorithms_python,jump_search.py
+E070,DOC_014362,no (DOC_000111),1.0,exact,thealgorithms_python_ek,jump_search.py
+E071,DOC_000112,yes,,exact,thealgorithms_python,linear_search.py
+E071,DOC_014363,no (DOC_000112),1.0,exact,thealgorithms_python_ek,linear_search.py
+E072,DOC_000113,yes,,exact,thealgorithms_python,quick_select.py
+E072,DOC_014365,no (DOC_000113),1.0,exact,thealgorithms_python_ek,quick_select.py
+E073,DOC_000114,yes,,exact,thealgorithms_python,sentinel_linear_search.py
+E073,DOC_014366,no (DOC_000114),1.0,exact,thealgorithms_python_ek,sentinel_linear_search.py
+E074,DOC_000115,yes,,exact,thealgorithms_python,ternary_search.py
+E074,DOC_014368,no (DOC_000115),1.0,exact,thealgorithms_python_ek,ternary_search.py
+E075,DOC_000116,yes,,exact,thealgorithms_python,bead_sort.py
+E075,DOC_014297,no (DOC_000116),1.0,exact,thealgorithms_python_ek,bead_sort.py
+E076,DOC_000117,yes,,exact,thealgorithms_python,benchmark_sorts.py
+E076,DOC_014298,no (DOC_000117),1.0,exact,thealgorithms_python_ek,benchmark_sorts.py
+E077,DOC_000118,yes,,exact,thealgorithms_python,bogo_sort.py
+E077,DOC_014301,no (DOC_000118),1.0,exact,thealgorithms_python_ek,bogo_sort.py
+E078,DOC_000119,yes,,exact,thealgorithms_python,bubble_sort.py
+E078,DOC_014302,no (DOC_000119),1.0,exact,thealgorithms_python_ek,bubble_sort.py
+E079,DOC_000120,yes,,exact,thealgorithms_python,bubble_sort_recursive.py
+E079,DOC_014303,no (DOC_000120),1.0,exact,thealgorithms_python_ek,bubble_sort_recursive.py
+E080,DOC_000122,yes,,exact,thealgorithms_python,cycle_sort.py
+E080,DOC_014309,no (DOC_000122),1.0,exact,thealgorithms_python_ek,cycle_sort.py
+E081,DOC_000123,yes,,exact,thealgorithms_python,cyclic_sort.py
+E081,DOC_014310,no (DOC_000123),1.0,exact,thealgorithms_python_ek,cyclic_sort.py
+E082,DOC_000124,yes,,exact,thealgorithms_python,double_sort.py
+E082,DOC_014311,no (DOC_000124),1.0,exact,thealgorithms_python_ek,double_sort.py
+E083,DOC_000125,yes,,exact,thealgorithms_python,exchange_sort.py
+E083,DOC_014313,no (DOC_000125),1.0,exact,thealgorithms_python_ek,exchange_sort.py
+E084,DOC_000126,yes,,exact,thealgorithms_python,merge_sort.py
+E084,DOC_014323,no (DOC_000126),1.0,exact,thealgorithms_python_ek,merge_sort.py
+E085,DOC_000127,yes,,exact,thealgorithms_python,patience_sort.py
+E085,DOC_014329,no (DOC_000127),1.0,exact,thealgorithms_python_ek,patience_sort.py
+E086,DOC_000128,yes,,exact,thealgorithms_python,power_sort.py
+E086,DOC_014332,no (DOC_000128),1.0,exact,thealgorithms_python_ek,power_sort.py
+E087,DOC_000129,yes,,exact,thealgorithms_python,radix_sort.py
+E087,DOC_014335,no (DOC_000129),1.0,exact,thealgorithms_python_ek,radix_sort.py
+E088,DOC_000130,yes,,exact,thealgorithms_python,recursive_quick_sort.py
+E088,DOC_014338,no (DOC_000130),1.0,exact,thealgorithms_python_ek,recursive_quick_sort.py
+E089,DOC_000131,yes,,exact,thealgorithms_python,reversort.py
+E089,DOC_014340,no (DOC_000131),1.0,exact,thealgorithms_python_ek,reversort.py
+E090,DOC_000132,yes,,exact,thealgorithms_python,shell_sort.py
+E090,DOC_014342,no (DOC_000132),1.0,exact,thealgorithms_python_ek,shell_sort.py
+E091,DOC_000133,yes,,exact,thealgorithms_python,smoothsort.py
+E091,DOC_014345,no (DOC_000133),1.0,exact,thealgorithms_python_ek,smoothsort.py
+E092,DOC_000134,yes,,exact,thealgorithms_python,topological_sort.py
+E092,DOC_014350,no (DOC_000134),1.0,exact,thealgorithms_python_ek,topological_sort.py
+E093,DOC_000135,yes,,exact,thealgorithms_python,tree_sort.py
+E093,DOC_014351,no (DOC_000135),1.0,exact,thealgorithms_python_ek,tree_sort.py
+E094,DOC_000586,yes,,exact,wikipedia_en,Tree (abstract data type)
+E094,DOC_014850,no (DOC_000586),1.0,exact,wikipedia_en_ek,Tree (abstract data type)
+E094,DOC_014960,no (DOC_000586),1.0,exact,wikipedia_en_ek,Tree (abstract data type)
+E094,DOC_014973,no (DOC_000586),1.0,exact,wikipedia_en_ek,Tree (abstract data type)
+E094,DOC_015047,no (DOC_000586),1.0,exact,wikipedia_en_ek,Tree (abstract data type)
+E095,DOC_014900,yes,,exact,wikipedia_en_ek,Cycle (graph theory)
+E095,DOC_014908,no (DOC_014900),1.0,exact,wikipedia_en_ek,Cycle (graph theory)
+E096,DOC_014980,yes,,exact,wikipedia_en_ek,Locality-sensitive hashing
+E096,DOC_014981,no (DOC_014980),1.0,exact,wikipedia_en_ek,Locality-sensitive hashing
+N001,DOC_000106,yes,,near,thealgorithms_python,binary_search.py
+N001,DOC_014354,no (DOC_000106),0.9744,near,thealgorithms_python_ek,binary_search.py
+N002,DOC_000121,yes,,near,thealgorithms_python,bucket_sort.py
+N002,DOC_014304,no (DOC_000121),0.9564,near,thealgorithms_python_ek,bucket_sort.py
+N003,DOC_000239,yes,,near,wikipedia_en,B-tree
+N003,DOC_014843,no (DOC_000239),0.9861,near,wikipedia_en_ek,B-tree
+N004,DOC_000438,yes,,near,wikipedia_en,Median of medians
+N004,DOC_014860,no (DOC_000438),0.9047,near,wikipedia_en_ek,Median of medians

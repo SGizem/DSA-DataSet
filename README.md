@@ -14,7 +14,9 @@ Tasarım-I projem ("Ders Müfredatına Özel Fine-Tune Edilmiş SLM ve RAG Taban
 ## Final dönemi: modeller ve sonuçlar
 
 Final Rehberi'nin adımlarını sırayla izledim; her eğitimin ve ölçümün kaydı, ayarlardan saptığım yerler ve
-gerekçeleri [`experiments.md`](experiments.md)'de. Karşılaştırdığım dört sistem:
+gerekçeleri [`experiments.md`](experiments.md)'de. Bu bölümdeki modeller ve sonuçlar Domain Corpus v1.0 ile
+eğittiğim modellere ait; corpus'u v2.0'a genişlettim (aşağıda "Veri setleri") ve eğitimleri yeni corpus'la
+tekrarlıyorum. Karşılaştırdığım dört sistem:
 
 | Sistem | Model | Nasıl elde edildi |
 | --- | --- | --- |
@@ -203,6 +205,13 @@ kontrolün sonuçları `reports/quality_report.md` içinde. v1.0 özeti:
 | Ayrım | 470 / 58 / 58 doküman | 2.579 / 324 / 309 örnek |
 | Manuel kontrol | 150 doküman, iki tur: hepsi başarılı %65,3 → %90,0 | 200 örnek: hepsi başarılı %75,5, cevap doğru %91,5; başarısız 49 örnek setten çıkarıldı |
 
+Final döneminde corpus'u genişlettim. **Domain Corpus v2.0:** 17 kaynaktan 15.085 ham doküman, temizlik,
+filtre ve tekilleştirmeden sonra 13.698 doküman, 10.732.812 token (train 10.958 doküman / 8.568.754 token,
+validation 1.370 / 1.099.994, test 1.370 / 1.064.064). v1.0'ın 586 dokümanı aynı split'lerinde kaldı.
+Yeni kaynakların 150 dokümanlık örneklemi iki turda kontrol edildi: hepsi başarılı %81,3 → %94,2
+(`reports/quality_report_v2.md`). Instruction Dataset v1.0 değişmedi. Yeni kaynaklar, kapsam kuralları ve
+kontroller `DATASET_CARD.md` ve `experiments.md` (25.12.2026) içinde.
+
 ## Kaynaklar
 
 | Kaynak | Tür | Dil | Lisans |
@@ -235,7 +244,7 @@ Her aşama ayrı bir script; yollar ve eşikler `config/config.yaml` içinde, ra
 | `10_verify_instructions.py` | Otomatik kontroller + yargıç model |
 | `11_build_instruction_dataset.py` | Split mirası, id'ler, SFT biçimi; passage'ı corpus'tan silinmiş ve manuel kontrolde reddedilen örnekleri çıkarır |
 | `12_sample_for_manual_qc.py` | Manuel kalite kontrolü örneklemi ve okuma dosyaları |
-| `13_qc_report.py` | Doldurulmuş kontrol tablolarından kalite kontrol raporu (`reports/quality_report.md`); reddedilen örnekleri setten çıkarır |
+| `13_qc_report.py` | Doldurulmuş kontrol tablolarından kalite kontrol raporu (`reports/quality_report.md`; `--expansion` ile corpus v2.0 yeni kaynakları: `reports/quality_report_v2.md`); reddedilen instruction örneklerini setten çıkarır |
 | `run_all.py` | 01→08 (ve `--with-instruction` ile 09→11) sırasıyla; `--check-deliverables` teslim denetimi |
 
 Elenen her doküman ve örnek sebep koduyla `reports/exclusions.csv` içinde; denediklerim ve kararlarımın

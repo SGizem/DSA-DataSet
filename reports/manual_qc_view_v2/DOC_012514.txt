@@ -1,0 +1,83 @@
+document_id: DOC_012514
+title: is there an O(n^2) approach to this problem?
+source_name: cs_stackexchange
+url: https://cs.stackexchange.com/questions/155195
+language: en
+document_type: soru_cevap
+publication_year: 2022
+subtopic: ozyineleme_ve_dp
+split: train
+char_count: 2353
+token_count: 668
+
+===== BAŞ (ilk 1500 karakter) =====
+is there an O(n^2) approach to this problem?
+
+Given an array of N elements, I need to split it into k subarrays, where k can be between 2 <= k <= N. A sub-array's score is determined by:
+
+(left boundary point - right boundary point of the subarray)^2 + max(subarray).
+
+Left boundary point would be the index of the element and right boundary point would be the (index of the element + 1) if that makes sense. You can think of them as points where you split the array
+
+Find an algorithm in O(n^2) that calculates the sum of the scores of all subarrays such that it is the lowest possible score obtained.
+
+For example:
+
+array = [5,3,4,9,2,8]
+
+subarrays = [5,3], [4,9,2], [8]
+
+score of the first subarray = (2-0)^2 + (5) = 9
+
+score of the second subarray = (5-2)^2 + (9) = 18
+
+score of the third subarray = (6-5)^2 + (8) = 9
+
+sum of all the scores of all the subarrays = 36.
+
+What I tried to do:
+
+I tried to choose the partitions of the array such that: (left boundary point - right boundary point of the subarray)^2 < max(subarray) but also avoid k = N as they wont give me the lowest score (something i observed through trial and error).
+
+but I am not sure if that is right way to go about it. Thanks!
+
+Answer:
+Dynamic programming gives an $O(n^2)$ solution. Consider partitioning the array recursively to compute the scores of each possible partition. In particular, notice that
+
+$$
+OPT([a_1, ..., a_n]) = \min_t \text{score}([a_1, ..., a_t]) + OPT([a_{t+1}, ..., a_n])
+$$
+
+This naturally leads us to
+
+===== ORTA (1176. karakterden 700 karakter) =====
+ to go about it. Thanks!
+
+Answer:
+Dynamic programming gives an $O(n^2)$ solution. Consider partitioning the array recursively to compute the scores of each possible partition. In particular, notice that
+
+$$
+OPT([a_1, ..., a_n]) = \min_t \text{score}([a_1, ..., a_t]) + OPT([a_{t+1}, ..., a_n])
+$$
+
+This naturally leads us to a recursive approach.
+
+min_partition(arr, index):
+    if index == len(arr) - 1:
+        return 1 + arr[-1]
+    if dp[index] != max_int:
+        return dp[index]
+    score = max_int
+    for i in range(index+1, len(arr)):
+        score = min(score, (index-i)**2 + max(arr[index:i]) + min_partition(arr, i))
+    dp[index] = score
+    return score
+
+As a slight optimization to Na
+
+===== SON (son 500 karakter) =====
+ight optimization to Nathaniel's answer, a pre-processed data structure such as a sparse table can be created in $O(n \log(n))$ time and queried in $O(1)$ time to obtain $\max$ of any range. Asymptotically, however, the algorithm is still $O(n^2)$ since we solve each subproblem exactly once and each subproblem takes $O(n)$ time to solve. In particular,
+
+$$T(n) = \sum_{i=1}^n i = \frac{n(n+1)}{2} = O(n^2)$$
+(p.s. this is my first post, so I'd love feedback on how I can improve as a contributor!)
+

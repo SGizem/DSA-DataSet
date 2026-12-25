@@ -1,0 +1,47 @@
+document_id: DOC_014837
+title: Data Structures/Min and Max Heaps
+source_name: wikibooks_en
+url: https://en.wikibooks.org/wiki/Data_Structures%2FMin_and_Max_Heaps
+language: en
+document_type: ders_kitabi
+publication_year: 2021
+subtopic: agaclar
+split: train
+char_count: 7356
+token_count: 1763
+
+===== BAŞ (ilk 1500 karakter) =====
+Some definitions of a heap follow:
+A heap is an array , where there are parent child relationships, and the index of a child is 2 * parent index, or 2* parent index + 1 , and a child has an order after the parent, in some concrete ordering scheme injected by a client program of a heap. There is importance in maintaining the ordering n variant after the heap is changed. Some ( Sedgewick and Wayne), have coined the term "swim" and "sink", where maintenance of the invariant involves a invariant breaking item swimming up above children of lower ordering, and then sinking below any children of higher ordering, as there may be two children , so one can swim above a lower ordered child, and still have another child with higher ordering.
+A heap is an efficient semi-ordered data structure for storing a collection of orderable data. A min-heap supports two operations:
+  INSERT(heap, element)
+  element REMOVE_MIN(heap)
+(we discuss min-heaps, but there's no real difference between min and max heaps, except how the comparison is interpreted.)
+This chapter will refer exclusively to binary heaps, although different types of heaps exist. The term binary heap and heap are interchangeable in most cases. A heap can be thought of as a tree with parent and child. The main difference between a heap and a binary tree is the heap property. In order for a data structure to be considered a heap, it must satisfy the following condition (heap property):
+- If A and B are elements in the heap and B is a c
+
+===== ORTA (3678. karakterden 700 karakter) =====
+         minidx=RIGHT(i);
+        if(minidx!=i){
+            swap(arr[i],arr[minidx]);
+            i=minidx;            
+        }
+        else 
+            break;
+    }
+}
+Why does this work?
+   If there is only 1 element ,heapsize becomes 0, nothing in the array is valid.
+   If there are 2 elements , one min and other max, you replace min with max.
+   If there are 3 or more elements say n, you replace 0th element with n-1th element.
+   The heap property is destroyed. Choose the 2 children of root and check which is the minimum.
+   Choose the minimum between them, swap it. Now subtree with swapped child is loose heap property.
+   If no violations break.
+Inserting a value into the heap
+A simi
+
+===== SON (son 500 karakter) =====
+e been exhausted.
+(As an example of pipelining to fill up disc operational delays, there are twin output buffers, so that once an output buffer is full one gets written the disc while the other is being filled.)
+This paper showed that a priority heap is more straightforward than a binary tree, because elements are constantly being deleted, as well as added, as a queuing mechanism for a k way merge, and has practical application for sorting large sets of data that exceed internal memory storage.
+
