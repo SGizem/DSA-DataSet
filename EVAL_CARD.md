@@ -98,25 +98,33 @@ düşünme modu kapalı, rastgelelik yok (`do_sample=False`), en fazla 512 token
 gizledim (`eval/onceki_egitim/puanlama.csv`, kodlar C0001–C0300; `final/adim8_puanlama.py`). Hangi kodun hangi
 sisteme ait olduğu `eval/onceki_egitim/anahtar.csv`'de; puanlama bitene kadar açmadım. Corpus v2.0 ile yeniden
 eğittiğim S3 için yeni tabloyu seed 2027 ile ürettim (`eval/puanlama.csv`, anahtar `eval/anahtar.csv`): aynı seed
-eski tablonun sırasını aynen verirdi; yeni tabloda hiçbir cevap eski koduyla eşleşmiyor. Bu bölüm yeni puanlamadan
-sonra güncellenecek. Bilgi yetersizliği sorularının 30 satırı `dogru_ret_doldur` sütununda işaretli; bu, görev
+eski tablonun sırasını aynen verirdi; yeni tabloda hiçbir cevap eski koduyla eşleşmiyor. Bilgi yetersizliği sorularının 30 satırı `dogru_ret_doldur` sütununda işaretli; bu, görev
 türünü gösteriyor ama sistemi göstermiyor.
 
-**Puanlayan.** Projeyi tek başıma yürüttüğüm için 300 satırın hepsini ben puanladım (Sedef Gizem Orulluoğlu,
-17.12.2026); dolu tablo `eval/onceki_egitim/puanlama_dolu.csv`. Rehber'in grup kalibrasyonu (ilk 20 satırı birlikte puanlama)
-tek puanlayıcı olduğum için uygulayamadım. Ölçütleri her satırda aynı biçimde uygulamak için yazılı kurallar koydum:
+**Puanlayan.** Projeyi tek başıma yürüttüğüm için iki puanlamanın da 300 satırını ben puanladım (Sedef Gizem
+Orulluoğlu): ilk eğitim 17.12.2026 (`eval/onceki_egitim/puanlama_dolu.csv`), Corpus v2.0 ile eğitilen S3 26.12.2026
+(`eval/puanlama_dolu.csv`). İkinci puanlamada bir dil modelinden satır başına öneri aldım; her satırın puanını
+cevabı okuyarak ben verdim. Önerinin gerekçesi ve cevaptan alıntısı not sütununda "Öneri:" diye duruyor. Rehber'in
+grup kalibrasyonu (ilk 20 satırı birlikte puanlama) tek puanlayıcı olduğum için uygulayamadım. Ölçütleri her satırda
+aynı biçimde uygulamak için yazılı kurallar koydum:
 
 - Cevabın uzunluğu, başlıkları ve markdown biçimi puanı etkilemez; yalnızca referans cevapla tutarlılığa bakılır.
 - Yarıda kesilen ya da tekrara giren cevapta doğruluk için tekrardan önceki kısma bakılır, kapsam en fazla 2 olur.
-  Kesilen 137 S1 cevabının altısında kapsam 2'nin üstünde (C0076, C0087, C0188, C0194, C0204, C0286); çoğunda asıl
-  cevap kesilmeden önce tamamlanmıştı. Sistem adları açıldıktan sonra puan değiştirmemek için olduğu gibi bıraktım.
-  Kuralı bu altı satıra da uygulasaydım S1'in kapsam ortalaması 1,96 yerine 1,86 olurdu; doğruluk değişmezdi.
+  İlk puanlamada kesilen 137 S1 cevabının altısında kapsam 2'nin üstünde (C0076, C0087, C0188, C0194, C0204, C0286);
+  çoğunda asıl cevap kesilmeden önce tamamlanmıştı. Kuralı bu altı satıra da uygulasaydım S1'in kapsam ortalaması
+  1,96 yerine 1,86 olurdu. İkinci puanlamada anahtarı açmadan önce tabloyu kontrol ettim ve tekrara giren iki cevapta
+  (C0131, C0195) kapsamı 3'ten 2'ye indirdim; kesilen S1 cevaplarından dördünde (C0138, C0239, C0278, C0297) kapsamın
+  2'nin üstünde kaldığını anahtarı açtıktan sonra gördüm. Kuralı bu dördüne uygulasaydım S1'in kapsam ortalaması 2,10
+  yerine 2,06 olurdu. İki puanlamada da sistem adları açıldıktan sonra puan değiştirmemek için bu satırları olduğu gibi
+  bıraktım; doğruluk ortalamaları bundan etkilenmiyor.
 - Konu dışı ya da anlamsız cevap: doğruluk 1, kapsam 1, uydurma evet.
-- Her satırın not sütununa kısa bir gerekçe ve modelin cevabından bir alıntı yazdım; alıntıların birkaçı kısaltılmış
-  ya da cevaptan küçük farklarla ayrılıyor.
+- Her satırın not sütununda kısa bir gerekçe ve modelin cevabından bir alıntı var (ilk puanlamada kendim yazdım,
+  ikinci puanlamada önerideki gerekçe ve alıntı); alıntıların birkaçı kısaltılmış ya da cevaptan küçük farklarla
+  (tırnak, kesme işareti, kod biçimi) ayrılıyor.
 
 Sonuçları, görev türüne göre tabloyu ve anlamlılık testini (bootstrap, 1.000 tekrar) `final/adim9_sonuclar.py` ile
-hesapladım: `eval/onceki_egitim/sonuc_tablosu.md`. Hata analizi `eval/onceki_egitim/hata_analizi.md`'de.
+hesapladım: `eval/sonuc_tablosu.md`, hata analizi `eval/hata_analizi.md` (ilk eğitiminkiler `eval/onceki_egitim/`
+klasöründe).
 
 ## Sınırlılıklar
 
@@ -125,16 +133,23 @@ hesapladım: `eval/onceki_egitim/sonuc_tablosu.md`. Hata analizi `eval/onceki_eg
   %91,5'i doğruydu. Puanlarken referansın yanında alanın güvenilir kaynaklarına da baktım.
 - instruction_test sorularını S3'ün eğitim verisiyle aynı yoldan ürettim; S3 bu soru biçimine alışık olduğu için bu
   sorularda avantajlı olabilir. Elle yazdığım 50 soru bunu dengelemek için; sonuçları soru kaynağına göre ayrı
-  verdim. Sonuç: iki kaynakta da S1 ile S3'ün doğruluk ortalamaları neredeyse aynı (instruction_test 2,71 – 2,69; elle
-  yazılan 2,61 – 2,61); instruction_test sorularının S3'e avantaj sağladığına dair bir işaret görmedim.
+  verdim. Sonuç: iki kaynakta da S1 ile S3'ün doğruluk ortalamaları neredeyse aynı (Corpus v2.0 ile instruction_test
+  2,65 – 2,60, elle yazılan 2,64 – 2,66; ilk eğitimde 2,71 – 2,69 ve 2,61 – 2,61); instruction_test sorularının S3'e
+  avantaj sağladığına dair bir işaret görmedim.
 - Her görev türünde 15 soru var; tür bazındaki farklar küçük örneklemden gelir, dikkatli yorumlanmalı.
 - Kör puanlama tam kör değil: S1'in cevaplarının çoğu uzun, markdown biçimli ve 512 token'da yarıda kesiliyor,
   S3'ünkiler kısa ve düz metin. Cevabın biçimi hangi sistemden geldiğini tahmin ettirebilir. Bunun etkisini
   azaltmak için biçime ve uzunluğa puan vermedim (yukarıdaki kurallar).
 - Kapsam puanı 512 token sınırına duyarlı: yarıda kesilen cevap kuralı yüzünden, 135 cevabının 124'ü kesilen S1'in
-  kapsamı düşük (1,96'ya 3,32). Kendiliğinden biten cevaplarda S1 3,73 (11 cevap), S3 3,41 (130 cevap). Kapsam farkı,
-  S3'ün cevapları sınır içinde bitirdiğini gösterir; içeriğinin daha zengin olduğunu göstermez.
-- Tek puanlayıcı: puanlayıcılar arası uyumu ölçemedim.
+  kapsamı düşük (Corpus v2.0 ile 2,10'a 3,05; ilk eğitimde 1,96'ya 3,32). Kendiliğinden biten cevaplarda S1 3,82
+  (11 cevap), S3 3,13 (130 cevap); ilk eğitimde 3,73 ve 3,41. Kapsam farkı, S3'ün cevapları sınır içinde bitirdiğini
+  gösterir; içeriğinin daha zengin olduğunu göstermez.
+- Tek puanlayıcı: puanlayıcılar arası uyumu ölçemedim. Kendi iki puanlamamın tutarlılığını S1 üzerinden ölçtüm, çünkü
+  S1'in 150 cevabı iki puanlamada birebir aynı: doğrulukta 84 cevap aynı puanı, 139'u en fazla 1 puan farklı puan
+  aldı; kapsamda 104 aynı, 147 en fazla 1 puan farklı. Uydurmada 39 cevap "hayır"dan "evet"e döndü, tersi 1 cevapta
+  oldu: ikinci puanlamada uydurmayı daha sıkı uyguladım. Bunda satır başına aldığım önerilerin de payı olabilir. Bu
+  yüzden uydurma oranları iki eğitim arasında doğrudan karşılaştırılmamalı; her puanlamanın kendi içinde S1 ile S3
+  karşılaştırılmalı (ilk eğitimde %44 – %54, Corpus v2.0 ile %67 – %65).
 
 ## Lisans
 

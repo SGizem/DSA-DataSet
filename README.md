@@ -14,11 +14,10 @@ Tasarım-I projem ("Ders Müfredatına Özel Fine-Tune Edilmiş SLM ve RAG Taban
 ## Final dönemi: modeller ve sonuçlar
 
 Final Rehberi'nin adımlarını sırayla izledim; her eğitimin ve ölçümün kaydı, ayarlardan saptığım yerler ve
-gerekçeleri [`experiments.md`](experiments.md)'de. Bu bölümdeki modeller ve sonuçlar Domain Corpus v1.0 ile
-eğittiğim modellere ait; corpus'u v2.0'a genişlettim (aşağıda "Veri setleri") ve eğitimleri yeni corpus'la
-tekrarlıyorum. İlk eğitimin sonuç dosyaları [`eval/onceki_egitim/`](eval/onceki_egitim/)'de; yeni eğitimin
-ölçümleri (Adım 2–7) `eval/` altında ve `experiments.md`'de, kör puanlama ve bu bölüm yeni sonuçlarla
-güncellenecek. Karşılaştırdığım dört sistem:
+gerekçeleri [`experiments.md`](experiments.md)'de. İlk eğitimi Domain Corpus v1.0 ile (1,2 milyon alan token'ı)
+yaptım; danışmanımın önerisiyle corpus'u v2.0'a genişletip (8,6 milyon alan token'ı, aşağıda "Veri setleri")
+bütün eğitimleri ve ölçümleri tekrarladım. Bu bölümdeki modeller ve sonuçlar Corpus v2.0 ile eğittiğim modellere
+ait; ilk eğitimin sonuç dosyaları [`eval/onceki_egitim/`](eval/onceki_egitim/)'de. Karşılaştırdığım dört sistem:
 
 | Sistem | Model | Nasıl elde edildi |
 | --- | --- | --- |
@@ -41,46 +40,49 @@ deponun sayfası o modelin Model Card'ı (kopyaları [`kartlar/`](kartlar/) klas
 
 | Sistem | Alan PPL | Genel PPL | TurkishMMLU | Doğruluk (1–5) | Kapsam (1–5) | Uydurma | Doğru ret |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S0 Qwen3-1.7B-Base | 5,76 | 9,69 | %47,2 | – | – | – | – |
-| S1 Qwen3-1.7B | – | – | %44,7 | 2,68 | 1,96 | %44 | %0 |
-| S2 DSA Domain Base v1.0 | 5,59 | 9,54 | %46,9 | – | – | – | – |
-| S3 DSA Domain Assistant v1.0 | – | – | %45,8 | 2,67 | 3,32 | %54 | %53 |
+| S0 Qwen3-1.7B-Base | 6,49 | 9,69 | %47,2 | – | – | – | – |
+| S1 Qwen3-1.7B | – | – | %44,7 | 2,64 | 2,10 | %67 | %0 |
+| S2 DSA Domain Base v1.0 | 6,11 | 9,20 | %47,2 | – | – | – | – |
+| S3 DSA Domain Assistant v1.0 | – | – | %45,4 | 2,62 | 3,05 | %65 | %47 |
 
-- **Perplexity:** alan metni corpus test kümesi (58 doküman), genel metin eğitime girmeyen 300 Türkçe Vikipedi
-  makalesi. **TurkishMMLU:** lm-evaluation-harness, dokuz ders, 5 örnekli.
+- **Perplexity:** alan metni corpus test kümesinin ilk 300 dokümanı, genel metin eğitime girmeyen 300 Türkçe
+  Vikipedi makalesi. **TurkishMMLU:** lm-evaluation-harness, dokuz ders, 5 örnekli.
 - **Doğruluk, kapsam, uydurma, doğru ret:** 150 soruluk değerlendirme setinde ([`EVAL_CARD.md`](EVAL_CARD.md)) S1
   ve S3'ün 300 cevabını karıştırıp sistem adlarını gizleyerek kör puanladım. Doğruluk, kapsam ve uydurma 135 soru
   üzerinden (bilgi yetersizliği soruları hariç), doğru ret 15 bilgi yetersizliği sorusu üzerinden.
-- **Fark anlamlı mı? (bootstrap, 1.000 tekrar):** doğrulukta S3 − S1 = −0,015, %95 aralığı [−0,30, +0,26]:
-  anlamlı bir fark bulamadım. Doğru rette +0,53, aralık [+0,27, +0,80]: S3 daha iyi.
+- **Fark anlamlı mı? (bootstrap, 1.000 tekrar):** doğrulukta S3 − S1 = −0,022, %95 aralığı [−0,24, +0,21]:
+  anlamlı bir fark bulamadım. Doğru rette +0,47, aralık [+0,20, +0,73]: S3 daha iyi.
 - **Kapsam farkı nasıl okunmalı?** Yarıda kesilen cevapta kapsam en fazla 2 olur kuralını uyguladım ve S1'in 135
   cevabının 124'ü 512 token sınırında kesildi (S3'te 5). Farkın büyük kısmı bundan geliyor: S1'in kendiliğinden biten
-  11 cevabında kapsam ortalaması 3,73, S3'ün biten 130 cevabında 3,41.
-- Görev türüne ve soru kaynağına göre tablolar: [`eval/onceki_egitim/sonuc_tablosu.md`](eval/onceki_egitim/sonuc_tablosu.md).
+  11 cevabında kapsam ortalaması 3,82, S3'ün biten 130 cevabında 3,13.
+- **Uydurma oranları** iki eğitim arasında doğrudan karşılaştırılmamalı: ikinci puanlamada uydurmayı daha sıkı
+  uyguladım (S1'in aynı cevaplarında %44'ten %67'ye; ayrıntı EVAL_CARD'da). Aynı puanlama içinde S1 ile S3 yakın.
+- Görev türüne ve soru kaynağına göre tablolar: [`eval/sonuc_tablosu.md`](eval/sonuc_tablosu.md).
 
-**Özet.** CPT alan perplexity'sini %3 düşürdü, genel Türkçede unutma olmadı. SFT modele cevabı tamamlamayı
-(150 cevabın 143'ünü kendisi bitiriyor; S1'de 13) ve alan dışı ya da kaynakta olmayan sorularda sınırını
-söylemeyi öğretti. Doğrulukta hazır sohbet modeliyle arasında anlamlı bir fark bulamadım; uydurma oranı daha
-yüksek. S1 ile S3 arasında hem CPT hem SFT olduğu için farkın ne kadarının hangisinden geldiğini ayıramıyorum; CPT'nin kendi etkisi S0–S2
-karşılaştırmasında.
+**Özet.** CPT alan perplexity'sini %5,9 düşürdü (ilk eğitimde %3,0); genel Türkçede unutma olmadı, genel
+perplexity de %5,1 düştü, TurkishMMLU değişmedi. SFT modele cevabı tamamlamayı (150 cevabın 143'ünü kendisi
+bitiriyor; S1'de 13) ve alan dışı ya da kaynakta olmayan sorularda sınırını söylemeyi öğretti. Doğrulukta hazır
+sohbet modeliyle arasında anlamlı bir fark bulamadım; corpus'u sekiz kat büyütmek bunu değiştirmedi. S1 ile S3
+arasında hem CPT hem SFT olduğu için farkın ne kadarının hangisinden geldiğini ayıramıyorum; CPT'nin kendi etkisi
+S0–S2 karşılaştırmasında.
 
 ### Loss eğrileri
 
 | CPT | SFT |
 | --- | --- |
-| ![CPT loss eğrisi](eval/onceki_egitim/loss_egrisi_cpt.png) | ![SFT loss eğrisi](eval/onceki_egitim/loss_egrisi_sft.png) |
+| ![CPT loss eğrisi](eval/loss_egrisi_cpt.png) | ![SFT loss eğrisi](eval/loss_egrisi_sft.png) |
 
-İki eğitimde de doğrulama loss'u her ölçümde düştü ve sonda düzleşti (CPT 1,6345 → 1,6136; SFT 1,2879 →
-1,1863); ezberleme ya da öğrenmeme belirtisi yok. CPT'de doğrulama çizgisinin eğitimin altında olmasının ve
-eğitim çizgisinin zikzaklı olmasının nedenleri `experiments.md`'de (16.12.2026, Adım 4).
+İki eğitimde de doğrulama loss'u her ölçümde düştü ve sonda düzleşti (CPT 1,7200 → 1,6673; SFT 1,2883 →
+1,1853); ezberleme ya da öğrenmeme belirtisi yok. CPT'de doğrulama çizgisinin eğitim çizgisinin bandı içinde
+kalmasının ve eğitim çizgisinin zikzaklı olmasının nedenleri `experiments.md`'de (25.12.2026, Adım 4).
 
 ### Hata analizi
 
-S3'ün doğruluğu 1 ya da 2 olan 83 cevabın hepsini sınıflandırdım ([`eval/onceki_egitim/hata_analizi.md`](eval/onceki_egitim/hata_analizi.md)):
-yanlış bilgi 22, koddaki hatayı bulamama 14, bozuk çoktan seçmeli soru 12, algoritma izleme hatası 9, tekrar 9,
-nadir konuda uydurma 5, eksik cevap 5, bilgi sınırını tanımama 4, yanlış öncülü onaylama 3. Ortak neden: model
-Instruction Dataset'teki kalıpları ("Hatalı satır …", "Doğru cevap …") kusursuz kuruyor, içini çoğu zaman yanlış
-dolduruyor; ayrıca eğitimde sorudaki yanlış varsayımı düzelten örnek yok.
+S3'ün doğruluğu 1 ya da 2 olan 75 cevabın hepsini sınıflandırdım ([`eval/hata_analizi.md`](eval/hata_analizi.md)):
+yanlış bilgi 21, koddaki hatayı bulamama 12, algoritma izleme hatası 10, bozuk çoktan seçmeli soru 7, tekrar 6,
+bilgi sınırını tanımama 6, nadir konuda uydurma 5, eksik cevap 4, yanlış öncülü onaylama 3, gereksiz ret 1. Ortak
+neden: model Instruction Dataset'teki kalıpları ("Hatalı satır …", "Doğru cevap …") kusursuz kuruyor, içini çoğu
+zaman yanlış dolduruyor; ayrıca eğitimde sorudaki yanlış varsayımı düzelten örnek yok.
 
 ### Final dönemi dosyaları
 

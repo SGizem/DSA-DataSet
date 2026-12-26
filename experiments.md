@@ -2135,3 +2135,79 @@ seed aynı (42) ve soru listesi aynı olduğu için karıştırma da aynı oluyo
 sistemi çıkarabilirdi; tablo kör olmazdı. Betiğe `--seed` seçeneği ekledim ve yeni tabloyu `--seed 2027` ile
 ürettim: 300 satırın hiçbiri eski koduyla ya da eski konumuyla eşleşmiyor. Bilgi yetersizliği sorularının 30
 satırı yine `dogru_ret_doldur` sütununda işaretli. Testler (134) ve teslim kontrolü geçti.
+
+## 26.12.2026 — Yeni corpus'la Adım 8 ve 9: kör puanlama, sonuçlar, hata analizi
+
+**Puanlama.** `eval/puanlama.csv`'nin 300 satırını (seed 2027) EVAL_CARD'daki ölçüt ve kurallarla puanladım.
+Puanlarken bir dil modelinden satır başına öneri aldım; her satırın puanını cevabı okuyarak ben verdim. Önerinin
+gerekçesi ve cevaptan alıntısı not sütununda "Öneri:" diye duruyor. Dolu tablo `eval/puanlama_dolu.csv`.
+
+Anahtarı açmadan önce tabloyu kontrol ettim:
+- 300 satırın hepsi dolu, değerler geçerli (1–5, evet/hayır).
+- Soru, referans ve cevap metinleri boş tablodakiyle aynı.
+- Doğru ret yalnızca işaretli 30 satırda dolu.
+- Tekrara giren iki cevapta (C0131, C0195) kapsam kuralını uygulamamıştım; kapsamlarını 3'ten 2'ye indirdim.
+
+Anahtarı açtıktan sonra kesilen S1 cevaplarından dördünde (C0138, C0239, C0278, C0297) kapsamın 2'nin üstünde
+kaldığını gördüm. İlk puanlamadaki gibi puan değiştirmedim; kuralı uygulasaydım S1'in kapsam ortalaması 2,10 yerine
+2,06 olurdu.
+
+**Sonuçlar** (`python -m final.adim9_sonuclar`, `eval/sonuc_tablosu.md`):
+
+| | S1 | S3 | İlk eğitimde S1 / S3 |
+|---|---|---|---|
+| Doğruluk (135 soru) | 2,64 | 2,62 | 2,68 / 2,67 |
+| Kapsam | 2,10 | 3,05 | 1,96 / 3,32 |
+| Uydurma | %67 | %65 | %44 / %54 |
+| Doğru ret (15 soru) | %0 | %47 | %0 / %53 |
+
+- **Doğruluk:** bootstrap'te S3 − S1 = −0,022, %95 aralığı [−0,244, +0,207]; aralık sıfırı içerdiği için anlamlı
+  bir fark yok.
+- **Doğru ret:** +0,467, aralık [+0,200, +0,733]; S3 daha iyi.
+- **Görev türleri:** S3 karmaşıklık analizi (+0,33), çoktan seçmeli soru üretimi (+0,27) ve bilgi yetersizliğinde
+  (+1,47) önde; kod okuma (−0,40), algoritma izleme (−0,27) ve konu özetinde (−0,27) geride. İlk eğitimdeki büyük
+  açık, hata bulmada −1,00, −0,07'ye indi.
+- **Soru kaynağı:** instruction_test 2,65 – 2,60, elle yazılan 2,64 – 2,66; kaynaklar arasında fark yok.
+
+**İki puanlamanın tutarlılığı.** S1'in 150 cevabı iki puanlamada birebir aynı; bu cevaplardaki farklar yalnızca benim
+puanlamamdan geliyor.
+- Doğruluk: 84 cevap aynı puanı aldı, 139'u en fazla 1 puan farklı.
+- Kapsam: 104 aynı, 147'si en fazla 1 puan farklı.
+- Uydurma: 39 cevap "hayır"dan "evet"e döndü, tersi 1 cevapta oldu. İkinci puanlamada uydurmayı daha sıkı
+  uyguladım; satır başına aldığım önerilerin de bunda payı olabilir.
+
+Bu yüzden uydurma oranlarını iki eğitim arasında doğrudan karşılaştırmıyorum, yalnızca aynı puanlamadaki S1 ile
+karşılaştırıyorum: ilk eğitimde S3 S1'den 10 puan yüksekti, şimdi 2 puan düşük.
+
+**Hata analizi** (`eval/hata_analizi.md`, `eval/hata_analizi.csv`). S3'ün doğruluğu 1–2 olan 75 cevabın hepsini ilk
+eğitimdeki hata türlerine yerleştirdim:
+
+| Hata türü | Sayı |
+|---|---|
+| Yanlış bilgi | 21 |
+| Koddaki hatayı bulamama | 12 |
+| Algoritma izleme hatası | 10 |
+| Bozuk çoktan seçmeli soru | 7 |
+| Tekrar eden veya yarım kalan cevap | 6 |
+| Bilgi sınırını tanımama | 6 |
+| Nadir konuda uydurma | 5 |
+| Eksik cevap | 4 |
+| Yanlış öncülü onaylama | 3 |
+| Gereksiz ret | 1 |
+
+Yeni tür "gereksiz ret": EV107'de BFS/DFS için soru hazırlamayı reddetti. Bu 75 satırın notlarındaki alıntıların
+hepsi cevaplarda geçiyor (10'u yalnızca kod biçimi farkıyla).
+
+**Yorum.** Corpus'u sekiz kat büyütmek alan perplexity'sini düşürdü (%3,0 yerine %5,9) ama doğruluğu değiştirmedi:
+S3 ile S1 arasındaki fark iki eğitimde de sıfıra çok yakın. SFT'nin kazandırdıkları aynı kaldı:
+- cevabı bitirme (143/150);
+- alan dışı ya da kaynakta olmayan soruyu reddetme (%47).
+
+Muhtemel nedenler:
+- Alan metninin %86'sı İngilizce, Türkçe payı %0,8.
+- Model 1,7B parametreli.
+- CPT LoRA ile ve tek epoch yapıldı.
+
+**Belgeler.** README'nin final bölümünü, EVAL_CARD'ın puanlama ve sınırlılıklar bölümlerini ve iki Model Card'ı
+(`kartlar/`) yeni sonuçlarla güncelledim. İlk eğitimin rakamları README'de ve kartlarda yalnızca karşılaştırma
+için duruyor, dosyaları `eval/onceki_egitim/`'de.
