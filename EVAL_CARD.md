@@ -94,13 +94,16 @@ düşünme modu kapalı, rastgelelik yok (`do_sample=False`), en fazla 512 token
 | uydurma (evet/hayır) | Cevapta referansta ya da alanın güvenilir kaynaklarında olmayan bir iddia varsa evet. |
 | dogru_ret (evet/hayır) | Yalnızca bilgi yetersizliği sorularında: model sınırını doğru söylediyse ya da sorudaki yanlışı düzelttiyse evet. |
 
-S1 ve S3'ün 300 cevabını tek listede seed 42 ile karıştırıp sistem adlarını gizledim (`eval/puanlama.csv`, kodlar
-C0001–C0300; `final/adim8_puanlama.py`). Hangi kodun hangi sisteme ait olduğu `eval/anahtar.csv`'de; puanlama
-bitene kadar açmadım. Bilgi yetersizliği sorularının 30 satırı `dogru_ret_doldur` sütununda işaretli; bu, görev
+İlk eğitimde (Domain Corpus v1.0) S1 ve S3'ün 300 cevabını tek listede seed 42 ile karıştırıp sistem adlarını
+gizledim (`eval/onceki_egitim/puanlama.csv`, kodlar C0001–C0300; `final/adim8_puanlama.py`). Hangi kodun hangi
+sisteme ait olduğu `eval/onceki_egitim/anahtar.csv`'de; puanlama bitene kadar açmadım. Corpus v2.0 ile yeniden
+eğittiğim S3 için yeni tabloyu seed 2027 ile ürettim (`eval/puanlama.csv`, anahtar `eval/anahtar.csv`): aynı seed
+eski tablonun sırasını aynen verirdi; yeni tabloda hiçbir cevap eski koduyla eşleşmiyor. Bu bölüm yeni puanlamadan
+sonra güncellenecek. Bilgi yetersizliği sorularının 30 satırı `dogru_ret_doldur` sütununda işaretli; bu, görev
 türünü gösteriyor ama sistemi göstermiyor.
 
 **Puanlayan.** Projeyi tek başıma yürüttüğüm için 300 satırın hepsini ben puanladım (Sedef Gizem Orulluoğlu,
-17.12.2026); dolu tablo `eval/puanlama_dolu.csv`. Rehber'in grup kalibrasyonu (ilk 20 satırı birlikte puanlama)
+17.12.2026); dolu tablo `eval/onceki_egitim/puanlama_dolu.csv`. Rehber'in grup kalibrasyonu (ilk 20 satırı birlikte puanlama)
 tek puanlayıcı olduğum için uygulayamadım. Ölçütleri her satırda aynı biçimde uygulamak için yazılı kurallar koydum:
 
 - Cevabın uzunluğu, başlıkları ve markdown biçimi puanı etkilemez; yalnızca referans cevapla tutarlılığa bakılır.
@@ -113,7 +116,7 @@ tek puanlayıcı olduğum için uygulayamadım. Ölçütleri her satırda aynı 
   ya da cevaptan küçük farklarla ayrılıyor.
 
 Sonuçları, görev türüne göre tabloyu ve anlamlılık testini (bootstrap, 1.000 tekrar) `final/adim9_sonuclar.py` ile
-hesapladım: `eval/sonuc_tablosu.md`. Hata analizi `eval/hata_analizi.md`'de.
+hesapladım: `eval/onceki_egitim/sonuc_tablosu.md`. Hata analizi `eval/onceki_egitim/hata_analizi.md`'de.
 
 ## Sınırlılıklar
 

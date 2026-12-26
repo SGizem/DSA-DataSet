@@ -1,8 +1,8 @@
 {
- "sure_dk": 75.4,
+ "sure_dk": 75.6,
  "adim": 314,
  "egitim_ornegi": 2507,
  "dogrulama_ornegi": 314,
  "secilen_checkpoint": "/content/drive/MyDrive/bitirme/models/sft_checkpoints/checkpoint-314",
- "en_iyi_dogrulama_loss": 1.1862564086914062
+ "en_iyi_dogrulama_loss": 1.1853399276733398
 }

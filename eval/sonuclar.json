@@ -1,10 +1,10 @@
 {
-  "S0_alan_ppl": 5.7583,
-  "S0_genel_ppl": 9.6904,
   "S0_turkishmmlu": 47.22,
   "S1_turkishmmlu": 44.67,
-  "S2_alan_ppl": 5.5856,
-  "S2_genel_ppl": 9.5415,
-  "S2_turkishmmlu": 46.89,
-  "S3_turkishmmlu": 45.78
+  "S0_alan_ppl": 6.4911,
+  "S0_genel_ppl": 9.6904,
+  "S2_alan_ppl": 6.1068,
+  "S2_genel_ppl": 9.201,
+  "S2_turkishmmlu": 47.22,
+  "S3_turkishmmlu": 45.44
 }

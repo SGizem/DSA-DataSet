@@ -2087,3 +2087,51 @@ loss'u ikinci epoch'ta da düştü, yükselmedi; Şekil 3'teki ezberleme yok. En
 16.12'deki SFT'de doğrulama loss'u 1,2879 → 1,1863'tü; aynı doğrulama örneklerinde yeni S2'den başlayan SFT 1,1853'te
 bitti. Fark çok küçük: CPT'nin modele kattığı alan bilgisi SFT verisindeki cevapların tahmin edilmesini belirgin
 şekilde kolaylaştırmadı. Asıl karşılaştırmayı Adım 7'de S3'ün cevaplarıyla yapacağım.
+
+## 26.12.2026 — Yeni corpus'la Adım 7: Domain Assistant v1.0 (S3)
+
+`adim7_domain_assistant.ipynb`'yi Colab T4'te bütün hücreleriyle çalıştırdım (`DENEME = False`). Yeni Domain Base
+v1.0 ile yeni `sft_adapter`'ı birleştirip `models/domain_assistant_v1.0`'a kaydettim, sonra 150 soruyu 16.12'deki
+ayarlarla (aynı sistem mesajı, düşünme modu kapalı, `do_sample=False`, en fazla 512 token, `<|im_end|>`'de durma)
+S3'e sordum (21,1 dakika). Cevaplar `eval/cevaplar_S3.jsonl`'da; 150 cevabın id'leri ve sırası eval setiyle aynı.
+
+| | S1 (Qwen3-1.7B) | Eski S3 (16.12) | Yeni S3 |
+|---|---|---|---|
+| `<|im_end|>` ile biten cevap | 13 / 150 | 143 / 150 | 143 / 150 |
+| Elle yazılan 50 soruda biten | | 48 / 50 | 50 / 50 |
+| 512 token sınırına ulaşan | 137 | 7 | 7 |
+| Cevap uzunluğu (token, medyan / ortalama) | 512 / 502 | 142 / 168 | 142 / 172 |
+| Aynı 8 kelimelik dizi en az 3 kez geçen cevap | 32 | 15 | 9 |
+| TurkishMMLU | %44,67 | %45,78 | %45,44 |
+
+Hiçbir cevap boş değil, hiçbirinde düşünme etiketi yok, hepsi Türkçe. Eski S3 ile yeni S3'ün 150 cevabından
+yalnızca 2'si birebir aynı; model gerçekten değişti.
+
+Sınıra ulaşan 7 cevabın beşi tekrar döngüsü: EV011 ("rastgele" kelimesini tekrarlıyor), EV031 (izlemede aynı
+adımları), EV037 (sıfırları), EV087 (Kanuni Sultan Süleyman sorusunda uydurma bir listeyi) ve EV100 (bir ifadeyi).
+EV026 (algoritma izleme) ve EV086 (PyTorch, bilgi yetersizliği) uzun bir adım listesini bitiremeden sınıra ulaşıyor.
+Eski S3'te sınıra ulaşan EV110 ve EV132 artık kendiliğinden bitiyor, EV037 ve EV100 yeni. Tekrar eden cevap sayısı
+15'ten 9'a indi (5'i kendiliğinden biten, çoğu çoktan seçmeli soru üretiminde şık kalıplarını tekrarlayan cevaplar).
+Bu cevapları hata analizinde "tekrar eden veya yarım kalan cevap" olarak sayacağım.
+
+TurkishMMLU: S2'den (%47,22) S3'e 1,78 puan düştü; eski eğitimde düşüş 1,11 puandı (%46,89 → %45,78). Rehber'in sorun
+eşiği 10 puan. Derslere göre değişimler (her derste 100 soru) −6 ile +11 puan arasında: matematik 30 → 41 en
+büyük artış, kimya ve din kültürü −6 en büyük düşüş. S3 yine S1'in (%44,67) üstünde. Cevapların doğruluğunu
+Adım 8'de kör puanlamayla ölçeceğim.
+
+## 26.12.2026 — Yeni sonuçlar depoya, Adım 8 için yeni kör puanlama tablosu
+
+İlk eğitimin (Domain Corpus v1.0) sonuç dosyalarını depoda `eval/onceki_egitim/`'e taşıdım: S3'ün cevapları, kör
+puanlama tablosu ve anahtarı, doldurduğum puanlama, sonuç tabloları, hata analizi, loss eğrileri, eğitim özetleri,
+cümle tamamlama ve S2/S3'ün TurkishMMLU sonuçları. Silmedim; ilk eğitimin kaydı olarak duruyorlar. Yeni eğitimin
+Drive'daki sonuçlarını `eval/`'e koydum (cevaplar_S3, sonuclar.json, turkishmmlu_S2/S3, cpt_ozet, sft_ozet, loss
+eğrileri, cumle_tamamlama); dosya boyutları Drive'dakilerle aynı. Değişmeyen dosyalar (değerlendirme seti,
+cevaplar_S1, turkishmmlu_S0/S1) yerinde kaldı. README'de ve EVAL_CARD'da ilk eğitimin sonuçlarına giden
+bağlantıları yeni yere yönlendirdim; iki belgeyi yeni sonuçlarla Adım 9'dan sonra güncelleyeceğim.
+
+Yeni kör puanlama tablosunu `final/adim8_puanlama.py` ile S1'in ve yeni S3'ün 300 cevabından ürettim
+(`eval/puanlama.csv`, anahtar `eval/anahtar.csv`). İlk denemede tablo eskisiyle satır satır aynı sırada çıktı:
+seed aynı (42) ve soru listesi aynı olduğu için karıştırma da aynı oluyordu. Eski anahtarı bilen biri kodlardan
+sistemi çıkarabilirdi; tablo kör olmazdı. Betiğe `--seed` seçeneği ekledim ve yeni tabloyu `--seed 2027` ile
+ürettim: 300 satırın hiçbiri eski koduyla ya da eski konumuyla eşleşmiyor. Bilgi yetersizliği sorularının 30
+satırı yine `dogru_ret_doldur` sütununda işaretli. Testler (134) ve teslim kontrolü geçti.

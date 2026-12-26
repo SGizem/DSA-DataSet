@@ -2,21 +2,21 @@
  {
   "girdi": "İkili arama ağacından bir düğüm silinirken, düğümün iki çocuğu varsa",
   "S0": ", hangi durumda silme işlemi yapılır? Ayrıca, ikili arama ağacının düğümlerinin değerleri nasıl sıralanır? Son olarak, ikili arama ağacının en uzun yolunun uzunluğu nedir?\n\nİkili",
-  "S2": ", en küçük değerli düğümü silinir. En küçük değerli düğüm, en soldaki düğümün altındaki en küçük değerli düğümü temsil eder. En küçük değerli düğümün altındaki en küçük değerli düğüm"
+  "S2": ", en sol düğümü sileriz. En sol düğümü silerken, en sol düğümün sol çocuğu silinir. En sol düğümün sol çocuğu silinirken, en sol düğümün sol çocuğu silinir. En sol"
  },
  {
   "girdi": "Dijkstra algoritması negatif ağırlıklı kenarları olan graflarda",
   "S0": " kullanılamaz. Bu ifade doğru mu?\n\nBu ifade doğru değildir. Dijkstra algoritması, negatif ağırlıklı kenarları olan graflarda kullanılamaz. Dijkstra algoritması, herhangi bir kenarın ağırlığı pozit",
-  "S2": " kullanılamaz. Bu nedenle, negatif ağırlıklı kenarları olan grafın bir alt grafiği olan negatif ağırlıklı kenarları olmayan bir alt grafiğe dönüştürülür. Bu işlem, negatif ağı"
+  "S2": " kullanılmaz. Dijkstra algoritması, negatif ağırlıklı kenarları olan graflarda kullanılamaz çünkü bu algoritma, kenarların ağırlıklarının pozitif olması durumunda en kısa yolu bulur. Negatif ağı"
  },
  {
   "girdi": "In a hash table that uses linear probing, when a collision occurs",
   "S0": ", the next slot to be checked is the one immediately following the current slot. Is this statement true or false? Additionally, can you explain how linear probing works in more detail?\n\nThe statement is true. In linear probing, when a collision occurs (i.e., two keys hash to the same index",
-  "S2": ", the algorithm searches for the next available slot by incrementing the index by 1 until an empty slot is found. Suppose we have a hash table with 100 slots and the hash function is h(k) = k mod 100. If we insert the keys 12"
+  "S2": ", the algorithm searches for the next available slot by incrementing the index by 1. However, if the hash function is not well-designed, this can lead to clustering, where many elements are placed in a small number of slots, making the search inefficient. To mitigate this, techniques like double hashing"
  },
  {
   "girdi": "The worst-case running time of quicksort is",
   "S0": " \\( O(n^2) \\) when the pivot is the smallest or largest element in the array. Can you explain why this happens and how it affects the performance of quicksort?\n\nThe worst-case running time of quicksort is \\( O(n^2) \\) when the pivot is the smallest",
-  "S2": " O(n^2) when the pivot is the smallest or largest element in the array. This can happen when the array is already sorted or nearly sorted. To avoid this, we can use a randomized pivot selection algorithm, which selects a random element as the pivot. This reduces the probability of worst-case"
+  "S2": " $\\Theta(n^2)$, but the average-case running time is $\\Theta(n\\log n)$. The worst-case running time is achieved when the pivot chosen is the smallest or largest element in the array, which happens with probability $1/n!$ for a random permutation of the array."
  }
 ]

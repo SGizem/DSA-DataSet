@@ -16,7 +16,9 @@ Tasarım-I projem ("Ders Müfredatına Özel Fine-Tune Edilmiş SLM ve RAG Taban
 Final Rehberi'nin adımlarını sırayla izledim; her eğitimin ve ölçümün kaydı, ayarlardan saptığım yerler ve
 gerekçeleri [`experiments.md`](experiments.md)'de. Bu bölümdeki modeller ve sonuçlar Domain Corpus v1.0 ile
 eğittiğim modellere ait; corpus'u v2.0'a genişlettim (aşağıda "Veri setleri") ve eğitimleri yeni corpus'la
-tekrarlıyorum. Karşılaştırdığım dört sistem:
+tekrarlıyorum. İlk eğitimin sonuç dosyaları [`eval/onceki_egitim/`](eval/onceki_egitim/)'de; yeni eğitimin
+ölçümleri (Adım 2–7) `eval/` altında ve `experiments.md`'de, kör puanlama ve bu bölüm yeni sonuçlarla
+güncellenecek. Karşılaştırdığım dört sistem:
 
 | Sistem | Model | Nasıl elde edildi |
 | --- | --- | --- |
@@ -54,7 +56,7 @@ deponun sayfası o modelin Model Card'ı (kopyaları [`kartlar/`](kartlar/) klas
 - **Kapsam farkı nasıl okunmalı?** Yarıda kesilen cevapta kapsam en fazla 2 olur kuralını uyguladım ve S1'in 135
   cevabının 124'ü 512 token sınırında kesildi (S3'te 5). Farkın büyük kısmı bundan geliyor: S1'in kendiliğinden biten
   11 cevabında kapsam ortalaması 3,73, S3'ün biten 130 cevabında 3,41.
-- Görev türüne ve soru kaynağına göre tablolar: [`eval/sonuc_tablosu.md`](eval/sonuc_tablosu.md).
+- Görev türüne ve soru kaynağına göre tablolar: [`eval/onceki_egitim/sonuc_tablosu.md`](eval/onceki_egitim/sonuc_tablosu.md).
 
 **Özet.** CPT alan perplexity'sini %3 düşürdü, genel Türkçede unutma olmadı. SFT modele cevabı tamamlamayı
 (150 cevabın 143'ünü kendisi bitiriyor; S1'de 13) ve alan dışı ya da kaynakta olmayan sorularda sınırını
@@ -66,7 +68,7 @@ karşılaştırmasında.
 
 | CPT | SFT |
 | --- | --- |
-| ![CPT loss eğrisi](eval/loss_egrisi_cpt.png) | ![SFT loss eğrisi](eval/loss_egrisi_sft.png) |
+| ![CPT loss eğrisi](eval/onceki_egitim/loss_egrisi_cpt.png) | ![SFT loss eğrisi](eval/onceki_egitim/loss_egrisi_sft.png) |
 
 İki eğitimde de doğrulama loss'u her ölçümde düştü ve sonda düzleşti (CPT 1,6345 → 1,6136; SFT 1,2879 →
 1,1863); ezberleme ya da öğrenmeme belirtisi yok. CPT'de doğrulama çizgisinin eğitimin altında olmasının ve
@@ -74,7 +76,7 @@ eğitim çizgisinin zikzaklı olmasının nedenleri `experiments.md`'de (16.12.2
 
 ### Hata analizi
 
-S3'ün doğruluğu 1 ya da 2 olan 83 cevabın hepsini sınıflandırdım ([`eval/hata_analizi.md`](eval/hata_analizi.md)):
+S3'ün doğruluğu 1 ya da 2 olan 83 cevabın hepsini sınıflandırdım ([`eval/onceki_egitim/hata_analizi.md`](eval/onceki_egitim/hata_analizi.md)):
 yanlış bilgi 22, koddaki hatayı bulamama 14, bozuk çoktan seçmeli soru 12, algoritma izleme hatası 9, tekrar 9,
 nadir konuda uydurma 5, eksik cevap 5, bilgi sınırını tanımama 4, yanlış öncülü onaylama 3. Ortak neden: model
 Instruction Dataset'teki kalıpları ("Hatalı satır …", "Doğru cevap …") kusursuz kuruyor, içini çoğu zaman yanlış
@@ -96,6 +98,7 @@ dolduruyor; ayrıca eğitimde sorudaki yanlış varsayımı düzelten örnek yok
 | `eval/hata_analizi.md`, `eval/hata_analizi.csv` | Hata analizi tablosu ve satır satır sınıflandırma |
 | `eval/loss_egrisi_cpt.png`, `eval/loss_egrisi_sft.png` | Loss eğrileri; `cpt_ozet.json`, `sft_ozet.json` eğitim özetleri |
 | `eval/cumle_tamamlama.json` | S0 ve S2'nin cümle tamamlama örnekleri (sunum için, kanıt değil) |
+| [`eval/onceki_egitim/`](eval/onceki_egitim/) | Corpus v1.0 ile yaptığım ilk eğitimin sonuç dosyaları (cevaplar, puanlama, sonuç tabloları, hata analizi, loss eğrileri) |
 | [`kartlar/`](kartlar/) | İki modelin Model Card'ı |
 | [`experiments.md`](experiments.md) | Deney günlüğü (vize ve final) |
 

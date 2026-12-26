@@ -1,18 +1,18 @@
 {
-  "ortalama_yuzde": 45.77777777777778,
+  "ortalama_yuzde": 45.44444444444444,
   "dersler_acc": {
-    "turkishmmlu_biology": 0.38,
-    "turkishmmlu_chemistry": 0.37,
-    "turkishmmlu_geography": 0.55,
-    "turkishmmlu_history": 0.45,
-    "turkishmmlu_mathematics": 0.4,
-    "turkishmmlu_philosophy": 0.63,
+    "turkishmmlu_biology": 0.37,
+    "turkishmmlu_chemistry": 0.36,
+    "turkishmmlu_geography": 0.53,
+    "turkishmmlu_history": 0.44,
+    "turkishmmlu_mathematics": 0.41,
+    "turkishmmlu_philosophy": 0.65,
     "turkishmmlu_physics": 0.39,
-    "turkishmmlu_religion_and_ethics": 0.58,
-    "turkishmmlu_turkish_language_and_literature": 0.37
+    "turkishmmlu_religion_and_ethics": 0.55,
+    "turkishmmlu_turkish_language_and_literature": 0.39
   },
   "num_fewshot": 5,
   "limit": null,
   "model": "/content/drive/MyDrive/bitirme/models/domain_assistant_v1.0",
-  "sure_sn": 295
+  "sure_sn": 299
 }
