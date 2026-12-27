@@ -2094,6 +2094,9 @@ bitti. Fark çok küçük: CPT'nin modele kattığı alan bilgisi SFT verisindek
 v1.0 ile yeni `sft_adapter`'ı birleştirip `models/domain_assistant_v1.0`'a kaydettim, sonra 150 soruyu 16.12'deki
 ayarlarla (aynı sistem mesajı, düşünme modu kapalı, `do_sample=False`, en fazla 512 token, `<|im_end|>`'de durma)
 S3'e sordum (21,1 dakika). Cevaplar `eval/cevaplar_S3.jsonl`'da; 150 cevabın id'leri ve sırası eval setiyle aynı.
+Bütün sorulardan önceki duman testinde ilk üç soru 162, 185 ve 164 token'da `<|im_end|>` ile bitti; cevaplar Türkçe
+ve soruyla ilgili, model kullanıcı yerine konuşmuyor ve yeni soru yazmıyor. İkinci cevap (insidans matrisi) aynı
+ifadeyi tekrar ediyor; bu, durdurma değil içerik sorunu olduğu için devam ettim.
 
 | | S1 (Qwen3-1.7B) | Eski S3 (16.12) | Yeni S3 |
 |---|---|---|---|
@@ -2138,7 +2141,8 @@ satırı yine `dogru_ret_doldur` sütununda işaretli. Testler (134) ve teslim k
 
 ## 26.12.2026 — Yeni corpus'la Adım 8 ve 9: kör puanlama, sonuçlar, hata analizi
 
-**Puanlama.** `eval/puanlama.csv`'nin 300 satırını (seed 2027) EVAL_CARD'daki ölçüt ve kurallarla puanladım.
+**Puanlama.** `eval/puanlama.csv`'nin 300 satırını (seed 2027) EVAL_CARD'daki ölçüt ve kurallarla, açılır listeli
+bir tablo kopyasında (dogruluk ve kapsam 1–5, uydurma ve dogru_ret evet/hayır) puanladım.
 Puanlarken bir dil modelinden satır başına öneri aldım; her satırın puanını cevabı okuyarak ben verdim. Önerinin
 gerekçesi ve cevaptan alıntısı not sütununda "Öneri:" diye duruyor. Dolu tablo `eval/puanlama_dolu.csv`.
 
