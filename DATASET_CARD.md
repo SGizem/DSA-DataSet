@@ -178,6 +178,10 @@ Elenen her doküman sebep koduyla `reports/exclusions.csv` içinde (toplam 1.387
 
 ## Format
 
+Dosyalar `data/final/train.jsonl`, `validation.jsonl` ve `test.jsonl`. v2.0, GitHub deposunun Releases sayfasında
+`v2.0` sürümüne eklenmiş `DSA-DataSet-v2.0-data.zip` içinde; vizede teslim ettiğim v1.0 `v1.0` sürümündeki
+`DSA-DataSet-v1.0-data.zip` içinde. İki zip'te de dosyalar `SHA256SUMS.txt` ile doğrulanabilir.
+
 JSONL, satır başına bir doküman. Alanlar: `document_id`, `title`, `source`, `url`, `license`, `language`,
 `document_type` (ders_kitabi / ansiklopedi / kod / soru_cevap), `publication_year`, `subtopic`, `split`,
 `char_count`, `word_count`, `token_count`, `text`.

@@ -2211,3 +2211,41 @@ Muhtemel nedenler:
 **Belgeler.** README'nin final bölümünü, EVAL_CARD'ın puanlama ve sınırlılıklar bölümlerini ve iki Model Card'ı
 (`kartlar/`) yeni sonuçlarla güncelledim. İlk eğitimin rakamları README'de ve kartlarda yalnızca karşılaştırma
 için duruyor, dosyaları `eval/onceki_egitim/`'de.
+
+## 27.12.2026 — Hugging Face'e yeniden yükleme ve v2.0 veri paketi
+
+**Hugging Face.** Güncel iki Model Card'ı Drive'daki `bitirme/kartlar/`'a koydum ve `hf_yukleme.ipynb`'yi Colab'da
+çalıştırdım. Önce `YUKLE = False` ile neyin nereye gideceğine baktım, sonra yükledim.
+
+Colab'da `HF_TOKEN` gizli anahtarıyla iki depoyu kontrol ettim:
+- İkisi de gizli.
+- En üstteki commit "v1.0: Domain Corpus v2.0 ile eğitilmiş model" (27.12.2026).
+- `model.safetensors` iki depoda da 3.441.185.296 bayt, Drive'dakiyle aynı.
+- Model Card'lar depodaki kartlarla aynı.
+- Danışmanım organizasyonda üye olarak duruyor.
+
+İlk eğitimin modelleri depoların commit geçmişinde kalıyor.
+
+**Veri paketi.** Modelleri Corpus v2.0 ile eğittiğim halde README'deki yeniden üretme adımları vizedeki v1.0 veri
+paketini gösteriyordu; bu haliyle başka biri aynı veriye ulaşamazdı. `dist/DSA-DataSet-v2.0-data.zip`'i hazırladım
+(36 MB, 20 dosya, `SHA256SUMS.txt` ve `OKUBENI.txt` ile):
+- `data/final/`: Corpus v2.0 ile Instruction Dataset v1.0.
+- `data/instruction/`: üretimin ara dosyaları.
+- `drive/bitirme/`: Colab'da kullandığım `cpt_train.jsonl`, `cpt_validation.jsonl` ve `genel_test.jsonl`.
+
+Paketi boş bir klasöre açarak kontrol ettim:
+- Checksum'ların hepsi tutuyor.
+- Dosyalar depodaki ve Drive'daki kopyalarla aynı.
+- Instruction dosyaları v1.0 paketindekilerle bayt bayt aynı.
+- Doküman ve token sayıları DATASET_CARD'la aynı.
+- Ayrımlar arasında ortak doküman ya da metin yok.
+- `cpt_train` train'in bütün metinlerini ve 471 Vikipedi makalesini içeriyor; test, validation ya da genel test metni
+  içermiyor.
+- `cpt_validation` validation kümesinin ilk 300 dokümanı.
+- `final.hazirlik`'in instruction dönüşümü Drive'daki dosyaları birebir veriyor.
+
+**Belgeler.**
+- README'nin yeniden üretme adımları ve "Büyük dosyalar" tablosu v2.0 paketini gösteriyor.
+- Puanlama komutuna `--seed 2027` eklendi.
+- README'deki kaynak tablosuna v2.0'da eklenen kaynaklar eklendi.
+- DATASET_CARD'a dosyaların nerede olduğu yazıldı.

@@ -106,18 +106,23 @@ zaman yanlış dolduruyor; ayrıca eğitimde sorudaki yanlış varsayımı düze
 
 ### Yeniden üretme
 
-0. Vize veri paketini (`DSA-DataSet-v1.0-data.zip`, bu deponun Releases sayfasında, sürüm `v1.0`) proje köküne açın;
-   `data/final/` klasörü oluşur. Ortamı kurun: `python -m venv venv-final`, sonra `requirements-final.txt`'in başındaki
-   iki kurulum komutu.
-1. Yerelde, `venv-final` ortamında: `python -m final.hazirlik`,
-   `python -m final.adim1_degerlendirme aday` (elle soruları `eval/elle_sorular.xlsx`'e yazdıktan sonra
-   `... birlestir`), `python -m final.adim2_genel_test`, `python -m final.adim3_cpt_verisi`. Çıktılar
-   `drive/bitirme/` altında; bu klasör Google Drive'ın köküne yüklenir.
+0. Final dönemi veri paketini (`DSA-DataSet-v2.0-data.zip`, bu deponun Releases sayfasında, sürüm `v2.0`) proje
+   köküne açın. `data/final/` (Domain Corpus v2.0 ve Instruction Dataset v1.0), `data/instruction/` ve
+   `drive/bitirme/` altında Colab'da kullandığım CPT verisi (`cpt_train.jsonl`, `cpt_validation.jsonl`) ile genel
+   Türkçe test metni (`genel_test.jsonl`) oluşur; dosyalar zip'teki `SHA256SUMS.txt` ile doğrulanabilir. Ortamı
+   kurun: `python -m venv venv-final`, sonra `requirements-final.txt`'in başındaki iki kurulum komutu.
+1. Yerelde, `venv-final` ortamında: `python -m final.hazirlik` (corpus ve instruction dosyalarını
+   `drive/bitirme/data/final/`'e hazırlar). Değerlendirme seti depoda hazır: `eval/eval_v1.0.jsonl`'u
+   `drive/bitirme/eval/`'e kopyalayın; seti baştan üretmek için `python -m final.adim1_degerlendirme aday` (elle
+   soruları `eval/elle_sorular.xlsx`'e yazdıktan sonra `... birlestir`). Zip'teki üç `drive/bitirme/` dosyası
+   `python -m final.adim2_genel_test` ve `python -m final.adim3_cpt_verisi`'nin çıktısı; zip'i açtıysanız bu iki
+   komutu çalıştırmanız gerekmez. `drive/bitirme/` klasörü Google Drive'ın köküne yüklenir.
 2. Colab'da (T4), Ayarlar hücresinde `DENEME = False` ile sırayla: `adim2_hazir_modeller`, `adim4_cpt`,
    `adim5_domain_base`, `adim6_sft`, `adim7_domain_assistant`. Seed her yerde 42; üretim rastgelelik içermiyor
    (`do_sample=False`).
-3. Cevaplar ve `sonuclar.json` depodaki `eval/`'e kopyalanınca: `python -m final.adim8_puanlama`, puanlama,
-   `python -m final.adim9_sonuclar`.
+3. Cevaplar ve `sonuclar.json` depodaki `eval/`'e kopyalanınca: `python -m final.adim8_puanlama --seed 2027`
+   (Corpus v2.0 eğitiminin kör tablosu bu seed'le üretildi; ilk eğitiminki seed 42 ile, bkz. EVAL_CARD),
+   puanlama, `python -m final.adim9_sonuclar`.
 4. `kartlar/` klasörünü Drive'da `bitirme/kartlar/` olarak yükleyin; `hf_yukleme` not defterinde `HF_HESAP`'a hesap
    ya da organizasyon adını yazıp modelleri Hugging Face'e yükleyin.
 
@@ -227,6 +232,15 @@ kontroller `DATASET_CARD.md` ve `experiments.md` (25.12.2026) içinde.
 | TheAlgorithms/Python | Git (kod) | Python | MIT |
 | Türkçe Vikipedi (elle seçilmiş maddeler) | HTML | tr | CC BY-SA 4.0 |
 | İngilizce Vikipedi (elle seçilmiş maddeler) | HTML | en | CC BY-SA 4.0 |
+| *v2.0'da eklenenler* | | | |
+| Computer Science Stack Exchange (soru + cevaplar, veri arşivi) | Veri arşivi | en | CC BY-SA 3.0 / 4.0 |
+| İngilizce ve Türkçe Vikipedi, genişletme (başlık başlık seçilmiş) | HTML | en, tr | CC BY-SA 4.0 |
+| TheAlgorithms/Python (genişletme), Java, C-Plus-Plus, Go, Rust | Git (kod) | Python, Java, C++, Go, Rust | MIT |
+| OpenDSA — CS3 Data Structures & Algorithms | HTML | en | MIT |
+| cp-algorithms — Algorithms for Competitive Programming | HTML | en | CC BY-SA 4.0 |
+| Wikibooks — Data Structures ve Algorithms | HTML | en | CC BY-SA 4.0 |
+
+Kaynak başına ham ve final doküman sayıları `DATASET_CARD.md`'deki "Veri kaynakları" tablosunda.
 
 Adresler, erişim tarihleri ve seçim gerekçeleri `config/sources.csv` içinde; indirilen her dosya
 `config/download_manifest.csv` içinde.
@@ -313,14 +327,15 @@ Vize Rehberi §13 gereği büyük veri dosyalarını depoya koymadım (`.gitigno
 
 | Ne | Boyut | Nerede |
 | --- | --- | --- |
-| Teslim edilen veri setleri (`data/final/`: corpus train/validation/test, `instruction_v1.0.jsonl` ve SFT dosyaları) | 16 MB | Bu deponun **Releases** sayfasında, `v1.0` sürümüne eklenmiş `DSA-DataSet-v1.0-data.zip` |
-| Instruction üretiminin ara dosyaları (`data/instruction/`: passage'lar, plan, ham üretim, yargıç kararları, manuel inceleme kararları) | 34 MB | Aynı zip dosyasında |
-| Ham dosyalar (`data/raw/`: PDF, HTML, kod) | 115 MB (587 dosya) | Paylaşılmıyor. Adresler `config/download_manifest.csv` içinde; `python -m scripts.01_download` yeniden indirir. İlk indirmenin boyut ve SHA-256 değerleri `reports/download_log.csv` içinde |
+| Final dönemi veri paketi: Domain Corpus v2.0 (`data/final/` train/validation/test), değişmeyen Instruction Dataset v1.0 ve ara dosyaları (`data/instruction/`), Colab'da kullandığım CPT verisi ve genel Türkçe test metni (`drive/bitirme/`) | 36 MB (zip) | Bu deponun **Releases** sayfasında, `v2.0` sürümüne eklenmiş `DSA-DataSet-v2.0-data.zip` |
+| Vize teslimi: Domain Corpus v1.0 ve Instruction Dataset v1.0 (`data/final/`), instruction üretiminin ara dosyaları (`data/instruction/`: passage'lar, plan, ham üretim, yargıç kararları, manuel inceleme kararları) | 11 MB (zip) | Releases'te `v1.0` sürümüne eklenmiş `DSA-DataSet-v1.0-data.zip` |
+| Ham dosyalar (`data/raw/`: PDF, HTML, kod, Stack Exchange arşivi) | 216,5 MB (15.077 dosya; v1.0'da 115 MB, 587 dosya) | Paylaşılmıyor. Adresler `config/download_manifest.csv` içinde; `python -m scripts.01_download` yeniden indirir. İndirmelerin boyut ve SHA-256 değerleri `reports/download_log.csv` içinde |
 | `data/extracted/`, `data/cleaned/` | — | Ham veriden `python -m scripts.run_all` ile yeniden üretilir |
 
-Zip proje köküne açılınca `data/final/` ve `data/instruction/` klasörleri oluşur; içindeki
-`SHA256SUMS.txt` ile dosyalar doğrulanabilir. Vikipedi maddeleri indirdiğim günden (13.10.2026) sonra
-düzenlenmiş olabileceği için ham veriyi yeniden indirmek birkaç dokümanda farklı metin verebilir.
+İki zip de proje köküne açılır; v2.0 paketi v1.0'ın yerine geçer (instruction dosyaları ikisinde bayt bayt
+aynı, corpus dosyaları v2.0'ınki). İçlerindeki `SHA256SUMS.txt` ile dosyalar doğrulanabilir. Vikipedi maddeleri
+indirdiğim günlerden (v1.0 kaynakları 13.10.2026, v2.0 genişletmesi 25.12.2026) sonra düzenlenmiş olabileceği için
+ham veriyi yeniden indirmek birkaç dokümanda farklı metin verebilir.
 Instruction örnekleri öğretmen modelle (temperature 0,7) üretildiği için 09 yeniden çalıştırılırsa birebir
 aynı örnekler çıkmaz; teslim edilen set zip'teki dosyadır. 10 ve 11, zip'teki yargıç kararlarıyla API'ye
 istek atmadan aynı seti yeniden derler.
